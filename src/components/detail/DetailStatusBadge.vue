@@ -53,7 +53,7 @@ const view = computed(() => statusBadgeView(props));
        AO number · text) every word sits on one line of type instead of each
        box being centred on its own font metrics. The mark alone is centred. -->
   <span
-    class="inline-flex min-w-0 items-baseline rounded-control font-medium whitespace-nowrap"
+    class="inline-flex min-w-0 items-baseline rounded-full font-medium whitespace-nowrap"
     :class="view.badge"
     data-status-badge
     :data-tone="tone"

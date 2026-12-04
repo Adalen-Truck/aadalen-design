@@ -28,8 +28,8 @@ describe("listRowBudget", () => {
     });
 
     it("adds each column's width and the gap before it, and the status column", () => {
-        expect(listRowBudget([md], true)).toEqual({ primary: 7 + 1 + 9 + 1, secondary: 0 });
-        expect(listRowBudget([md, md], true).primary).toBe(26);
+        expect(listRowBudget([md], true)).toEqual({ primary: 7.5 + 1 + 9 + 1, secondary: 0 });
+        expect(listRowBudget([md, md], true).primary).toBe(27);
         expect(listRowBudget([], true).primary).toBe(10);
     });
 
@@ -40,12 +40,12 @@ describe("listRowBudget", () => {
             { width: "xl", repeatsMeta: true },
             { width: "lg", repeatsMeta: false }
         ];
-        expect(listRowBudget(columns, false)).toEqual({ primary: 10, secondary: 5.5 + 8 + 11 });
+        expect(listRowBudget(columns, false)).toEqual({ primary: 10, secondary: 5.5 + 8.5 + 11 });
     });
 
     it("has a width, and a literal wide-only class, for every figure size", () => {
         for (const width of Object.keys(LIST_ROW_FIGURE_REM) as (keyof typeof LIST_ROW_FIGURE_REM)[]) {
-            // Tailwind's spacing step is 0.25rem: w-28 is 7rem.
+            // Tailwind's spacing step is 0.25rem: w-30 is 7.5rem.
             const step = Number(/w-(\d+)/.exec(LIST_ROW_FIGURE_WIDTH_CLASS[width])?.[1]);
             expect(step / 4, width).toBe(LIST_ROW_FIGURE_REM[width]);
             expect(LIST_ROW_FIGURE_WIDTH_CLASS[width]).toMatch(/^list-row-wide:/);
@@ -63,9 +63,9 @@ describe("the fold step", () => {
     });
 
     it("writes the fold step for the primary columns, and the full step only with repeats-meta columns", () => {
-        // One figure and a status: 21 + 18 = 39rem, so it folds below 40rem.
+        // One figure and a status: 21 + 18.5 = 39.5rem, so it folds below 40rem.
         expect(listRowFoldAttrs(listRowBudget([md], true))).toEqual({ "data-list-row-fold": "40", "data-list-row-full": undefined });
-        // Two figures and a status: 47rem → 48.
+        // Two figures and a status: 48rem → 48.
         expect(listRowFoldAttrs(listRowBudget([md, md], true))["data-list-row-fold"]).toBe("48");
         // The marketplace: the price folds at 32rem, the year/hours/place columns join at 56rem.
         expect(listRowFoldAttrs({ primary: 10, secondary: 24.5 })).toEqual({ "data-list-row-fold": "32", "data-list-row-full": "56" });

@@ -30,7 +30,7 @@ in a build or on a laptop.
 
 ```jsonc
 // package.json
-"@aadalen/ui": "github:Adalen-Truck/aadalen-design#v0.2.0"
+"@aadalen/ui": "github:Adalen-Truck/aadalen-design#v0.3.0"
 ```
 
 The kit is built on [OpenVue](https://www.npmjs.com/package/openvue), the
@@ -47,7 +47,12 @@ installs nothing it does not use.
 ### A Vue app
 
 ```css
-/* The app's stylesheet. Fonts first (the app owns font loading), then: */
+/* The app's stylesheet. Fonts first: the app serves Montserrat itself. */
+@import "@fontsource/montserrat/400.css";
+@import "@fontsource/montserrat/500.css";
+@import "@fontsource/montserrat/600.css";
+@import "@fontsource/montserrat/700.css";
+/* then: */
 @import "tailwindcss";
 @import "tailwindcss-primeui";
 @import "@aadalen/ui/theme.css";

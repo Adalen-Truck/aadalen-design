@@ -38,8 +38,15 @@ that the change affects.
 - **`profil/tokens.json` is the source** of the brand. `profil/tokens.css` is
   generated (`pnpm tokens`); `test/tokens.spec.ts` fails when it is stale.
 - **The logo is a file.** Use what is in `logo/`; never draw, trace or type
-  it. Missing variants (symbol, colour variants, business-unit logos) come
-  from the manual's owner, not from a redraw.
+  it. `aadalen-pille-hvit.svg` is the original with its two fills swapped
+  (the manual's white pill for petrol), until the official file arrives.
+  Missing variants (symbol, colour variants, business-unit logos) come from
+  the manual's owner, not from a redraw.
+- **Orange is one button per page.** `<Button class="cta">` is the manual's
+  action colour, for the one main thing a customer does there. Everything
+  else is the petrol primary or quieter. Text on it is near-black (AA).
+- **Montserrat runs wide.** Check new chrome at 320px: the app sets it one
+  step under the manual's web sizes for that reason (see CHANGELOG 0.3.0).
 - **The manual PDF stays out of the repo** (`.gitignore` refuses `*.pdf`).
 - **Type-checking is `tsc` with `src/shims-vue.d.ts`**, as in the apps that
   import this source: `.vue` files are not checked by vue-tsc yet.

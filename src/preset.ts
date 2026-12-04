@@ -3,31 +3,21 @@ import { definePreset } from "@openvue/themes";
 
 const LisaPreset = definePreset(Aura, {
     semantic: {
+        // Petrol, hue 207 (the profile manual's #152B2E is the 900 step).
+        // Components read it through `primary` below, which is bridged to
+        // the theme.css tokens; the ramp is here for the few that name a step.
         primary: {
-            50: "hsl(194, 15%, 96%)",
-            100: "hsl(194, 20%, 90%)",
-            200: "hsl(194, 25%, 82%)",
-            300: "hsl(194, 30%, 72%)",
-            400: "hsl(194, 30%, 61%)",
-            500: "hsl(194, 30%, 50%)",
-            600: "hsl(194, 35%, 38%)",
-            700: "hsl(194, 38%, 28%)",
-            800: "hsl(194, 40%, 20%)",
-            900: "hsl(194, 40%, 14%)",
-            950: "hsl(194, 42%, 8%)"
-        },
-        accent: {
-            50: "hsl(46, 45%, 96%)",
-            100: "hsl(46, 50%, 90%)",
-            200: "hsl(46, 55%, 82%)",
-            300: "hsl(46, 60%, 72%)",
-            400: "hsl(46, 60%, 61%)",
-            500: "hsl(46, 60%, 50%)",
-            600: "hsl(46, 65%, 38%)",
-            700: "hsl(46, 68%, 28%)",
-            800: "hsl(46, 70%, 20%)",
-            900: "hsl(46, 70%, 14%)",
-            950: "hsl(46, 72%, 8%)"
+            50: "oklch(0.975 0.008 207)",
+            100: "oklch(0.955 0.014 207)",
+            200: "oklch(0.9 0.025 207)",
+            300: "oklch(0.8 0.045 207)",
+            400: "oklch(0.66 0.065 207)",
+            500: "oklch(0.53 0.075 207)",
+            600: "oklch(0.45 0.075 207)",
+            700: "oklch(0.39 0.065 207)",
+            800: "oklch(0.33 0.045 207)",
+            900: "oklch(0.2722 0.0285 206.9)",
+            950: "oklch(0.21 0.022 207)"
         },
         green: {
             50: "hsl(93, 85%, 96%)",
@@ -90,9 +80,9 @@ const LisaPreset = definePreset(Aura, {
         // because it is paired with `border-color: accent` (6.6:1) and the
         // BORDER is the visible part -- see formField below. A button or a row
         // has no border to recolour, so the halo alone would be invisible.
-        // Solid accent carries the same 6.6:1 and matches the hand-written
-        // `.nav-chip` / `.dt-row` focus rules in theme.css.
-        focusRing: { width: "2px", style: "solid", color: "var(--color-accent)", offset: "3px" },
+        // Solid accent (7.2:1 on paper) matches the hand-written `.nav-chip` /
+        // `.dt-row` focus rules in theme.css.
+        focusRing: { width: "2px", style: "solid", color: "var(--color-accent)", offset: "2px" },
         // formField is the shared semantic layer used by every input-style
         // component (InputText, Select, DatePicker, Textarea, ...). Setting
         // padding/radius here guarantees they all share the same height.
@@ -106,18 +96,20 @@ const LisaPreset = definePreset(Aura, {
             focusRing: {
                 width: "3px",
                 style: "solid",
-                color: "var(--color-accent-soft)",
+                color: "color-mix(in oklab, var(--color-accent) 18%, transparent)",
                 offset: "0",
-                shadow: "0 0 0 3px var(--color-accent-soft)",
+                shadow: "0 0 0 3px color-mix(in oklab, var(--color-accent) 18%, transparent)",
             },
         },
         colorScheme: {
             light: {
+                // Filled controls — checked boxes, radios, switches, sliders,
+                // progress — are the manual's petrol, like the primary button.
                 primary: {
-                    color: "var(--color-accent)",
+                    color: "var(--color-accent-ink)",
                     inverseColor: "var(--color-paper)",
-                    hoverColor: "var(--color-accent-strong)",
-                    activeColor: "var(--color-accent-ink)",
+                    hoverColor: "var(--color-accent-ink-hover)",
+                    activeColor: "var(--color-accent-ink-active)",
                 },
                 highlight: {
                     background: "var(--color-accent-soft)",
@@ -141,6 +133,7 @@ const LisaPreset = definePreset(Aura, {
                 formField: {
                     borderColor: "var(--color-border-strong)",
                     hoverBorderColor: "color-mix(in oklab, var(--color-text) 30%, var(--color-border-strong))",
+                    focusBorderColor: "var(--color-accent)",
                 },
                 surface: {
                     0: "var(--color-paper)",
@@ -193,32 +186,34 @@ const LisaPreset = definePreset(Aura, {
     },
     components: {
         // ─── Button ─────────────────────────────────────────────────────
-        // The spec calls for a 42px base height with 600-weight label,
-        // 10px corners, and a petrol primary with darker hover / active.
-        // Text & link variants reuse the petrol family for inline actions.
+        // The profile's button is a pill (manual p. 10) in petrol, graphite
+        // or orange: the primary is petrol (#152B2E) with white text, 14.8:1;
+        // orange is the `.cta` class in theme.css, for the one main action.
+        // 42px tall at the manual's 15px UI size, with a 600 label.
         button: {
             root: {
-                borderRadius: "var(--radius-control)",
+                borderRadius: "var(--radius-pill)",
+                roundedBorderRadius: "var(--radius-pill)",
                 paddingX: "1rem",
-                paddingY: "0.5rem",
+                paddingY: "0.5625rem",
                 gap: "0.5rem",
+                iconOnlyWidth: "2.625rem",
                 label: { fontWeight: "600" },
-                sm: { paddingX: "0.75rem", paddingY: "0.375rem", fontSize: "0.875rem" },
-                lg: { paddingX: "1.25rem", paddingY: "0.75rem", fontSize: "1rem" },
-                // Petrol primary — all bridged to the accent tokens (theme.css).
+                sm: { paddingX: "0.875rem", paddingY: "0.375rem", fontSize: "0.875rem", iconOnlyWidth: "2.125rem" },
+                lg: { paddingX: "1.5rem", paddingY: "0.75rem", fontSize: "1rem", iconOnlyWidth: "3rem" },
                 primary: {
-                    background: "var(--color-accent)",
-                    hoverBackground: "var(--color-accent-strong)",
-                    activeBackground: "var(--color-accent-ink)",
-                    borderColor: "var(--color-accent)",
-                    hoverBorderColor: "var(--color-accent-strong)",
-                    activeBorderColor: "var(--color-accent-ink)",
+                    background: "var(--color-accent-ink)",
+                    hoverBackground: "var(--color-accent-ink-hover)",
+                    activeBackground: "var(--color-accent-ink-active)",
+                    borderColor: "var(--color-accent-ink)",
+                    hoverBorderColor: "var(--color-accent-ink-hover)",
+                    activeBorderColor: "var(--color-accent-ink-active)",
                     color: "var(--color-paper)",
                     hoverColor: "var(--color-paper)",
                     activeColor: "var(--color-paper)",
                     focusRing: {
-                        color: "var(--color-accent-soft)",
-                        shadow: "0 0 0 3px var(--color-accent-soft)",
+                        color: "var(--color-accent)",
+                        shadow: "none",
                     },
                 },
             },
@@ -261,6 +256,22 @@ const LisaPreset = definePreset(Aura, {
             },
             colorScheme: {
                 light: {
+                    // The filled secondary ("Logg inn med Microsoft", "Avbryt"):
+                    // a quiet grey pill, but with graphite text. Aura's is the
+                    // muted {surface.600}, which on the grey read as disabled.
+                    root: {
+                        secondary: {
+                            background: "var(--color-sunken)",
+                            hoverBackground: "color-mix(in oklab, var(--color-sunken) 55%, var(--color-border))",
+                            activeBackground: "var(--color-border)",
+                            borderColor: "var(--color-sunken)",
+                            hoverBorderColor: "color-mix(in oklab, var(--color-sunken) 55%, var(--color-border))",
+                            activeBorderColor: "var(--color-border)",
+                            color: "var(--color-text)",
+                            hoverColor: "var(--color-text)",
+                            activeColor: "var(--color-text)",
+                        },
+                    },
                     outlined: {
                         // Outlined buttons sit ON paper cards, so Aura's
                         // surface-50 hover is a ~4% lightness step — invisible on a
@@ -309,42 +320,64 @@ const LisaPreset = definePreset(Aura, {
         },
 
         // ─── Tag (status pills) ────────────────────────────────────────
-        // Re-tint each severity to the spec's status palette, one token pair
-        // per severity. Brand red is reserved for the logo; danger uses the
-        // handoff's separate dulled red (see the `danger` note below).
+        // Re-tint each severity to the status palette, one token pair per
+        // severity. Brand red is reserved for the logo; danger uses the
+        // separate dulled red (see the `danger` note below).
+        //
+        // The shape lives at `root`, where Aura declares it. The severities
+        // live under `colorScheme.light`, also where Aura declares them: set
+        // at the top level of `tag` they were emitted first and overwritten by
+        // Aura's own {green.700} on {green.100} (4.07:1, under AA) — the same
+        // trap as the outlined button and the skeleton.
         tag: {
             root: {
-                borderRadius: "9999px",
+                borderRadius: "var(--radius-pill)",
                 padding: "0.25rem 0.625rem",
                 fontSize: "0.75rem",
                 fontWeight: "600",
                 gap: "0.375rem",
             },
-            success: {
-                background: "var(--color-status-ok-bg)",
-                color: "var(--color-status-ok-fg)",
+            colorScheme: {
+                light: {
+                    success: {
+                        background: "var(--color-status-ok-bg)",
+                        color: "var(--color-status-ok-fg)",
+                    },
+                    warn: {
+                        background: "var(--color-status-warn-bg)",
+                        color: "var(--color-status-warn-fg)",
+                    },
+                    info: {
+                        background: "var(--color-status-info-bg)",
+                        color: "var(--color-status-info-fg)",
+                    },
+                    // Danger carries the dulled red (#93291f on #fbe9e7), NOT
+                    // brand red -- that stays the logo's. Danger used to
+                    // borrow the warn palette to avoid "an aggressive red", but
+                    // that made overdue and due-soon the same colour, which is
+                    // the one distinction the status ramp exists to draw.
+                    danger: {
+                        background: "var(--color-status-danger-bg)",
+                        color: "var(--color-status-danger-fg)",
+                    },
+                    secondary: {
+                        background: "var(--color-sunken)",
+                        color: "var(--color-text-2)",
+                    },
+                },
             },
-            warn: {
-                background: "var(--color-status-warn-bg)",
-                color: "var(--color-status-warn-fg)",
-            },
-            info: {
-                background: "var(--color-status-info-bg)",
-                color: "var(--color-status-info-fg)",
-            },
-            // Danger carries the handoff's dulled red (#93291f on #fbe9e7), NOT
-            // brand red -- that stays logo-only. Danger used to borrow the warn
-            // palette to avoid "an aggressive red", but that made overdue and
-            // due-soon the same colour, which is the one distinction the status
-            // ramp exists to draw.
-            danger: {
-                background: "var(--color-status-danger-bg)",
-                color: "var(--color-status-danger-fg)",
-            },
-            secondary: {
-                background: "var(--color-sunken)",
-                color: "var(--color-text-3)",
-            },
+        },
+
+        // ─── Toggles and chips: pills, like buttons (manual p. 10) ───────
+        togglebutton: {
+            root: { borderRadius: "var(--radius-pill)" },
+            content: { borderRadius: "var(--radius-pill)" },
+        },
+        selectbutton: {
+            root: { borderRadius: "var(--radius-pill)" },
+        },
+        chip: {
+            root: { borderRadius: "var(--radius-pill)" },
         },
 
         // ─── Skeleton ──────────────────────────────────────────────────

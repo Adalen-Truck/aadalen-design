@@ -14,4 +14,4 @@ export const DETAIL_TITLE_CLASS = "font-display text-[26px] font-semibold leadin
  * apart. It keeps to one line by content, not by clipping — a page hides what
  * does not fit a phone (`mobile:hidden`) rather than lose it to an ellipsis.
  */
-export const DETAIL_PHONE_SUBLINE_CLASS = "mt-2 flex flex-wrap items-baseline gap-x-2.5 gap-y-1.5 text-[13.5px] text-text-3";
+export const DETAIL_PHONE_SUBLINE_CLASS = "mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-1.5 text-caption text-text-3";

@@ -63,7 +63,7 @@ export function statusBadgeView (input: {
 
     const sizing = size === "sm"
         ? "gap-1 px-2 text-[11.5px] leading-[21px]"
-        : "gap-1.5 px-2.5 text-[12.5px] leading-[25px]";
+        : "gap-1 px-2.5 text-[12px] leading-[25px]";
     let surface: string;
     if (!neutral) surface = STATUS_BADGE_FILLS[input.tone as Exclude<DetailStatusTone, "neutral">];
     else if (mark === "icon" && icon === null) surface = "bg-text/7 text-text-2";
