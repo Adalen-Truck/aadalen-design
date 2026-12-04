@@ -126,7 +126,7 @@ const grid = computed(() => listRowGridClass(props.lead !== "none", hasColumns.v
           >
             <Skeleton
               border-radius="var(--radius-control)"
-              height="25px"
+              height="22px"
               width="6rem"
             />
           </span>

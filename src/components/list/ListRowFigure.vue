@@ -19,7 +19,8 @@ import { LIST_ROW_FIGURE_WIDTH_CLASS, useListRowColumn, type ListRowFigureWidth 
  *   only for the figure the list is for (the asking price when shopping);
  *   `strong` a figure that is settled (an offer, your bid); `normal`; `quiet`
  *   one that is only indicative (an expected price).
- * - `mono` for things compared digit by digit: years, hour meters, quantities.
+ * - `mono` for identifiers only (a serial, an order number). Figures are already
+ *   set in tabular figures, so years, hour meters and quantities need no flag.
  * - No value: a quiet dash in the column, and nothing when folded. Give
  *   `empty` to say it instead ("Pris ikke oppgitt"), folded too.
  * - `repeats-meta`: a column the card's meta line already carries ("2019 ·

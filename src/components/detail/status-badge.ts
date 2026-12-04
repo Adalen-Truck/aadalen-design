@@ -9,7 +9,7 @@ import type { DetailStatusTone } from "../../types/detail";
 /** What carries the tone: the tone's icon (the default), or a dot for dense tables. */
 export type StatusBadgeMark = "icon" | "dot";
 
-/** `md` is 25px tall, for detail sublines and list-row status columns; `sm` is 21px, for dense rows and table cells. */
+/** `md` is 22px tall, for detail sublines and list-row status columns; `sm` is 20px, for dense rows and table cells. */
 export type StatusBadgeSize = "md" | "sm";
 
 export const STATUS_BADGE_ICONS: Record<DetailStatusTone, string | null> = {
@@ -62,8 +62,8 @@ export function statusBadgeView (input: {
     const neutral = input.tone === "neutral";
 
     const sizing = size === "sm"
-        ? "gap-1 px-2 text-[11.5px] leading-[21px]"
-        : "gap-1.5 px-2.5 text-[12.5px] leading-[25px]";
+        ? "gap-1 px-2 text-[11.5px] leading-[20px]"
+        : "gap-1.5 px-2 text-[12px] leading-[22px]";
     let surface: string;
     if (!neutral) surface = STATUS_BADGE_FILLS[input.tone as Exclude<DetailStatusTone, "neutral">];
     else if (mark === "icon" && icon === null) surface = "bg-text/7 text-text-2";

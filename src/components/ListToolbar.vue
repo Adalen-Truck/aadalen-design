@@ -17,8 +17,8 @@
  * `align="end"` lines the row up on its bottom edge, for filters with a
  * caption above the control (FilterRange). Chips centre.
  *
- * Chips in the row are as tall as its form fields (46px: the preset's
- * formField padding around one line), set through `--filter-chip-height`, so
+ * Chips in the row are as tall as its form fields (`--control-height`: 40px
+ * on a desktop; theme.css, "Control density"), set through `--filter-chip-height`, so
  * "Alle · Åpne · Sendt" does not sit a head shorter than the Select beside it.
  * On a phone they keep their 34px.
  *
@@ -55,7 +55,7 @@ const emit = defineEmits<{
 
 <template>
   <div
-    class="flex min-w-0 flex-wrap gap-3 [--filter-chip-height:2.875rem] mobile:grid mobile:grid-cols-[minmax(0,1fr)] mobile:[--filter-chip-height:34px]"
+    class="flex min-w-0 flex-wrap gap-3 [--filter-chip-height:var(--control-height)] mobile:grid mobile:grid-cols-[minmax(0,1fr)] mobile:[--filter-chip-height:34px]"
     :class="align === 'end' ? 'items-end' : 'items-baseline'"
     data-list-toolbar
   >

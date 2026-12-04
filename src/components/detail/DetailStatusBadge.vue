@@ -26,8 +26,8 @@ import { statusBadgeView, type StatusBadgeMark, type StatusBadgeSize } from "./s
  * - `icon` overrides the tone's default icon (a PrimeIcons class). Pass one
  *   that says the state ("pi pi-send" for submitted), never decoration.
  * - `mark="dot"` swaps the icon for a 6px dot — the admin tables' dot pill.
- * - `size="sm"` (21px) for dense rows and table cells; the default `md`
- *   (25px) everywhere else, list-row status columns included.
+ * - `size="sm"` (20px) for dense rows and table cells; the default `md`
+ *   (22px) everywhere else, list-row status columns included.
  *
  * Don't: recolour it by hand, or put a Tag beside it. Don't use it for a
  * count or a category chip (ListRowCard's `chip` is that).

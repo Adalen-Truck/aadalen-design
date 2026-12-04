@@ -162,13 +162,13 @@
      Avenir Next is the first fallback.
        sans    — everything you read.
        display — titles: the same face, in Demi.
-       mono    — JetBrains Mono, for anything meant to be COMPARED or SCANNED
-                 rather than read: serial numbers, order/booking references,
-                 hour meters, quantities, dates in tables. Digits then stack in
-                 a column, which is the whole point; `tabular-nums` alone fixes
-                 digit width but leaves the letters proportional, so an
-                 alphanumeric serial still ragged. Use `font-mono`, and reach
-                 for `tabular-nums` only inside running body text. */
+       mono    — JetBrains Mono, for IDENTIFIERS only: serial numbers, order
+                 and booking references, intern ids, system keys. They are
+                 compared character by character, and a monospace keeps an
+                 alphanumeric serial from running ragged.
+     Dates, times, prices, quantities and counts are NOT mono: they are set in
+     Avenir Next with `tabular-nums` (its figures are fixed-width), which
+     lines them up in a column without a second typeface in the row. */
   --font-sans: "Aadalen Avenir", "Avenir Next", Avenir, "Helvetica Neue", Arial, sans-serif;
   --font-display: "Aadalen Avenir", "Avenir Next", Avenir, "Helvetica Neue", Arial, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", monospace;
@@ -177,8 +177,8 @@
      cards/tiles, `rounded-control` for buttons/inputs/chips/small controls,
      `rounded-sheet` for the mobile bottom-sheet's top corners. Tweak these three
      to restyle the app's feel; call sites use the tokens, not arbitrary px. */
-  --radius-card: 18px;
-  --radius-control: 12px;
+  --radius-card: 14px;
+  --radius-control: 10px;
   --radius-sheet: 26px;
 
   /* ── Type scale ────────────────────────────────────────────────────────────
@@ -220,7 +220,7 @@
      `shadow-card`  — quiet content surfaces.
      `shadow-hero`  — raised / featured surfaces and detail-page heroes.
      `shadow-glass` — floating chrome (sticky bars, popovers) over content. */
-  --shadow-card: 0 1px 2px rgba(20, 30, 40, 0.04), 0 6px 22px -12px rgba(20, 30, 40, 0.16);
+  --shadow-card: 0 1px 2px rgba(20, 30, 40, 0.05);
   --shadow-hero: 0 2px 4px rgba(20, 30, 40, 0.06), 0 18px 48px -20px rgba(20, 30, 40, 0.28);
   --shadow-glass: 0 -1px 0 rgba(20, 30, 40, 0.04), 0 -10px 30px -16px rgba(20, 30, 40, 0.22);
 
@@ -337,6 +337,43 @@ nav,
 header.sticky h1 {
   -webkit-user-select: none;
   user-select: none;
+}
+
+/* ─── Control density ───────────────────────────────────────────────────────
+   One height for everything in a toolbar or a form row. On a desktop that is
+   40px: fields, selects, buttons and the filter chips beside them, with 15px
+   text on a fixed 24px line (the height is the line plus the padding, so it
+   does not move with the font size). A phone keeps the larger touch sizes it
+   had: 46px fields, 42px buttons. The preset reads these two variables. */
+:root {
+  --control-padding-y: 0.4375rem;   /* 24 + 2×7 + 2 = 40px */
+  --button-padding-y: 0.4375rem;
+  --control-height: 2.5rem;
+}
+@media (max-width: 760px) {
+  :root {
+    --control-padding-y: 0.625rem;  /* 46px */
+    --button-padding-y: 0.5rem;     /* 42px */
+    --control-height: 2.875rem;
+  }
+}
+@media (min-width: 761px) {
+  .p-inputtext,
+  .p-textarea,
+  .p-select-label,
+  .p-multiselect-label,
+  .p-inputnumber-input,
+  .p-datepicker-input,
+  .p-autocomplete-input,
+  .p-button:not(.p-button-sm, .p-button-lg) {
+    font-size: 0.9375rem;
+  }
+  .p-inputtext:not(.p-textarea),
+  .p-select-label,
+  .p-multiselect-label,
+  .p-button:not(.p-button-sm, .p-button-lg) .p-button-label {
+    line-height: 1.5rem;
+  }
 }
 
 /* iOS zooms the page whenever a focused input is under 16px. OpenVue inputs

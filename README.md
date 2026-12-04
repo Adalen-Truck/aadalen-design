@@ -31,7 +31,7 @@ in a build or on a laptop.
 
 ```jsonc
 // package.json
-"@aadalen/ui": "github:Adalen-Truck/aadalen-design#v0.4.0"
+"@aadalen/ui": "github:Adalen-Truck/aadalen-design#v0.6.0"
 ```
 
 The kit is built on [OpenVue](https://www.npmjs.com/package/openvue), the

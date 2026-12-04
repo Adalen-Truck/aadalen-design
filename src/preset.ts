@@ -98,7 +98,8 @@ const LisaPreset = definePreset(Aura, {
         // padding/radius here guarantees they all share the same height.
         formField: {
             paddingX: "0.875rem",
-            paddingY: "0.625rem",
+            // 40px on a desktop, 46px on a phone: see "Control density" in theme.css.
+            paddingY: "var(--control-padding-y)",
             borderRadius: "var(--radius-control)",
             // The border colour is NOT set here: Aura declares it per colour
             // scheme, and its colorScheme.light value is emitted after a root-level
@@ -200,7 +201,8 @@ const LisaPreset = definePreset(Aura, {
             root: {
                 borderRadius: "var(--radius-control)",
                 paddingX: "1rem",
-                paddingY: "0.5rem",
+                // The same height as a field beside it (theme.css, "Control density").
+                paddingY: "var(--button-padding-y)",
                 gap: "0.5rem",
                 label: { fontWeight: "600" },
                 sm: { paddingX: "0.75rem", paddingY: "0.375rem", fontSize: "0.875rem" },
@@ -321,7 +323,7 @@ const LisaPreset = definePreset(Aura, {
         tag: {
             root: {
                 borderRadius: "9999px",
-                padding: "0.25rem 0.625rem",
+                padding: "0.125rem 0.5rem",
                 fontSize: "0.75rem",
                 fontWeight: "600",
                 gap: "0.375rem",

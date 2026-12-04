@@ -3,6 +3,32 @@
 Each version says what changed and what an app must do to take it.
 See *Releasing* in the README for what a major, minor or patch means.
 
+## 0.6.0 — 2026-12-04
+
+A density and polish pass on the desktop. Colours, typeface, the sidebar and
+the shape of buttons are unchanged.
+
+- **Control density.** On a desktop, fields, selects, buttons and the filter
+  chips in a list toolbar are all 40px tall with 15px text (they were 46, 46,
+  42 and 46, with 16px in an input and 15px in a select). A phone keeps its
+  touch sizes: 46px fields, 42px buttons. The preset reads two variables,
+  `--control-padding-y` and `--button-padding-y`, and `--control-height` is
+  the result; an app with its own density (Utleiepark) can set them.
+- **Badges.** `DetailStatusBadge` is 22px (was 25) and 20px in `sm` (was 21);
+  the Tag is 22px (was 26).
+- **Corners and shadow.** Cards 14px (was 18), controls 10px (was 12); the card
+  shadow is a hairline, so a card is set apart by its border.
+- **Figures are not mono.** `font-mono` is for identifiers only: serial
+  numbers, order and booking references, system keys. Dates, times, prices,
+  quantities and counts are Avenir Next with `tabular-nums`. `DetailFact`
+  sets its value in tabular figures unless `mono` is passed.
+
+**To take it:** drop `font-mono` / the `mono` prop from dates and figures (use
+`tabular-nums`); update tests that pin 46px controls, 25px badges or the old
+radii. In the font declaration, `ascent-override: 84%; descent-override: 16%`
+centres Avenir Next in its line (the web files sit about 0.08em high); see the
+portal's `apps/web/src/styles.css`.
+
 ## 0.5.0 — 2026-12-04
 
 - `SidebarMenu`: a menu item takes a `badge` (a number or short text), shown

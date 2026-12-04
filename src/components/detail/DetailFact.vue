@@ -39,7 +39,7 @@ const rowClass = computed(() => {
     </dt>
     <dd
       class="min-w-0 wrap-break-word mobile:flex mobile:min-h-11 mobile:items-center mobile:justify-end mobile:border-b mobile:border-border-2 mobile:text-right"
-      :class="[empty ? 'text-text-3' : 'text-text', mono ? 'font-mono text-[13px]' : '']"
+      :class="[empty ? 'text-text-3' : 'text-text', mono ? 'font-mono text-[13px]' : 'tabular-nums']"
     >
       <slot>{{ value }}</slot>
     </dd>
@@ -59,7 +59,7 @@ const rowClass = computed(() => {
       :class="[
         layout === 'rows' ? 'text-right font-medium' : 'text-[14.5px]',
         empty ? 'text-text-3' : 'text-text',
-        mono ? 'font-mono text-[13.5px]' : ''
+        mono ? 'font-mono text-[13.5px]' : 'tabular-nums'
       ]"
     >
       <slot>{{ value }}</slot>

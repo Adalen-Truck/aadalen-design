@@ -14,7 +14,7 @@ describe("statusBadgeView (DetailStatusBadge, the one badge)", () => {
         expect(view.badge).not.toContain("bg-paper");
         // No colour of its own: the icon inherits the badge's dark text.
         expect(view.iconClass).not.toMatch(/text-(status|text)-/);
-        expect(view.badge).toContain("leading-[25px]");
+        expect(view.badge).toContain("leading-[22px]");
         expect(view.dot).toBeNull();
     });
 
@@ -51,7 +51,7 @@ describe("statusBadgeView (DetailStatusBadge, the one badge)", () => {
 
     it("comes in a compact size for dense rows", () => {
         const view = statusBadgeView({ tone: "ok", size: "sm" });
-        expect(view.badge).toContain("leading-[21px]");
+        expect(view.badge).toContain("leading-[20px]");
         expect(view.badge).toContain("text-[11.5px]");
         expect(view.iconClass).toContain("text-[10px]");
     });
