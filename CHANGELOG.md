@@ -3,6 +3,22 @@
 Each version says what changed and what an app must do to take it.
 See *Releasing* in the README for what a major, minor or patch means.
 
+## 0.5.0 — 2026-12-04
+
+- `SidebarMenu`: a menu item takes a `badge` (a number or short text), shown
+  as a count at the end of the link, as the open items behind it. A zero or an
+  empty value shows nothing. For Utleiepark's menu, which counts machines,
+  open On/Off tasks and insurance cases.
+- `NotificationsHost`: two type errors that only `vue-tsc` sees (the watched
+  list's previous value, and OpenVue's `ToastEvent` on close). No change in
+  behaviour.
+- `pnpm typecheck` runs `vue-tsc`, so the `.vue` files are checked as well as
+  the `.ts`. An app that runs `vue-tsc` (Utleiepark) checks the kit's source
+  too, and found the two errors above.
+
+**To take it:** nothing required. Pass `badge` on a `SidebarMenuItem` to show
+a count.
+
 ## 0.4.0 — 2026-12-04
 
 The look is 0.2.0's again, in Avenir Next. This replaces 0.3.0, which no app

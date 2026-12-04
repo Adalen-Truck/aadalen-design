@@ -1,8 +1,7 @@
 {
     // The same compiler options as the apps that import this source, so the
-    // package checks here exactly as it checks inside them. `.vue` files are
-    // typed through src/shims-vue.d.ts: like the apps, this does not run
-    // vue-tsc yet.
+    // package checks here exactly as it checks inside them. `pnpm typecheck`
+    // runs vue-tsc, so the `.vue` files are checked too.
     "compilerOptions": {
         "target": "ES2022",
         "module": "ESNext",

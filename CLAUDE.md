@@ -14,7 +14,7 @@ otherwise the handbook's (`~/repos/handbook`).
 | Consumer | Takes | Since |
 | --- | --- | --- |
 | `customer-portal` (`apps/web`) | the kit, `theme.css`, the preset | 0.1.0 |
-| `utleie` | still a hand-kept mirror in `packages/ui`; moves to this package when it adopts the profile | — |
+| `utleie` (`apps/web`) | the kit, `theme.css`, the preset, on OpenVue; denser than the portal through its own preset on top | 0.5.0 |
 | `handbok` | copies the portal's tokens into its VitePress theme by hand; to take `theme.css` or `profil/` | — |
 | `trygg-jobb`, `aadalen-d365`, `mail-templates` | to take `profil/` and `logo/` only | — |
 
@@ -49,8 +49,9 @@ that the change affects.
   shape or a colour "to match the manual", check that page and ask: 0.3.0
   re-themed everything from the tag/label rules on p. 10 and had to be
   withdrawn.
-- **Type-checking is `tsc` with `src/shims-vue.d.ts`**, as in the apps that
-  import this source: `.vue` files are not checked by vue-tsc yet.
+- **Type-checking is `vue-tsc`** (since 0.5.0), so the `.vue` files are
+  checked too: Utleiepark runs vue-tsc over its imports and sees every error
+  in them. `src/shims-vue.d.ts` stays for apps that check with plain `tsc`.
 
 ## Commands
 

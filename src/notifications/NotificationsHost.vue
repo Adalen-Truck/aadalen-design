@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import Button from "openvue/button";
-import Toast from "openvue/toast";
+import Toast, { type ToastEvent } from "openvue/toast";
 import { useToast } from "openvue/usetoast";
 import { computed, watch } from "vue";
 
@@ -61,9 +61,11 @@ const severityMap = computed<Record<Notification["variant"], ToastMessage["sever
 
 watch(
     notifications,
-    (current, previous = []) => {
+    (current, previous) => {
         const currentIds = new Set(current.map(item => item.id));
-        const previousIds = new Set(previous.map(item => item.id));
+        // No previous list on the first (immediate) run. Vue types a watched
+        // readonly array as a list of sources, each possibly undefined.
+        const previousIds = new Set((previous ?? []).flatMap(item => (item ? [item.id] : [])));
 
         current.forEach(item => {
             if (shownMessages.has(item.id)) {
@@ -112,8 +114,11 @@ function handleAction (message: ToastMessage) {
     toast.remove?.(message as Parameters<typeof toast.remove>[0]);
 }
 
-function handleClose (event: { message?: ToastMessage }) {
-    const id = event.message?.data?.id;
+// OpenVue's own event: its message id may be a number, and `data` is untyped.
+// Ours only ever carry the data set above.
+function handleClose (event: ToastEvent) {
+    const data = (event.message as { data?: ToastMessage["data"] }).data;
+    const id = data?.id;
     if (id) {
         dismiss(id);
         shownMessages.delete(id);

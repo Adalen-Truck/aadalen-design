@@ -172,6 +172,22 @@ function iconClass (item: SidebarMenuItem): string {
     return active ? "text-white" : "text-text-3";
 }
 
+/** The badge, when there is one to show: set, and not a zero. */
+function badgeOf (item: SidebarMenuItem): string | null {
+    if (item.badge === undefined || item.badge === null || item.badge === "" || item.badge === 0 || item.badge === "0") {
+        return null;
+    }
+    return String(item.badge);
+}
+
+function badgeClass (item: SidebarMenuItem): string {
+    const active = isActiveRoute(item);
+    if (props.mode === "white") {
+        return active ? "bg-accent text-white" : "bg-sunken text-text-2";
+    }
+    return active ? "bg-white/20 text-white" : "bg-white/10 text-white/80";
+}
+
 const uiLabels = useUiLabels();
 </script>
 
@@ -296,7 +312,12 @@ const uiLabels = useUiLabels();
                         aria-hidden="true"
                         :class="[child.icon, 'text-[18px]', iconClass(child)]"
                       />
-                      <span>{{ child.label }}</span>
+                      <span class="flex-1">{{ child.label }}</span>
+                      <span
+                        v-if="badgeOf(child)"
+                        class="min-w-5 rounded-full px-1.5 py-px text-center text-[11px] font-semibold tabular-nums"
+                        :class="badgeClass(child)"
+                      >{{ badgeOf(child) }}</span>
                     </RouterLink>
                   </li>
                 </ul>
@@ -320,7 +341,12 @@ const uiLabels = useUiLabels();
                 aria-hidden="true"
                 :class="[item.icon, 'text-[18px]', iconClass(item)]"
               />
-              <span>{{ item.label }}</span>
+              <span class="flex-1">{{ item.label }}</span>
+              <span
+                v-if="badgeOf(item)"
+                class="min-w-5 rounded-full px-1.5 py-px text-center text-[11px] font-semibold tabular-nums"
+                :class="badgeClass(item)"
+              >{{ badgeOf(item) }}</span>
             </RouterLink>
             <a
               v-else
