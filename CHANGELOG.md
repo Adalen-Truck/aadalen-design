@@ -3,6 +3,26 @@
 Each version says what changed and what an app must do to take it.
 See *Releasing* in the README for what a major, minor or patch means.
 
+## 0.2.0 — 2026-12-04
+
+The kit moves from PrimeVue to **OpenVue 1.2**, the MIT-licensed fork of
+PrimeVue 4.5.5. PrimeVue's next major is no longer MIT; OpenVue keeps the same
+components, `p-` classes, `--p-` variables, presets and plugin options, so
+nothing an app shows changes.
+
+- Peers: `openvue` ^1.2 and `@openvue/themes` ^1.2 replace `primevue` and
+  `@primeuix/themes`. `@aadalen/ui/vite` lists `openvue/*` modules.
+- `@aadalen/ui/preset` builds on `@openvue/themes/aura`.
+
+**To take it:** migrate the app too, in the same change. Run
+`npx @openvue/migrate . --mode files-only` in the app; swap `primevue`,
+`@primeuix/themes`, `@primevue/auto-import-resolver` and `primeicons` for
+`openvue`, `@openvue/themes`, `@openvue/auto-import-resolver` and
+`@openvue/openicons` (import `@openvue/openicons/primeicons.css`, which keeps
+every `pi pi-*` class); rename the CSS layer `primevue` to `openvue`. Keep
+`tailwindcss-primeui`: OpenVue kept the `--p-` prefix it reads. Then pin this
+tag.
+
 ## 0.1.0 — 2026-12-04
 
 The kit moves out of the customer portal. Nothing an app shows changes.

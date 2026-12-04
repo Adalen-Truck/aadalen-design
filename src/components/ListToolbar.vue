@@ -27,9 +27,9 @@
  * where it read as one more filter. Orienting, not informing, so a phone
  * leaves it out.
  */
-import IconField from "primevue/iconfield";
-import InputIcon from "primevue/inputicon";
-import InputText from "primevue/inputtext";
+import IconField from "openvue/iconfield";
+import InputIcon from "openvue/inputicon";
+import InputText from "openvue/inputtext";
 
 withDefaults(defineProps<{
     /** Leave it undefined for no search box. */

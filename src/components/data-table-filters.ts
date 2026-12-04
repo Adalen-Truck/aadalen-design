@@ -61,7 +61,7 @@ export type ActiveFilterChip = DataTableActiveFilter & {
 
 /**
  * `null`/`undefined` can reach the record even though the type says string: a
- * cleared PrimeVue Select emits `null`, and a page's computed setter passes on
+ * cleared OpenVue Select emits `null`, and a page's computed setter passes on
  * whatever it was given.
  */
 export type FilterValue = string | string[] | null | undefined;

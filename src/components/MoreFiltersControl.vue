@@ -16,8 +16,8 @@
  * used on its own.
  */
 import { computed, shallowRef, useTemplateRef } from "vue";
-import Button from "primevue/button";
-import Popover from "primevue/popover";
+import Button from "openvue/button";
+import Popover from "openvue/popover";
 
 import BottomSheet from "./BottomSheet.vue";
 import { useUiLabels } from "../labels";

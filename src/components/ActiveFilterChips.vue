@@ -13,7 +13,7 @@
  * where a strip would leave the reset scrolled off the edge.
  */
 import { computed } from "vue";
-import Button from "primevue/button";
+import Button from "openvue/button";
 
 import { useUiLabels } from "../labels";
 

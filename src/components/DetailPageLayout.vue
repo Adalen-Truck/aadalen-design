@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, useTemplateRef } from "vue";
-import Skeleton from "primevue/skeleton";
+import Skeleton from "openvue/skeleton";
 import { useIsMobile, useMediaQuery } from "../composables/useIsMobile";
 import { useTitleUnderNav } from "../composables/useTitleUnderNav";
 import DetailAsideScope from "./detail/DetailAsideScope.vue";

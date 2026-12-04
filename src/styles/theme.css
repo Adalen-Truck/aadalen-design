@@ -9,7 +9,7 @@
 
    The Archivo/Hanken Grotesk/JetBrains Mono `@import`s (@fontsource, served
    by the app itself) stay in each app's stylesheet, ahead of Tailwind. Pair
-   this file with the LisaPreset PrimeVue preset from `@aadalen/ui/preset`. */
+   this file with the LisaPreset OpenVue preset from `@aadalen/ui/preset`. */
 
 /* Mobile breakpoint variant (≤760px) — drives the additive mobile shell.
    `mobile:hidden` / `mobile:pb-...` are no-ops above 760px so the desktop
@@ -79,7 +79,7 @@
    - --font-*     → font-* (family)
    - --radius-*   → rounded-*
    - --shadow-*   → shadow-*
-   Anything used purely from CSS (PrimeVue token overrides, custom props
+   Anything used purely from CSS (OpenVue token overrides, custom props
    on components, etc.) stays as a regular custom property on :root below.
 */
 @theme {
@@ -131,7 +131,7 @@
   --color-brand-red: oklch(0.5982 0.2265 28.99);      /* #e8261d */
 
   /* Status colors — exposed as `status-ok-fg`, `status-ok-bg`, etc.
-     Used by PrimeVue Tag severity overrides + the occasional ad-hoc badge.
+     Used by OpenVue Tag severity overrides + the occasional ad-hoc badge.
      Each pair shares a hue; -fg is the dark foreground, -bg the pale tint.
      All four -fg values are the handoff's "ink" column (text on the pale tint),
      not its mid "base" tone — danger used to be the odd one out at #b3261e and
@@ -236,7 +236,7 @@
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
-/* Non-utility design tokens that PrimeVue / page CSS consumes directly. */
+/* Non-utility design tokens that OpenVue / page CSS consumes directly. */
 :root {
   --card-padding: 26px;
 
@@ -333,7 +333,7 @@ header.sticky h1 {
   user-select: none;
 }
 
-/* iOS zooms the page whenever a focused input is under 16px. PrimeVue inputs
+/* iOS zooms the page whenever a focused input is under 16px. OpenVue inputs
    default to 14px; bump them to 16px on mobile only so desktop density keeps. */
 @media (max-width: 760px) {
   .p-inputtext,
@@ -389,7 +389,7 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* PrimeVue tabs (carried over) */
+/* OpenVue tabs (carried over) */
 :root {
   --p-tabs-tablist-background: transparent !important;
   --p-tabs-tab-active-color: var(--color-accent);
@@ -398,7 +398,7 @@ body {
 }
 
 /* Outlined-secondary button = white "chip" used by the topbar
-   (language + profile triggers). PrimeVue's outlined base sets
+   (language + profile triggers). OpenVue's outlined base sets
    background: transparent, so we paint a white surface here. */
 .p-button.p-button-outlined:not(:disabled) {
   background: var(--color-paper);
@@ -417,7 +417,7 @@ body {
   border-color: color-mix(in oklab, var(--color-accent) 40%, var(--color-border));
 }
 
-/* All cards get a subtle border + soft shadow + smooth transition. PrimeVue's
+/* All cards get a subtle border + soft shadow + smooth transition. OpenVue's
    Card has no border-color token, so the rule lives here. */
 .p-card {
   border: 1px solid var(--color-border);
@@ -526,7 +526,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  /* PrimeVue's drawers slide in over half a second (the phone's product and
+  /* OpenVue's drawers slide in over half a second (the phone's product and
      job drawers come in from the right like a pushed page); for anyone who
      asked for less motion they simply appear. With no animation, Vue's
      transition ends at once, so opening and closing still complete. */
@@ -553,7 +553,7 @@ body {
    A pill on ink at the bottom of the screen, per the design system: transient
    confirmation belongs near the thumb, not over the page title.
 
-   PrimeVue has no token for "make the whole message a dark pill", so the rules
+   OpenVue has no token for "make the whole message a dark pill", so the rules
    live here alongside `.p-card`. NotificationsHost marks messages that carry a
    title or an action with `data-toast-rich`; those keep card corners, because a
    999px radius on a three-line box gives it stadium ends. */
@@ -617,14 +617,14 @@ body {
   border-color: color-mix(in oklab, var(--color-status-warn-fg) 60%, #fff);
 }
 
-/* Never wider than the screen: PrimeVue's 25rem toast is 400px, and centred on
+/* Never wider than the screen: OpenVue's 25rem toast is 400px, and centred on
    a 390px phone it ran past both edges. */
 .p-toast {
   width: min(25rem, calc(100vw - 1.5rem));
 }
 
 /* Bottom-centre would sit under the floating BottomTabBar on mobile; lift it by
-   the same clearance SelectionActionBar uses. `!important` because PrimeVue
+   the same clearance SelectionActionBar uses. `!important` because OpenVue
    writes the toast's `bottom: 20px` as an INLINE style, which beat this rule
    until now — the toast sat on top of the dock. */
 @media (max-width: 760px) {
@@ -633,12 +633,12 @@ body {
   }
 }
 
-/* Toast motion. PrimeVue's keyframes were drawn for a top-right stack: in from
+/* Toast motion. OpenVue's keyframes were drawn for a top-right stack: in from
    scale(0.6), out upward on ease-in. Ours sits on the bottom edge, so it rises
    in from just below its place and settles back down on the way out, both on
-   the strong ease-out. The leave keeps PrimeVue's grid-template-rows collapse,
+   the strong ease-out. The leave keeps OpenVue's grid-template-rows collapse,
    which is what lets the toasts above it close the gap. Unlayered, so these
-   outrank the `primevue` layer at any specificity. */
+   outrank the `openvue` layer at any specificity. */
 @media (prefers-reduced-motion: no-preference) {
   .p-toast .p-toast-message-enter-active {
     animation: aadalen-toast-enter 240ms var(--ease-out);
@@ -794,14 +794,14 @@ body {
    `overflow-hidden` on the control itself. test/frontend/tap-target.spec.ts
    gates both.
 
-   PrimeVue buttons get it without asking: every compact one (small or
+   OpenVue buttons get it without asking: every compact one (small or
    icon-only — a 31–40px control) carries the enlarged hit area on a touch
    screen, and a default-size labelled one opts in with the class. It needs no
-   `relative` (the root is positioned), but two PrimeVue theme rules used to
+   `relative` (the root is positioned), but two OpenVue theme rules used to
    swallow the hit area: `.p-button` clips its overflow, and an icon-only button
    hides its own ::after (`visibility: hidden; width: 0`). These rules are
-   unlayered, so they outrank PrimeVue's theme (in the `primevue` cascade
-   layer) whatever the specificity. PrimeVue's ripple is off in this app, so
+   unlayered, so they outrank OpenVue's theme (in the `openvue` cascade
+   layer) whatever the specificity. OpenVue's ripple is off in this app, so
    nothing needs the clipping.
    test/browser/tap-target.spec.ts measures the result. */
 @media (pointer: coarse) {

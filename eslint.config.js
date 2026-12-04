@@ -15,7 +15,7 @@ const OFF_TOKEN_CLASS = String.raw`(bg|text|border|border-l|border-r|border-t|bo
 export default [
     ...config,
     {
-        // The PrimeVue preset legitimately names the palette scales.
+        // The OpenVue preset legitimately names the palette scales.
         files: ["src/**/*.{vue,ts}"],
         ignores: ["src/preset.ts"],
         rules: {

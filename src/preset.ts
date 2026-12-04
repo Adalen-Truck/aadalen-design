@@ -1,5 +1,5 @@
-import Aura from "@primeuix/themes/aura";
-import { definePreset } from "@primeuix/themes";
+import Aura from "@openvue/themes/aura";
+import { definePreset } from "@openvue/themes";
 
 const LisaPreset = definePreset(Aura, {
     semantic: {

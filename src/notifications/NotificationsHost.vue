@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import Button from "primevue/button";
-import Toast from "primevue/toast";
-import { useToast } from "primevue/usetoast";
+import Button from "openvue/button";
+import Toast from "openvue/toast";
+import { useToast } from "openvue/usetoast";
 import { computed, watch } from "vue";
 
 import { useIsMobile } from "../composables/useIsMobile";
@@ -22,7 +22,7 @@ const isMobile = useIsMobile();
 const toastPosition = computed(() => (isMobile.value ? "bottom-center" as const : "bottom-right" as const));
 
 /**
- * The severity's icon. The message slot replaces PrimeVue's own content, icon
+ * The severity's icon. The message slot replaces OpenVue's own content, icon
  * included, so without this a success and an error were the same ink pill
  * with different words.
  */

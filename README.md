@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | `profil/` | The brand profile from *Ådalen profilmanual*: colours, typefaces, logo rules. `tokens.json` is the source; `tokens.css` is generated from it. | Every product: the Vue apps, TryggJobb, D365, the mail templates, anything else |
 | `logo/` | The original logo files. Never redraw or retype the logo. | Every product |
-| `src/` | The Vue 3 component kit, the Tailwind 4 theme (`theme.css`) and the PrimeVue preset. | The Vue apps: the customer portal, Utleiepark, the handbook |
+| `src/` | The Vue 3 component kit, the Tailwind 4 theme (`theme.css`) and the OpenVue preset. | The Vue apps: the customer portal, Utleiepark, the handbook |
 
 The package ships **source**: the consuming app owns its Vue, Tailwind and
 TypeScript pipeline, as with any workspace package. It has no i18n, store or
@@ -30,11 +30,17 @@ in a build or on a laptop.
 
 ```jsonc
 // package.json
-"@aadalen/ui": "github:Adalen-Truck/aadalen-design#v0.1.0"
+"@aadalen/ui": "github:Adalen-Truck/aadalen-design#v0.2.0"
 ```
 
-A Vue app also lists the peers it uses: `vue`, `vue-router`, `primevue`,
-`@primeuix/themes`, `@tanstack/vue-table`, `tailwindcss` 4. They are optional
+The kit is built on [OpenVue](https://www.npmjs.com/package/openvue), the
+MIT-licensed fork of PrimeVue 4.5.5 (PrimeVue's next major is not MIT). Its
+components, `p-` classes, `--p-` variables and presets are PrimeVue's, so
+PrimeVue 4 documentation applies. Icons are `pi pi-*` classes: load
+`@openvue/openicons/primeicons.css` in the app.
+
+A Vue app also lists the peers it uses: `vue`, `vue-router`, `openvue`,
+`@openvue/themes`, `@tanstack/vue-table`, `tailwindcss` 4. They are optional
 peers so that an app that only takes the profile (React, a mail template)
 installs nothing it does not use.
 
@@ -55,7 +61,7 @@ installs nothing it does not use.
 import LisaPreset from "@aadalen/ui/preset";
 import { UI_LABELS } from "@aadalen/ui";
 
-app.use(PrimeVue, { theme: { preset: LisaPreset } });
+app.use(OpenVue, { theme: { preset: LisaPreset } });
 app.provide(UI_LABELS, labels); // the kit's accessible names, in the app's language
 ```
 

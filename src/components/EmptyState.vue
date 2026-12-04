@@ -35,7 +35,7 @@
  * slot wins.
  */
 import { computed, useSlots } from "vue";
-import Button from "primevue/button";
+import Button from "openvue/button";
 
 type Tone = "neutral" | "error";
 type Variant = "default" | "quiet";

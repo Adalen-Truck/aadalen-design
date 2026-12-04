@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import OverlayBadge from "primevue/overlaybadge";
-import Popover from "primevue/popover";
+import OverlayBadge from "openvue/overlaybadge";
+import Popover from "openvue/popover";
 import { computed, ref } from "vue";
 
 import type { NotificationItem } from "../types/notification";

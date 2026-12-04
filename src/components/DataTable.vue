@@ -67,10 +67,10 @@
  * between distinct lists, which must stay): pages use useFirstUse for that.
  */
 import { computed, getCurrentInstance, ref, type Component, type Ref, unref, useSlots, watch } from "vue";
-import Button from "primevue/button";
-import Skeleton from "primevue/skeleton";
+import Button from "openvue/button";
+import Skeleton from "openvue/skeleton";
 
-import Select from "primevue/select";
+import Select from "openvue/select";
 
 import { matchesSearch } from "../search";
 import ActiveFilterChips from "./ActiveFilterChips.vue";

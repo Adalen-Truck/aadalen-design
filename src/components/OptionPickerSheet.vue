@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from "vue";
-import Button from "primevue/button";
+import Button from "openvue/button";
 
 import BottomSheet from "./BottomSheet.vue";
 import { useUiLabels } from "../labels";

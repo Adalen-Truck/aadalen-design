@@ -35,7 +35,7 @@ import { calloutView } from "./callout";
  *   announced: pass `role="status"` (attrs go to the root).
  *
  * Don't: nest one in a card, stack several, use it for a form error (that is
- * PrimeVue `Message` / the field's own error) or a page's empty state
+ * OpenVue `Message` / the field's own error) or a page's empty state
  * (EmptyState), or box a section with it.
  */
 const props = withDefaults(defineProps<{

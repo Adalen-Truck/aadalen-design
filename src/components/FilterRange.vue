@@ -22,7 +22,7 @@
  * with aria-describedby. The component never judges or corrects the values.
  */
 import { computed, useId } from "vue";
-import InputText from "primevue/inputtext";
+import InputText from "openvue/inputtext";
 
 import { useUiLabels } from "../labels";
 

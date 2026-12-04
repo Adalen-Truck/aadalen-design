@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from "vue";
-import InputText from "primevue/inputtext";
+import InputText from "openvue/inputtext";
 
 import { useCompactSearch } from "../composables/useCompactSearch";
 import { useUiLabels } from "../labels";

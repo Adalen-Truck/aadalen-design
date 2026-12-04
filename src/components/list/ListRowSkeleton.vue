@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import Skeleton from "primevue/skeleton";
+import Skeleton from "openvue/skeleton";
 
 import { listRowBudget, listRowFoldAttrs, listRowGridClass, type ListRowColumn } from "./list-row";
 

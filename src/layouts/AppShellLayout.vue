@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, ref, watch } from "vue";
 import { useRouter } from "vue-router";
-import Button from "primevue/button";
-import Toolbar from "primevue/toolbar";
+import Button from "openvue/button";
+import Toolbar from "openvue/toolbar";
 import { useUiLabels } from "../labels";
 
 type Props = {

@@ -17,7 +17,7 @@
  * and a tap between two pages could land on either. The phone shows one page
  * either side instead of two so the row still fits at 320px.
  */
-import Button from "primevue/button";
+import Button from "openvue/button";
 import { computed } from "vue";
 import { useIsMobile } from "../composables/useIsMobile";
 import { useUiLabels } from "../labels";

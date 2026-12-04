@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import Menu from "primevue/menu";
+import Menu from "openvue/menu";
 import { computed, ref } from "vue";
 import { useRouter } from "vue-router";
 

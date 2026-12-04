@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import { RouterLink } from "vue-router";
-import Skeleton from "primevue/skeleton";
+import Skeleton from "openvue/skeleton";
 import { useIsMobile } from "../composables/useIsMobile";
 import { useUiLabels } from "../labels";
 import type { DetailCrumb } from "../types/detail";

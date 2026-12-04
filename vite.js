@@ -17,21 +17,21 @@
 
 /** Every bare module src/ imports, except vue itself. */
 export const AADALEN_UI_IMPORTS = [
-    "@primeuix/themes",
-    "@primeuix/themes/aura",
+    "@openvue/themes",
+    "@openvue/themes/aura",
     "@tanstack/vue-table",
-    "primevue/button",
-    "primevue/iconfield",
-    "primevue/inputicon",
-    "primevue/inputtext",
-    "primevue/menu",
-    "primevue/overlaybadge",
-    "primevue/popover",
-    "primevue/select",
-    "primevue/skeleton",
-    "primevue/toast",
-    "primevue/toolbar",
-    "primevue/usetoast",
+    "openvue/button",
+    "openvue/iconfield",
+    "openvue/inputicon",
+    "openvue/inputtext",
+    "openvue/menu",
+    "openvue/overlaybadge",
+    "openvue/popover",
+    "openvue/select",
+    "openvue/skeleton",
+    "openvue/toast",
+    "openvue/toolbar",
+    "openvue/usetoast",
     "vue-router"
 ];
 

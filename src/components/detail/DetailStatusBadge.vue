@@ -7,7 +7,7 @@ import { statusBadgeView, type StatusBadgeMark, type StatusBadgeSize } from "./s
  * THE status badge — the one way the app says a status: list rows
  * (ListRowCard's `#status`), detail sublines, table cells. It replaces the
  * dot pill, the custom tinted pills, `TradeInStatusBadge`'s own look and
- * PrimeVue `Tag` for statuses.
+ * OpenVue `Tag` for statuses.
  *
  * A filled tag in the status's colour pair — pale fill, dark text and mark,
  * a hairline of the same colour — chosen over the outlined tag with only a
