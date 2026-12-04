@@ -110,6 +110,10 @@
 
   /* Sidebar ink */
   --color-ink: oklch(0.2071 0.0076 248.19);
+  /* Graphite — the profile manual's #2D2C2C. The selected filter chip: a
+     touch softer and warmer than ink, so it sits beside the petrol button
+     without out-shouting it. */
+  --color-graphite: oklch(0.2942 0.0014 17.2);
 
   /* Text ramp */
   --color-text: oklch(0.27 0.012 250);

@@ -207,7 +207,7 @@ type Props = {
 
 type StatusTone = "ok" | "warn" | "info" | "danger" | "neutral";
 
-// The status marks, as ListRowCard's rail: brand red is the logo's alone.
+// The status marks: brand red is the logo's alone.
 const STATUS_DOT_COLOR: Record<StatusTone, string> = {
     ok: "var(--color-status-ok-mark)",
     warn: "var(--color-status-warn-mark)",

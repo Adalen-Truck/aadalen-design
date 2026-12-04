@@ -8,8 +8,8 @@ import type { DetailStatusTone } from "../../types/detail";
  *   <template #lead><ListRowIcon icon="pi pi-map-marker" /></template>
  *
  * `tone`: `accent` (the default) for a kind of thing; a status tone only when
- * the icon itself says the state (a failed sync) — the rail and the badge
- * usually say that already, and three signals for one state is noise.
+ * the icon itself says the state (a failed sync) — the badge usually says
+ * that already, and two signals for one state is noise.
  */
 withDefaults(defineProps<{
     /** A PrimeIcons class. */

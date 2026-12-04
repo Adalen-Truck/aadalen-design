@@ -1,9 +1,7 @@
 import { computed, inject, onBeforeUnmount, provide, shallowReactive, type ComputedRef, type InjectionKey } from "vue";
 
-import type { DetailStatusTone } from "../../types/detail";
-
 /**
- * The list-row card's pure parts: the tone rail, the figure-column widths and
+ * The list-row card's pure parts: the figure-column widths and
  * the fold rule (ListRowCard, ListRowFigure, ListRowSkeleton). Kept out of the
  * .vue files so the node suite can cover them.
  *
@@ -33,26 +31,6 @@ export const LIST_ROW_TEXT_ROOM_REM = 21;
 
 /** The container widths (rem) theme.css's fold variants can ask about. Keep in step with it. */
 export const LIST_ROW_FOLD_STEPS = [24, 28, 32, 36, 40, 44, 48, 52, 56, 60, 64, 68] as const;
-
-/** Rail tones: DetailStatusBadge's, plus `none` for a list with no status at all. */
-export type ListRowTone = DetailStatusTone | "none";
-
-/**
- * The 4px status rail on the card's left edge, in the status mark tones.
- * `neutral` keeps the rail's space but paints nothing (a settled state beside
- * siblings that have one); `none` drops the rail, for lists with no status.
- */
-export const LIST_ROW_RAILS: Record<Exclude<ListRowTone, "none">, string> = {
-    ok: "bg-status-ok-mark",
-    warn: "bg-status-warn-mark",
-    info: "bg-status-info-mark",
-    danger: "bg-status-danger-mark",
-    neutral: "bg-transparent"
-};
-
-export function listRowRail (tone: ListRowTone): string | null {
-    return tone === "none" ? null : LIST_ROW_RAILS[tone];
-}
 
 /** A figure column's fixed width, from a small set so columns line up down a list. */
 export type ListRowFigureWidth = "xs" | "sm" | "md" | "lg" | "xl";

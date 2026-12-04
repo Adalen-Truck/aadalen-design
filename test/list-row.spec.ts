@@ -3,24 +3,13 @@ import { nextTick } from "vue";
 
 import {
     LIST_ROW_FIGURE_REM, LIST_ROW_FIGURE_WIDTH_CLASS, LIST_ROW_FOLD_STEPS, LIST_ROW_TEXT_ROOM_REM,
-    createListRowRegistry, listRowBudget, listRowFoldAttrs, listRowFoldStep, listRowGridClass, listRowRail,
+    createListRowRegistry, listRowBudget, listRowFoldAttrs, listRowFoldStep, listRowGridClass,
     type ListRowColumn
 } from "../src/components/list/list-row";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 const md: ListRowColumn = { width: "md", repeatsMeta: false };
-
-describe("listRowRail", () => {
-    it("paints the status marks, keeps an empty rail for neutral, and drops it for none", () => {
-        expect(listRowRail("warn")).toBe("bg-status-warn-mark");
-        expect(listRowRail("ok")).toBe("bg-status-ok-mark");
-        expect(listRowRail("info")).toBe("bg-status-info-mark");
-        expect(listRowRail("danger")).toBe("bg-status-danger-mark");
-        expect(listRowRail("neutral")).toBe("bg-transparent");
-        expect(listRowRail("none")).toBeNull();
-    });
-});
 
 describe("listRowBudget", () => {
     it("is nothing for a card with no columns", () => {

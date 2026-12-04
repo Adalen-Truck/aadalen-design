@@ -4,8 +4,7 @@ import { RouterLink, type RouteLocationRaw } from "vue-router";
 
 import type { DetailStatusTone } from "../../types/detail";
 import {
-    LIST_ROW_ITEM, LIST_ROW_UNIFORM, listRowBudget, listRowFoldAttrs, listRowGridClass, listRowRail, provideListRowRegistry,
-    type ListRowTone
+    LIST_ROW_ITEM, LIST_ROW_UNIFORM, listRowBudget, listRowFoldAttrs, listRowGridClass, provideListRowRegistry
 } from "./list-row";
 
 /**
@@ -14,12 +13,15 @@ import {
  * a ListRowGroup (or any `ul.grid.gap-2.grid-cols-[minmax(0,1fr)]`), one per
  * `li`.
  *
- *   ┌─┬────────┬──────────────────────────────┬─────────┬─────────┬──┐
- *   │▌│ #lead  │ eyebrow  INN-00123 [CHIP]     │ #figures│ #status │ ›│
- *   │▌│  48px  │ title    Volvo EC220E (2 lines)│ columns │  9rem   │  │
- *   │▌│        │ meta     2019 · 4 210 timer    │         │         │  │
- *   └─┴────────┴──────────────────────────────┴─────────┴─────────┴──┘
- *    rail (tone)                                                 #trailing
+ *   ┌────────┬──────────────────────────────┬─────────┬─────────┬──┐
+ *   │ #lead  │ eyebrow  INN-00123 [CHIP]     │ #figures│ #status │ ›│
+ *   │  48px  │ title    Volvo EC220E (2 lines)│ columns │  9rem   │  │
+ *   │        │ meta     2019 · 4 210 timer    │         │         │  │
+ *   └────────┴──────────────────────────────┴─────────┴─────────┴──┘
+ *                                                              #trailing
+ *
+ * The status is the badge in `#status`, and only that. Until 0.7.0 a coloured
+ * rail on the card's left edge repeated it; it said nothing the badge did not.
  *
  * Wide, the figures and the status are fixed-width columns, so they line up
  * down the list. Narrow — a phone, a side column — they fold under the text:
@@ -79,8 +81,6 @@ import {
 const props = withDefaults(defineProps<{
     /** Navigate here: the card renders as a RouterLink. */
     to?: RouteLocationRaw
-    /** The status rail. `neutral` keeps an empty rail; `none` drops it (a list with no status). */
-    tone?: ListRowTone
     title?: string
     meta?: string
     /** The mono accent reference on the eyebrow line ("INN-00123", "AO-31330"). */
@@ -99,7 +99,6 @@ const props = withDefaults(defineProps<{
     plain?: boolean
 }>(), {
     to: undefined,
-    tone: "none",
     title: undefined,
     meta: undefined,
     reference: undefined,
@@ -146,7 +145,6 @@ const uniform = inject(LIST_ROW_UNIFORM, false);
 const isPlain = computed(() => props.plain && !props.selecting);
 const isLink = computed(() => props.to !== undefined && !props.selecting && !isPlain.value);
 const element = computed(() => (isPlain.value ? "div" : isLink.value ? RouterLink : "button"));
-const rail = computed(() => listRowRail(props.tone));
 const hasSecondary = computed(() => columns.value.some(column => column.repeatsMeta));
 
 // Slot presence is read at render time, never in a computed: `slots` is not
@@ -196,19 +194,11 @@ function onClick (event: MouseEvent): void {
     data-list-row
     v-on="isLink || isPlain ? {} : { click: onClick }"
   >
-    <span
-      v-if="rail"
-      aria-hidden="true"
-      class="w-1 shrink-0"
-      :class="rail"
-      data-list-row-rail
-    />
-
     <!-- The query container the fold variants ask (list-row.ts). -->
     <span class="@container/list-row min-w-0 flex-1">
       <span
-        class="grid items-center gap-x-3 py-3 pr-3 list-row-wide:gap-x-4 list-row-wide:pr-4"
-        :class="[grid(), rail ? 'pl-3' : 'pl-4']"
+        class="grid items-center gap-x-3 py-3 pr-3 pl-4 list-row-wide:gap-x-4 list-row-wide:pr-4"
+        :class="grid()"
       >
         <span
           v-if="slots.lead"

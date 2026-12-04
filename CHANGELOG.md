@@ -3,6 +3,26 @@
 Each version says what changed and what an app must do to take it.
 See *Releasing* in the README for what a major, minor or patch means.
 
+## 0.7.0 — 2026-12-04
+
+- **The list row has no status rail.** `ListRowCard` loses the coloured strip
+  on its left edge and its `tone` prop; `listRowRail` and `ListRowTone` are no
+  longer exported. The badge in `#status` is the status: the rail repeated it
+  in the same colour and said nothing more. A row whose rail was its only
+  signal needs a badge of its own (the portal's warehouse shelf did).
+- **The list toolbar stays on one row where it fits.** The search is no longer
+  a fixed 28rem: it takes what the filters leave, between 15rem and 28rem.
+  Three chips and a select now keep their search beside them (it used to wrap
+  with 20px to spare); a page with one filter still gets the full 28rem. A
+  long chip row still wraps inside its own column, and the end of the row
+  still drops under the filters when it cannot fit at all.
+- **The selected filter chip is graphite** (`--color-graphite`, the profile
+  manual's #2D2C2C), a little softer and warmer than the sidebar's ink.
+
+**To take it:** remove `tone` from every `<ListRowCard>` and any code that
+only computed it; drop imports of `listRowRail` / `ListRowTone`; update tests
+that look for `[data-list-row-rail]`.
+
 ## 0.6.0 — 2026-12-04
 
 A density and polish pass on the desktop. Colours, typeface, the sidebar and
