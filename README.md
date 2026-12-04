@@ -15,11 +15,12 @@ API dependency: the words it says itself come from the app through
 
 ## Status
 
-**0.1.0** is the move, not the redesign. `src/` is the customer portal's
-`packages/ui` as of `customer-portal@39174a7b`, unchanged, so an app looks
-exactly as it did. `profil/` carries the manual's values but nothing in
-`src/` uses them yet: adopting the profile in each app comes next, one app at
-a time. `profil/tokens.json` lists what the manual still leaves open (`open`).
+`src/` is the customer portal's kit and look, which the profile manual's web
+page (p. 14) was itself drawn from, set in the manual's web typeface, Avenir
+Next (since 0.4.0). `profil/` carries the manual's values as data for the
+products that are not Vue apps; `src/` does not read them. `profil/tokens.json`
+lists what the manual still leaves open (`open`). CHANGELOG.md has the
+history, including the withdrawn 0.3.0.
 
 The manual itself (PDF) is kept out of this public repository. Ask IT for it.
 
@@ -30,7 +31,7 @@ in a build or on a laptop.
 
 ```jsonc
 // package.json
-"@aadalen/ui": "github:Adalen-Truck/aadalen-design#v0.3.0"
+"@aadalen/ui": "github:Adalen-Truck/aadalen-design#v0.4.0"
 ```
 
 The kit is built on [OpenVue](https://www.npmjs.com/package/openvue), the
@@ -47,12 +48,10 @@ installs nothing it does not use.
 ### A Vue app
 
 ```css
-/* The app's stylesheet. Fonts first: the app serves Montserrat itself. */
-@import "@fontsource/montserrat/400.css";
-@import "@fontsource/montserrat/500.css";
-@import "@fontsource/montserrat/600.css";
-@import "@fontsource/montserrat/700.css";
-/* then: */
+/* The app's stylesheet. Fonts first: the app serves them itself. The face is
+   Avenir Next, a licensed font whose files are NOT in this public package;
+   declare them as the family "Aadalen Avenir" (Regular up to weight 500, Demi
+   from 600), plus @fontsource/jetbrains-mono. Then: */
 @import "tailwindcss";
 @import "tailwindcss-primeui";
 @import "@aadalen/ui/theme.css";

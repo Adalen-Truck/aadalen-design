@@ -71,7 +71,7 @@ useDetailChrome().claim(isMobile);
     <div
       v-if="!keyboardOpen"
       v-bind="$attrs"
-      class="bottom-bar-surface fixed inset-x-0 bottom-0 z-40 flex gap-2.5 border-t px-5 pt-3 pb-[calc(12px+env(safe-area-inset-bottom))] *:min-w-0 *:flex-[1_1_auto] [&>*:last-child:not(:first-child)]:flex-[1.4_1_auto] [&>*:has(.p-button-icon-only)]:flex-none [&>.p-button-icon-only]:flex-none [&_.p-button]:h-12 [&_.p-button]:justify-center [&_.p-button]:text-[15px] [&>:not(.p-button)_.p-button]:w-full [&_.p-button.p-button-icon-only]:w-12 [&_.p-button-label]:min-w-0 [&_.p-button-label]:truncate"
+      class="bottom-bar-surface fixed inset-x-0 bottom-0 z-40 flex gap-2.5 border-t px-5 pt-3 pb-[calc(12px+env(safe-area-inset-bottom))] *:min-w-0 *:flex-[1_1_auto] [&>*:last-child:not(:first-child)]:flex-[1.4_1_auto] [&>*:has(.p-button-icon-only)]:flex-none [&>.p-button-icon-only]:flex-none [&_.p-button]:h-12 [&_.p-button]:justify-center [&_.p-button]:text-[15px] [&_.p-button:not(.p-button-icon-only)]:px-3 [&>:not(.p-button)_.p-button]:w-full [&_.p-button.p-button-icon-only]:w-12 [&_.p-button-label]:min-w-0 [&_.p-button-label]:truncate"
       data-mobile-action-bar
     >
       <slot />

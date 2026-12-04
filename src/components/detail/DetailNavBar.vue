@@ -42,9 +42,9 @@ onBeforeUnmount(() => observer?.disconnect());
 /**
  * The back button's width while the title shows: up to 4px short of the
  * title's left edge (`50%` is of the bar's content box, which starts 8px in),
- * and never under the floor. 4px, not more: Montserrat sets "Varemottak" about
- * a tenth wider than the face this was drawn for, and at 320px every pixel of
- * the label counts.
+ * and never under the floor. 4px, not 8: Avenir Next sets "Varemottak" a
+ * pixel or two wider than the face this was drawn for, and at 320px the
+ * label had none to spare.
  */
 const backMaxWidth = computed(() => `max(${BACK_FLOOR}, calc(50% - ${Math.ceil(titleWidth.value / 2) + 4}px))`);
 
@@ -84,7 +84,7 @@ defineEmits<{
   >
     <button
       v-if="backLabel"
-      class="tap-press flex h-11 min-w-11 items-center gap-0.5 rounded-control px-1 text-[14px] font-medium text-accent"
+      class="tap-press flex h-11 min-w-11 items-center gap-0.5 rounded-control px-1.5 text-[15px] font-medium text-accent"
       :class="titleShown ? '' : 'max-w-[70%]'"
       :style="titleShown ? { maxWidth: backMaxWidth } : undefined"
       type="button"
@@ -102,7 +102,7 @@ defineEmits<{
     <span
       ref="titleEcho"
       aria-hidden="true"
-      class="pointer-events-none absolute bottom-1.5 left-1/2 flex h-11 -translate-x-1/2 items-center text-[14px] font-semibold text-text transition-opacity duration-200 motion-reduce:transition-none"
+      class="pointer-events-none absolute bottom-1.5 left-1/2 flex h-11 -translate-x-1/2 items-center text-[15px] font-semibold text-text transition-opacity duration-200 motion-reduce:transition-none"
       :class="titleShown ? 'opacity-100' : 'opacity-0'"
       data-detail-nav-title
       :style="{ maxWidth: titleMaxWidth }"

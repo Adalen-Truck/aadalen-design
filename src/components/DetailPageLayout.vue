@@ -226,7 +226,7 @@ const titleInNav = useTitleUnderNav(useTemplateRef<HTMLElement>("mobileTitle"));
           </h1>
           <div
             v-if="subtitle || $slots.subtitle"
-            class="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-1.5 text-caption text-text-3"
+            class="mt-2 flex flex-wrap items-baseline gap-x-2.5 gap-y-1.5 text-sm text-text-3"
           >
             <slot name="subtitle">
               <span>{{ subtitle }}</span>

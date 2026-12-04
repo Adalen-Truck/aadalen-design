@@ -38,16 +38,17 @@ that the change affects.
 - **`profil/tokens.json` is the source** of the brand. `profil/tokens.css` is
   generated (`pnpm tokens`); `test/tokens.spec.ts` fails when it is stale.
 - **The logo is a file.** Use what is in `logo/`; never draw, trace or type
-  it. `aadalen-pille-hvit.svg` is the original with its two fills swapped
-  (the manual's white pill for petrol), until the official file arrives.
-  Missing variants (symbol, colour variants, business-unit logos) come from
-  the manual's owner, not from a redraw.
-- **Orange is one button per page.** `<Button class="cta">` is the manual's
-  action colour, for the one main thing a customer does there. Everything
-  else is the petrol primary or quieter. Text on it is near-black (AA).
-- **Montserrat runs wide.** Check new chrome at 320px: the app sets it one
-  step under the manual's web sizes for that reason (see CHANGELOG 0.3.0).
+  it. Missing variants (symbol, colour variants, business-unit logos) come
+  from the manual's owner, not from a redraw.
 - **The manual PDF stays out of the repo** (`.gitignore` refuses `*.pdf`).
+- **No font files here either.** Avenir Next is licensed; this repo is public.
+  The tokens name the family ("Aadalen Avenir"); each app serves the files.
+- **The manual describes the apps more than it changes them.** Its web page
+  (p. 14) was drawn from the existing portal: rounded-rectangle buttons, the
+  dark sidebar with the red pill (p. 4), petrol primaries. Before changing a
+  shape or a colour "to match the manual", check that page and ask: 0.3.0
+  re-themed everything from the tag/label rules on p. 10 and had to be
+  withdrawn.
 - **Type-checking is `tsc` with `src/shims-vue.d.ts`**, as in the apps that
   import this source: `.vue` files are not checked by vue-tsc yet.
 

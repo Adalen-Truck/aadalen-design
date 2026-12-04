@@ -60,15 +60,14 @@ export type ListRowFigureWidth = "xs" | "sm" | "md" | "lg" | "xl";
 /**
  *  xs 4.5rem — a year, a short count
  *  sm 6rem   — a short price
- *  md 7.5rem — a price up to seven figures (the default): "1 234 567,00 kr"
- *              in Montserrat's tabular figures
+ *  md 7rem   — a price up to seven figures (the default)
  *  lg 9rem   — the list's headline price, set large
  *  xl 10rem  — a short text value (a place)
  */
 export const LIST_ROW_FIGURE_REM: Record<ListRowFigureWidth, number> = {
     xs: 4.5,
     sm: 6,
-    md: 7.5,
+    md: 7,
     lg: 9,
     xl: 10
 };
@@ -77,7 +76,7 @@ export const LIST_ROW_FIGURE_REM: Record<ListRowFigureWidth, number> = {
 export const LIST_ROW_FIGURE_WIDTH_CLASS: Record<ListRowFigureWidth, string> = {
     xs: "list-row-wide:w-18",
     sm: "list-row-wide:w-24",
-    md: "list-row-wide:w-30",
+    md: "list-row-wide:w-28",
     lg: "list-row-wide:w-36",
     xl: "list-row-wide:w-40"
 };

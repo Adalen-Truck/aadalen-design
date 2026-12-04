@@ -7,11 +7,13 @@
      @import "tailwindcss-primeui";
      @import "@aadalen/ui/theme.css";
 
-   The colours, typeface and shapes follow «Ådalen profilmanual» 1.0 (the
-   brand's values are in profil/tokens.json). The app serves the typeface
-   itself, ahead of Tailwind: Montserrat 400, 500, 600 and 700
-   (`@fontsource/montserrat`). Pair this file with the LisaPreset OpenVue
-   preset from `@aadalen/ui/preset`. */
+   The typeface is Avenir Next, as on aadalen.no (Ådalen profilmanual 1.0,
+   p. 14) and in the logo. It is a licensed face, so its files are NOT in this
+   public package: the app serves them itself, ahead of Tailwind, as the
+   family "Aadalen Avenir" (Regular for weights up to 500, Demi from 600),
+   exactly as the website does. JetBrains Mono (@fontsource) stays the mono
+   face. Pair this file with the LisaPreset OpenVue preset from
+   `@aadalen/ui/preset`. */
 
 /* Mobile breakpoint variant (≤760px) — drives the additive mobile shell.
    `mobile:hidden` / `mobile:pb-...` are no-ops above 760px so the desktop
@@ -85,73 +87,60 @@
    on components, etc.) stays as a regular custom property on :root below.
 */
 @theme {
-  /* ── Colour: the profile manual (Ådalen profilmanual 1.0, p. 8 and 14) ──
-     The brand is mostly white and graphite, with petrol as the calm support
-     colour and red as the logo. These tokens are the manual's values mapped
-     onto the app's vocabulary; profil/tokens.json holds the manual itself.
-     Every text pair below is WCAG AA (4.5:1) on paper, canvas and sunken. */
+  /* Petrol accent — primary actions, focus, hover. One hue (~225°); the ramp is a
+     lightness/chroma progression, so tweak the whole accent by shifting L/C here. */
+  --color-accent: oklch(0.4006 0.0647 218.07);        /* #28647a */
+  --color-accent-strong: oklch(0.3813 0.0647 218.07); /* #1f5163 */
+  --color-accent-soft: oklch(0.95 0.0095 222.06);     /* #e8f0f3 */
+  --color-accent-ink: oklch(0.3393 0.0492 225.34);    /* #173d4b */
 
-  /* Petrol — the brand's blue-green (#152B2E), hue 207.
-       accent-ink    — the manual's petrol itself: primary button fill, checked
-                       controls, the dark chrome (sidebar, heroes, toasts).
-       accent        — petrol lifted to a readable mid tone for interactive TEXT
-                       and rings: links, text buttons, the focus ring, the
-                       active tab. 7.2:1 on paper, 6.6:1 on canvas.
-       accent-strong — accent's hover/pressed step.
-       accent-soft   — the pale tint for selected rows and highlights. */
-  --color-accent: oklch(0.45 0.075 207);              /* #08616a */
-  --color-accent-strong: oklch(0.39 0.065 207);       /* #054f57 */
-  --color-accent-soft: oklch(0.955 0.014 207);        /* #e6f3f5 */
-  --color-accent-ink: oklch(0.2722 0.0285 206.9);     /* #152b2e — manual petrol */
-  --color-accent-ink-hover: oklch(0.33 0.033 207);    /* #203a3e */
-  --color-accent-ink-active: oklch(0.22 0.025 207);   /* #0b1e20 */
-
-  /* Surfaces — white and the manual's web "flate" (#f5f5f7).
-       paper   — raised content: cards, sheets, popovers, inputs. White.
-       canvas  — the page backdrop.
+  /* Surfaces — the neutral elevation ramp, lightest first. Raised content is the
+     brightest ("lifted toward the light"); the page sits below it; recessed wells
+     are darker still. Tune the three L values to warm or cool the whole app.
+       paper   — raised content: cards, sheets, popovers, chips. The whitest.
+       canvas  — the page backdrop (body background).
        sunken  — recessed wells inside content: inset rows, quiet fills, hovers. */
-  --color-paper: oklch(1 0 0);                        /* #ffffff */
-  --color-canvas: oklch(0.9707 0.0027 286.4);         /* #f5f5f7 — manual "flate" */
-  --color-sunken: oklch(0.948 0.003 286);             /* #ededf0 */
+  /* The handoff's "cool" palette (design_handoff_flat_details/theme.js, the
+     Petrol preset's default), from 2026-09-30. The warm set it replaced was
+     paper 0.9945/canvas 0.9558/sunken 0.9173 at hue 84.6. The borders and the
+     text ramp were already cool, so only these three changed. */
+  --color-paper: oklch(1 0 0);                          /* raised content — cards, inputs: white (#ffffff) */
+  --color-canvas: oklch(0.9873 0.0011 197.14);          /* page backdrop — cool near-white (#fafbfb) */
+  --color-sunken: oklch(0.955 0.004 250);               /* recessed wells — one step deeper (#eef0f2) */
 
-  /* The dark chrome — sidebar, hero bands, toasts — is the manual's petrol:
-     on petrol the logo is the white pill (manual p. 4). */
-  --color-ink: oklch(0.2722 0.0285 206.9);            /* #152b2e */
+  /* Sidebar ink */
+  --color-ink: oklch(0.2071 0.0076 248.19);
 
-  /* Text — graphite, the manual's text colour, and two quieter steps.
-     text-3 still carries labels and meta lines at 13px, so it holds AA on
-     every surface: 5.6:1 on paper, 5.2:1 on canvas, 4.8:1 on sunken. */
-  --color-text: oklch(0.2942 0.0014 17.2);            /* #2d2c2c — manual graphite */
-  --color-text-2: oklch(0.44 0.006 286);              /* #525256 */
-  --color-text-3: oklch(0.515 0.008 286);             /* #67676c */
+  /* Text ramp */
+  --color-text: oklch(0.27 0.012 250);
+  --color-text-2: oklch(0.46 0.012 250);
+  /* text-3 is the muted tier, but it still carries labels and meta lines at
+     12.5–13px, so it holds WCAG AA (4.5:1) on every surface: 5.3:1 on paper,
+     5.1:1 on canvas, 4.6:1 on sunken (cool palette). It was 0.6 (3.9 / 3.5:1)
+     before. The handoff's own text-3 (#7f858d) is 3.6:1 on the canvas, so
+     it is not used. */
+  --color-text-3: oklch(0.53 0.01 250);
 
   /* Borders — three steps, quietest last.
        border-strong — interactive control edges (input/select/textarea). A form
                        field on a paper card is an empty box whose ONLY affordance
                        is its outline, so it needs more edge than a static divider.
-       border        — card outlines and section dividers: a hairline.
+       border        — card outlines and section dividers.
        border-2      — internal hairlines (table rows), deliberately near-invisible. */
-  --color-border-strong: oklch(0.76 0.005 286);       /* #b1b1b4 */
-  --color-border: oklch(0.915 0.003 286);             /* #e3e3e5 */
-  --color-border-2: oklch(0.945 0.003 286);           /* #ececef */
+  --color-border-strong: oklch(0.78 0.008 250);
+  --color-border: oklch(0.915 0.004 250);
+  --color-border-2: oklch(0.95 0.003 180);
 
-  /* Ådalen red (#ED1D24) — THE LOGO. Otherwise only the small details the
-     manual allows (a page number, a thin rule), never buttons, links, large
-     titles or surfaces. Errors use the dulled `status-danger` red. */
-  --color-brand-red: oklch(0.6034 0.2343 27.1);       /* #ed1d24 — manual red */
+  /* Brand red — LOGO ONLY. Never buttons / links / accents. */
+  --color-brand-red: oklch(0.5982 0.2265 28.99);      /* #e8261d */
 
-  /* Orange — the manual's action colour, kept for the ONE main thing a
-     customer is meant to do on a page (`.p-button.cta`). The manual sets white
-     text on it, which is 2.5:1; the text here is near-black (6.7:1). */
-  --color-cta: oklch(0.7277 0.1681 61.6);             /* #f08a00 — manual orange */
-  --color-cta-hover: oklch(0.69 0.165 60);            /* #e37e00 */
-  --color-cta-ink: oklch(0.2316 0.0038 286.1);        /* #1d1d1f — manual web text */
-
-  /* Status colors — exposed as `status-ok-fg`, `status-ok-bg`, etc. The manual
-     has none; they are the app's working colours and carry health meaning
-     only. Each pair shares a hue; -fg is the dark foreground (AA on its own
-     -bg and on every surface), -bg the pale tint. Danger is a DULLED red,
-     deliberately distinct from `--color-brand-red`, which stays the logo's. */
+  /* Status colors — exposed as `status-ok-fg`, `status-ok-bg`, etc.
+     Used by OpenVue Tag severity overrides + the occasional ad-hoc badge.
+     Each pair shares a hue; -fg is the dark foreground, -bg the pale tint.
+     All four -fg values are the handoff's "ink" column (text on the pale tint),
+     not its mid "base" tone — danger used to be the odd one out at #b3261e and
+     is now #93291f like the rest. Danger is a DULLED red, deliberately distinct
+     from `--color-brand-red`, which stays logo-only. */
   --color-status-ok-fg: oklch(0.4749 0.1078 152.48);     /* #1e6d3d */
   --color-status-ok-bg: oklch(0.9567 0.0157 154.47);     /* #e9f4ec */
   --color-status-warn-fg: oklch(0.498 0.0997 72.28);     /* #855811 */
@@ -168,78 +157,72 @@
   --color-status-info-mark: #2c6b7d;
   --color-status-danger-mark: #c53b2f;
 
-  /* Type: Montserrat, the manual's profile face, for everything (p. 9: "Ikke
-     bruk andre skrifter"). One family, three names, so call sites keep their
-     intent:
+  /* Type families. Avenir Next for everything you read, as on aadalen.no
+     (profile manual p. 14), under the name the app serves it by; a Mac's own
+     Avenir Next is the first fallback.
        sans    — everything you read.
-       display — titles; the same face, set bold and tightened.
-       mono    — anything meant to be COMPARED or SCANNED: serials, order and
-                 booking references, hour meters, quantities, dates in tables.
-                 Montserrat's tabular figures (`.font-mono` below turns them
-                 on) stack the digits in a column; that is the job the
-                 monospace face did. */
-  --font-sans: "Montserrat", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: "Montserrat", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "Montserrat", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+       display — titles: the same face, in Demi.
+       mono    — JetBrains Mono, for anything meant to be COMPARED or SCANNED
+                 rather than read: serial numbers, order/booking references,
+                 hour meters, quantities, dates in tables. Digits then stack in
+                 a column, which is the whole point; `tabular-nums` alone fixes
+                 digit width but leaves the letters proportional, so an
+                 alphanumeric serial still ragged. Use `font-mono`, and reach
+                 for `tabular-nums` only inside running body text. */
+  --font-sans: "Aadalen Avenir", "Avenir Next", Avenir, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Aadalen Avenir", "Avenir Next", Avenir, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", monospace;
 
-  /* Shape — the whole app's roundness lives here. The manual's shape is the
-     pill (p. 10): buttons, chips and tags are fully round (`rounded-pill`, and
-     the preset). Content keeps soft corners: `rounded-card` for cards and
-     tiles, `rounded-control` for inputs and small boxes, `rounded-sheet` for
-     the mobile bottom-sheet's top corners. */
-  --radius-card: 16px;
-  --radius-control: 10px;
-  --radius-sheet: 24px;
-  --radius-pill: 9999px;
+  /* Shape — the whole app's roundness lives here. `rounded-card` for content
+     cards/tiles, `rounded-control` for buttons/inputs/chips/small controls,
+     `rounded-sheet` for the mobile bottom-sheet's top corners. Tweak these three
+     to restyle the app's feel; call sites use the tokens, not arbitrary px. */
+  --radius-card: 18px;
+  --radius-control: 12px;
+  --radius-sheet: 26px;
 
   /* ── Type scale ────────────────────────────────────────────────────────────
      Generates `text-display`, `text-h1`…`text-h4`, `text-body`, `text-caption`.
-     From the manual's web scale (p. 14), at its mobile step, which is the
-     app's: meta 13px; body one step under the manual (see --text-body). Montserrat is wide, so headings are tightened
-     a little. Display & headings pair with `font-display`, body with
-     `font-sans` (both Montserrat). */
+     Display & headings pair with `font-display`, body/caption with
+     `font-sans` (both Avenir Next). Sizes step down on mobile via the `mobile:` variant
+     at call sites where needed. Tune on the first real screen. */
   --text-display: 2.125rem;     /* 34px — page hero / dashboard headline */
-  --text-display--line-height: 1.12;
-  --text-display--letter-spacing: -0.025em;
+  --text-display--line-height: 1.1;
+  --text-display--letter-spacing: -0.02em;
   --text-display--font-weight: 700;
 
   --text-h1: 1.75rem;           /* 28px — primary page title */
-  --text-h1--line-height: 1.18;
-  --text-h1--letter-spacing: -0.022em;
+  --text-h1--line-height: 1.15;
+  --text-h1--letter-spacing: -0.018em;
   --text-h1--font-weight: 700;
 
   --text-h2: 1.375rem;          /* 22px — section title */
-  --text-h2--line-height: 1.25;
-  --text-h2--letter-spacing: -0.015em;
+  --text-h2--line-height: 1.2;
+  --text-h2--letter-spacing: -0.012em;
   --text-h2--font-weight: 600;
 
-  --text-h3: 1.1875rem;         /* 19px — card title / sub-section (manual h4) */
+  --text-h3: 1.125rem;          /* 18px — card title / sub-section */
   --text-h3--line-height: 1.3;
-  --text-h3--letter-spacing: -0.01em;
+  --text-h3--letter-spacing: -0.006em;
   --text-h3--font-weight: 600;
 
-  --text-h4: 1rem;              /* 16px — small heading / strong label */
-  --text-h4--line-height: 1.4;
+  --text-h4: 0.96875rem;        /* 15.5px — small heading / strong label */
+  --text-h4--line-height: 1.35;
   --text-h4--font-weight: 600;
 
-  --text-body: 0.9375rem;       /* 15px — base body. The manual's web body is
-                                   16–17px; Montserrat runs about 10 % wider and
-                                   taller than most faces, so 15px reads as 16
-                                   and keeps the phone layouts on one line. */
+  --text-body: 0.9375rem;       /* 15px — base body */
   --text-body--line-height: 1.5;
 
-  --text-caption: 0.8125rem;    /* 13px — meta / secondary labels (manual meta) */
-  --text-caption--line-height: 1.4;
+  --text-caption: 0.78125rem;   /* 12.5px — meta / secondary labels */
+  --text-caption--line-height: 1.35;
 
   /* ── Shadows ──────────────────────────────────────────────────────────────
-     Tinted toward petrol and kept low: surfaces are set apart by a hairline
-     border first and a shadow second.
      `shadow-card`  — quiet content surfaces.
      `shadow-hero`  — raised / featured surfaces and detail-page heroes.
      `shadow-glass` — floating chrome (sticky bars, popovers) over content. */
-  --shadow-card: 0 1px 2px rgba(21, 43, 46, 0.05), 0 4px 16px -10px rgba(21, 43, 46, 0.14);
-  --shadow-hero: 0 2px 4px rgba(21, 43, 46, 0.06), 0 16px 40px -18px rgba(21, 43, 46, 0.26);
-  --shadow-glass: 0 -1px 0 rgba(21, 43, 46, 0.04), 0 -10px 30px -16px rgba(21, 43, 46, 0.2);
+  --shadow-card: 0 1px 2px rgba(20, 30, 40, 0.04), 0 6px 22px -12px rgba(20, 30, 40, 0.16);
+  --shadow-hero: 0 2px 4px rgba(20, 30, 40, 0.06), 0 18px 48px -20px rgba(20, 30, 40, 0.28);
+  --shadow-glass: 0 -1px 0 rgba(20, 30, 40, 0.04), 0 -10px 30px -16px rgba(20, 30, 40, 0.22);
 
   /* ── Motion ───────────────────────────────────────────────────────────────
      Three curves. Declared here so Tailwind emits `ease-out`, `ease-in-out`
@@ -269,9 +252,8 @@
      glass). Consumed from component CSS / inline styles, not as Tailwind
      utilities, so they live here rather than in @theme. */
 
-  /* Dark hero surface: petrol, lit from the top-left (the manual's petrol is
-     the dark brand surface, p. 4). */
-  --gradient-hero: linear-gradient(135deg, var(--color-accent-ink-hover), var(--color-ink) 70%);
+  /* Dark hero surface gradient (accent-ink → ink), for surface-hero. */
+  --gradient-hero: linear-gradient(135deg, var(--color-accent-ink), var(--color-ink));
   /* Subtle top-light sheen for raised surfaces. */
   --gradient-accent: linear-gradient(180deg, color-mix(in oklab, var(--color-accent) 6%, var(--color-paper)), var(--color-paper));
   /* Radial accent glow used inside hero surfaces (was inline on the mobile hero). */
@@ -406,95 +388,11 @@ header.sticky h1 {
 
 body {
   font-family: var(--font-sans);
-  font-size: var(--text-body);
+  font-size: 15px;
   line-height: 1.5;
   color: var(--color-text);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-}
-
-/* Scanned figures: `font-mono` is Montserrat (see --font-mono), so turn on its
-   tabular, lining figures and a slashed zero, which tell a serial's 0 from O. */
-.font-mono {
-  font-variant-numeric: tabular-nums lining-nums slashed-zero;
-}
-
-/* Headings in Montserrat: bold, a touch tighter, never synthesised. */
-h1,
-h2,
-h3 {
-  font-synthesis: none;
-}
-
-/* Buttons set their label one step under the manual's UI size (16/15px), as
-   body text does (see --text-body): 15px, and 14px on a phone, where two
-   buttons share a bar. The small and large sizes keep the preset's. */
-.p-button:not(.p-button-sm, .p-button-lg) {
-  font-size: 0.9375rem;
-}
-@media (max-width: 760px) {
-  .p-button:not(.p-button-sm, .p-button-lg) {
-    font-size: 0.875rem;
-  }
-  .p-button:not(.p-button-sm, .p-button-lg, .p-button-icon-only) {
-    padding-inline: 0.875rem;
-  }
-}
-
-/* The ONE main action a customer is meant to take on a page — "Bestill
-   service", "Be om tilbud" — in the manual's orange: `<Button class="cta">`.
-   Near-black text, not the manual's white (2.5:1 fails AA). One per page at
-   most; everything else is the petrol primary or quieter. */
-.p-button.cta:not(.p-button-outlined, .p-button-text, .p-button-link) {
-  background: var(--color-cta);
-  border-color: var(--color-cta);
-  color: var(--color-cta-ink);
-}
-.p-button.cta:not(.p-button-outlined, .p-button-text, .p-button-link):not(:disabled):hover {
-  background: var(--color-cta-hover);
-  border-color: var(--color-cta-hover);
-  color: var(--color-cta-ink);
-}
-.p-button.cta:not(.p-button-outlined, .p-button-text, .p-button-link):not(:disabled):active {
-  background: color-mix(in oklab, var(--color-cta-hover) 88%, var(--color-cta-ink));
-  border-color: color-mix(in oklab, var(--color-cta-hover) 88%, var(--color-cta-ink));
-}
-
-/* Overlays — selects, popovers, menus — open from their trigger: a short fade
-   and 4px rise on the strong ease-out, instead of Aura's scaleY(0.8) unfold.
-   Dialogs settle from 96 %, not 70 %. Unlayered, so these beat the `openvue`
-   layer; reduced motion keeps the fade only. */
-@media (prefers-reduced-motion: no-preference) {
-  .p-connected-overlay-enter-from {
-    opacity: 0;
-    transform: translateY(-4px) scale(0.98);
-  }
-  .p-connected-overlay-leave-to {
-    opacity: 0;
-    transform: translateY(-2px);
-  }
-  .p-connected-overlay-enter-active {
-    transition: opacity 160ms var(--ease-out), transform 160ms var(--ease-out);
-  }
-  .p-connected-overlay-leave-active {
-    transition: opacity 110ms var(--ease-out), transform 110ms var(--ease-out);
-  }
-  .p-dialog-enter-active {
-    transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
-  }
-  .p-dialog-enter-from,
-  .p-dialog-leave-to {
-    opacity: 0;
-    transform: scale(0.96);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .p-connected-overlay-enter-from,
-  .p-connected-overlay-leave-to,
-  .p-dialog-enter-from,
-  .p-dialog-leave-to {
-    transform: none;
-  }
 }
 
 /* OpenVue tabs (carried over) */
@@ -825,8 +723,10 @@ h3 {
   gap: 0.4rem;
   height: 2rem;
   padding: 0 0.75rem;
-  /* A pill, like every button and chip in the profile (manual p. 10). */
-  border-radius: var(--radius-pill);
+  /* The control radius, not a pill: a fully round back affordance reads as a
+     tag rather than a button, and sits oddly against the squarer cards below
+     it. `nav-chip-icon` still rounds fully — an icon-only chip IS a pill. */
+  border-radius: var(--radius-control);
   border: 1px solid var(--color-border);
   background: var(--color-paper);
   font-size: 0.8125rem;

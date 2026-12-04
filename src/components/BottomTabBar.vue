@@ -46,7 +46,7 @@ const emit = defineEmits<{
            side padding is kept tight: a 320px dock of four gives each tab ~65px,
            and nb "Katalog" / "Oppdrag" in bold need ~50 of it. -->
       <span
-        class="flex min-w-0 flex-col items-center gap-1 rounded-control px-1 py-1.5 transition-colors"
+        class="flex min-w-0 flex-col items-center gap-1 rounded-control px-1.5 py-1.5 transition-colors"
         :class="activeKey === item.key ? 'bg-accent-soft text-accent' : 'text-text-3'"
       >
         <i
