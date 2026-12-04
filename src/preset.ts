@@ -1,0 +1,391 @@
+import Aura from "@primeuix/themes/aura";
+import { definePreset } from "@primeuix/themes";
+
+const LisaPreset = definePreset(Aura, {
+    semantic: {
+        primary: {
+            50: "hsl(194, 15%, 96%)",
+            100: "hsl(194, 20%, 90%)",
+            200: "hsl(194, 25%, 82%)",
+            300: "hsl(194, 30%, 72%)",
+            400: "hsl(194, 30%, 61%)",
+            500: "hsl(194, 30%, 50%)",
+            600: "hsl(194, 35%, 38%)",
+            700: "hsl(194, 38%, 28%)",
+            800: "hsl(194, 40%, 20%)",
+            900: "hsl(194, 40%, 14%)",
+            950: "hsl(194, 42%, 8%)"
+        },
+        accent: {
+            50: "hsl(46, 45%, 96%)",
+            100: "hsl(46, 50%, 90%)",
+            200: "hsl(46, 55%, 82%)",
+            300: "hsl(46, 60%, 72%)",
+            400: "hsl(46, 60%, 61%)",
+            500: "hsl(46, 60%, 50%)",
+            600: "hsl(46, 65%, 38%)",
+            700: "hsl(46, 68%, 28%)",
+            800: "hsl(46, 70%, 20%)",
+            900: "hsl(46, 70%, 14%)",
+            950: "hsl(46, 72%, 8%)"
+        },
+        green: {
+            50: "hsl(93, 85%, 96%)",
+            100: "hsl(93, 80%, 90%)",
+            200: "hsl(93, 75%, 80%)",
+            300: "hsl(93, 70%, 68%)",
+            400: "hsl(93, 70%, 58%)",
+            500: "hsl(93, 70%, 47%)",
+            600: "hsl(93, 72%, 38%)",
+            700: "hsl(93, 74%, 30%)",
+            800: "hsl(93, 76%, 22%)",
+            900: "hsl(93, 78%, 16%)",
+            950: "hsl(93, 80%, 9%)"
+        },
+        yellow: {
+            50: "hsl(47, 85%, 96%)",
+            100: "hsl(47, 80%, 90%)",
+            200: "hsl(47, 75%, 80%)",
+            300: "hsl(47, 70%, 68%)",
+            400: "hsl(47, 70%, 58%)",
+            500: "hsl(47, 70%, 47%)",
+            600: "hsl(47, 72%, 38%)",
+            700: "hsl(47, 74%, 30%)",
+            800: "hsl(47, 76%, 22%)",
+            900: "hsl(47, 78%, 16%)",
+            950: "hsl(47, 80%, 9%)"
+        },
+        red: {
+            50: "hsl(0, 85%, 96%)",
+            100: "hsl(0, 80%, 90%)",
+            200: "hsl(0, 75%, 80%)",
+            300: "hsl(0, 70%, 68%)",
+            400: "hsl(0, 70%, 58%)",
+            500: "hsl(0, 70%, 47%)",
+            600: "hsl(0, 72%, 38%)",
+            700: "hsl(0, 74%, 30%)",
+            800: "hsl(0, 76%, 22%)",
+            900: "hsl(0, 78%, 16%)",
+            950: "hsl(0, 80%, 9%)"
+        },
+        blue: {
+            50: "hsl(197, 85%, 96%)",
+            100: "hsl(197, 80%, 90%)",
+            200: "hsl(197, 75%, 80%)",
+            300: "hsl(197, 70%, 68%)",
+            400: "hsl(197, 70%, 58%)",
+            500: "hsl(197, 70%, 47%)",
+            600: "hsl(197, 72%, 38%)",
+            700: "hsl(197, 74%, 30%)",
+            800: "hsl(197, 76%, 22%)",
+            900: "hsl(197, 78%, 16%)",
+            950: "hsl(197, 80%, 9%)"
+        },
+        // The app-wide focus indicator: a SOLID accent outline. Everything that
+        // is not a form field lands here — buttons, links, chips, table rows.
+        //
+        // It is deliberately not the handoff's "accent border + 3px accent-soft
+        // ring": accent-soft on paper is 1.17:1, well under the 3:1 WCAG 2.2 SC
+        // 1.4.11 asks of a focus indicator. That ring only works on an input
+        // because it is paired with `border-color: accent` (6.6:1) and the
+        // BORDER is the visible part -- see formField below. A button or a row
+        // has no border to recolour, so the halo alone would be invisible.
+        // Solid accent carries the same 6.6:1 and matches the hand-written
+        // `.nav-chip` / `.dt-row` focus rules in theme.css.
+        focusRing: { width: "2px", style: "solid", color: "var(--color-accent)", offset: "3px" },
+        // formField is the shared semantic layer used by every input-style
+        // component (InputText, Select, DatePicker, Textarea, ...). Setting
+        // padding/radius here guarantees they all share the same height.
+        formField: {
+            paddingX: "0.875rem",
+            paddingY: "0.625rem",
+            borderRadius: "var(--radius-control)",
+            // The border colour is NOT set here: Aura declares it per colour
+            // scheme, and its colorScheme.light value is emitted after a root-level
+            // one and wins. See formField under colorScheme.light below.
+            focusRing: {
+                width: "3px",
+                style: "solid",
+                color: "var(--color-accent-soft)",
+                offset: "0",
+                shadow: "0 0 0 3px var(--color-accent-soft)",
+            },
+        },
+        colorScheme: {
+            light: {
+                primary: {
+                    color: "var(--color-accent)",
+                    inverseColor: "var(--color-paper)",
+                    hoverColor: "var(--color-accent-strong)",
+                    activeColor: "var(--color-accent-ink)",
+                },
+                highlight: {
+                    background: "var(--color-accent-soft)",
+                    focusBackground: "var(--color-accent-soft)",
+                    color: "var(--color-accent-ink)",
+                    focusColor: "var(--color-accent-ink)",
+                },
+                // The light end of the neutral ramp is bridged to the ÅDALEN surface
+                // tokens so generic component backgrounds/borders/hovers re-theme from
+                // theme.css: 0 = raised content, 50 = page, 100 = sunken well, 200 =
+                // border. The darker steps (400+) stay the neutral ramp — they drive
+                // dark-mode text/inverse, which this app's light shell doesn't surface.
+                // Field edges. Aura's light scheme sets them to {surface.300}, which
+                // the bridge below makes --color-border-2: the LIGHTEST border token,
+                // about 1.1:1 against the field's own white fill, so every input,
+                // select and textarea read as washed out. Controls get the strong
+                // step. This lives here, not on the root formField: a root-level
+                // value is emitted first and overwritten by Aura's colorScheme one
+                // (the skeleton trap below) — which is how fields shipped with
+                // border-2 while the preset said border-strong.
+                formField: {
+                    borderColor: "var(--color-border-strong)",
+                    hoverBorderColor: "color-mix(in oklab, var(--color-text) 30%, var(--color-border-strong))",
+                },
+                surface: {
+                    0: "var(--color-paper)",
+                    50: "var(--color-canvas)",
+                    100: "var(--color-sunken)",
+                    200: "var(--color-border)",
+                    300: "var(--color-border-2)",
+                    400: "hsl(28, 3%, 63%)",
+                    500: "var(--color-text-3)",
+                    600: "var(--color-text-2)",
+                    700: "var(--color-text)",
+                    800: "hsl(28, 3%, 16%)",
+                    900: "hsl(28, 3%, 10%)",
+                    950: "hsl(28, 3%, 5%)"
+                },
+            },
+            dark: {
+                // Dark mode is dormant (the app runs the light shell); these bridge
+                // to the accent tokens so nothing references the raw primary scale.
+                // accent-soft is the lightest accent — the most legible on a dark bg —
+                // and accent-ink the darkest, for text sitting on the accent fill.
+                primary: {
+                    color: "var(--color-accent-soft)",
+                    inverseColor: "var(--color-accent-ink)",
+                    hoverColor: "var(--color-accent-soft)",
+                    activeColor: "var(--color-accent-soft)",
+                },
+                highlight: {
+                    background: "rgba(89, 148, 166, 0.18)",
+                    focusBackground: "rgba(89, 148, 166, 0.28)",
+                    color: "rgba(255,255,255,.87)",
+                    focusColor: "rgba(255,255,255,.87)",
+                },
+                surface: {
+                    0: "#ffffff",
+                    50: "hsl(28, 3%, 97%)",
+                    100: "hsl(28, 3%, 93%)",
+                    200: "hsl(28, 3%, 87%)",
+                    300: "hsl(28, 3%, 79%)",
+                    400: "hsl(28, 3%, 63%)",
+                    500: "hsl(28, 3%, 47%)",
+                    600: "hsl(28, 3%, 35%)",
+                    700: "hsl(28, 3%, 25%)",
+                    800: "hsl(28, 3%, 16%)",
+                    900: "hsl(28, 3%, 10%)",
+                    950: "hsl(28, 3%, 5%)"
+                },
+            },
+        },
+    },
+    components: {
+        // ─── Button ─────────────────────────────────────────────────────
+        // The spec calls for a 42px base height with 600-weight label,
+        // 10px corners, and a petrol primary with darker hover / active.
+        // Text & link variants reuse the petrol family for inline actions.
+        button: {
+            root: {
+                borderRadius: "var(--radius-control)",
+                paddingX: "1rem",
+                paddingY: "0.5rem",
+                gap: "0.5rem",
+                label: { fontWeight: "600" },
+                sm: { paddingX: "0.75rem", paddingY: "0.375rem", fontSize: "0.875rem" },
+                lg: { paddingX: "1.25rem", paddingY: "0.75rem", fontSize: "1rem" },
+                // Petrol primary — all bridged to the accent tokens (theme.css).
+                primary: {
+                    background: "var(--color-accent)",
+                    hoverBackground: "var(--color-accent-strong)",
+                    activeBackground: "var(--color-accent-ink)",
+                    borderColor: "var(--color-accent)",
+                    hoverBorderColor: "var(--color-accent-strong)",
+                    activeBorderColor: "var(--color-accent-ink)",
+                    color: "var(--color-paper)",
+                    hoverColor: "var(--color-paper)",
+                    activeColor: "var(--color-paper)",
+                    focusRing: {
+                        color: "var(--color-accent-soft)",
+                        shadow: "0 0 0 3px var(--color-accent-soft)",
+                    },
+                },
+            },
+            // Ghost / outlined buttons — quiet petrol-on-paper.
+            //
+            // `borderColor` is a plain `root` token, but the label colour and
+            // the hover/active backgrounds are declared by Aura under
+            // `colorScheme.light`, so overriding those at `root` is silently
+            // discarded — both land in the same `:root` rule and Aura's is
+            // emitted last. They therefore live in the colorScheme block below.
+            // Aura's label colour is {surface.500}, a MUTED grey, which is why
+            // outlined buttons read as disabled until it is overridden there.
+            // (Same trap as skeleton; see the note there for how to verify.)
+            outlined: {
+                primary: {
+                    borderColor: "var(--color-border)",
+                },
+                secondary: {
+                    borderColor: "var(--color-border)",
+                },
+            },
+            // Text variants — used for inline actions in cards (e.g. "Se detaljer").
+            text: {
+                primary: {
+                    color: "var(--color-accent-strong)",
+                    hoverBackground: "var(--color-accent-soft)",
+                    activeBackground: "var(--color-accent-soft)",
+                },
+                secondary: {
+                    color: "var(--color-accent-strong)",
+                    hoverBackground: "var(--color-accent-soft)",
+                    activeBackground: "var(--color-accent-soft)",
+                },
+            },
+            // Link variant — "Track order" style minimal CTA.
+            link: {
+                color: "var(--color-accent-strong)",
+                hoverColor: "var(--color-accent-ink)",
+                activeColor: "var(--color-accent-ink)",
+            },
+            colorScheme: {
+                light: {
+                    outlined: {
+                        // Outlined buttons sit ON paper cards, so Aura's
+                        // surface-50 hover is a ~4% lightness step — invisible on a
+                        // small icon-only button. Sunken is a clear step, with a
+                        // deeper press so hover and active stay distinguishable.
+                        // `color` is the full text ramp, not Aura's muted
+                        // {surface.500}: an outlined button is a real action and
+                        // should not read as disabled.
+                        primary: {
+                            color: "var(--color-accent-strong)",
+                            hoverBackground: "var(--color-canvas)",
+                            activeBackground: "var(--color-sunken)",
+                        },
+                        secondary: {
+                            color: "var(--color-text)",
+                            hoverBackground: "var(--color-sunken)",
+                            activeBackground: "color-mix(in oklab, var(--color-sunken) 70%, var(--color-border))",
+                        },
+                    },
+                },
+            },
+        },
+
+        // ─── Card ──────────────────────────────────────────────────────
+        // Bridged to the ÅDALEN tokens (theme.css) so cards re-theme from there:
+        // background = the raised-content surface, radius = the card radius, text =
+        // the text ramp. The border + shadow live in theme.css's `.p-card` rule.
+        card: {
+            root: {
+                background: "var(--color-paper)",
+                color: "var(--color-text)",
+                borderRadius: "var(--radius-card)",
+                shadow: "none",
+            },
+            body: {
+                padding: "var(--card-padding)",
+                gap: "1rem",
+            },
+            title: {
+                fontSize: "1.25rem",
+                fontWeight: "700",
+            },
+            subtitle: {
+                color: "var(--color-text-2)",
+            },
+        },
+
+        // ─── Tag (status pills) ────────────────────────────────────────
+        // Re-tint each severity to the spec's status palette, one token pair
+        // per severity. Brand red is reserved for the logo; danger uses the
+        // handoff's separate dulled red (see the `danger` note below).
+        tag: {
+            root: {
+                borderRadius: "9999px",
+                padding: "0.25rem 0.625rem",
+                fontSize: "0.75rem",
+                fontWeight: "600",
+                gap: "0.375rem",
+            },
+            success: {
+                background: "var(--color-status-ok-bg)",
+                color: "var(--color-status-ok-fg)",
+            },
+            warn: {
+                background: "var(--color-status-warn-bg)",
+                color: "var(--color-status-warn-fg)",
+            },
+            info: {
+                background: "var(--color-status-info-bg)",
+                color: "var(--color-status-info-fg)",
+            },
+            // Danger carries the handoff's dulled red (#93291f on #fbe9e7), NOT
+            // brand red -- that stays logo-only. Danger used to borrow the warn
+            // palette to avoid "an aggressive red", but that made overdue and
+            // due-soon the same colour, which is the one distinction the status
+            // ramp exists to draw.
+            danger: {
+                background: "var(--color-status-danger-bg)",
+                color: "var(--color-status-danger-fg)",
+            },
+            secondary: {
+                background: "var(--color-sunken)",
+                color: "var(--color-text-3)",
+            },
+        },
+
+        // ─── Skeleton ──────────────────────────────────────────────────
+        // Aura fills skeletons with {surface.200}, which this preset bridges
+        // to --color-border — a COOL grey (oklch hue 250) that reads blue-ish
+        // against the warm surface ramp. Loading placeholders use the warm
+        // recessed neutral instead so they blend with the cards they stand in
+        // for, and the shimmer sweeps in paper rather than pure white for the
+        // same reason.
+        //
+        // `background` and `animationBackground` MUST be overridden inside
+        // `colorScheme.light`, not at `root`: Aura declares them there, and
+        // both declarations land in the same `:root` rule, so a root-level
+        // override is emitted FIRST and then overwritten by Aura's own
+        // `--p-skeleton-background: var(--p-surface-200)`. `borderRadius` is
+        // the opposite case — Aura declares it at `root`, so it is overridden
+        // there. Verify with Theme.getComponent("skeleton") after any change:
+        // the generated rule must contain exactly one declaration per token.
+        skeleton: {
+            root: {
+                // Aura's default is {content.border.radius} = 6px, which is too
+                // tight for the block placeholders that stand in for cards and
+                // is why call sites hand-add a radius. 12px is right for text
+                // lines and small blocks; card-sized skeletons still opt up to
+                // `rounded-card` explicitly.
+                borderRadius: "var(--radius-control)",
+            },
+            colorScheme: {
+                light: {
+                    root: {
+                        background: "var(--color-sunken)",
+                        animationBackground: "color-mix(in oklab, var(--color-paper) 40%, transparent)",
+                    },
+                },
+            },
+        },
+
+        // InputText / Select / DatePicker / Textarea all inherit padding,
+        // border-radius and focus-ring from semantic.formField above, so
+        // no per-component overrides are needed here.
+    },
+});
+
+export default LisaPreset;

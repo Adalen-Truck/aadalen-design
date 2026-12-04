@@ -1,48 +1,89 @@
 {
-    "name": "starter",
+    "name": "@aadalen/ui",
+    "version": "0.1.0",
+    "description": "Ådalen's design system: the brand profile (colours, fonts, logos) and the shared Vue 3 component kit. Ships source; the consuming app owns the Vue/Tailwind/TypeScript pipeline.",
     "private": true,
     "type": "module",
     "packageManager": "pnpm@12.16.1",
     "engines": {
-        "node": ">=26"
+        "node": ">=24"
     },
+    "main": "src/index.ts",
+    "types": "src/index.ts",
+    "exports": {
+        ".": {
+            "types": "./src/index.ts",
+            "default": "./src/index.ts"
+        },
+        "./preset": {
+            "types": "./src/preset.ts",
+            "default": "./src/preset.ts"
+        },
+        "./search": {
+            "types": "./src/search.ts",
+            "default": "./src/search.ts"
+        },
+        "./notifications": {
+            "types": "./src/notifications/notifications.ts",
+            "default": "./src/notifications/notifications.ts"
+        },
+        "./vite": {
+            "types": "./vite.d.ts",
+            "default": "./vite.js"
+        },
+        "./theme.css": "./src/styles/theme.css",
+        "./profil/tokens.css": "./profil/tokens.css",
+        "./profil/tokens.json": "./profil/tokens.json",
+        "./logo/*": "./logo/*",
+        "./package.json": "./package.json"
+    },
+    "files": [
+        "src",
+        "profil",
+        "logo",
+        "vite.js",
+        "vite.d.ts"
+    ],
     "scripts": {
-        "dev": "pnpm build:packages && pnpm -r --parallel dev",
-        "dev:api": "pnpm --filter @starter/api dev",
-        "dev:worker": "pnpm --filter @starter/worker dev",
-        "dev:client": "pnpm --filter @starter/client dev",
-        "build": "pnpm -r build",
-        "build:packages": "pnpm -r --filter \"./packages/**\" build",
-        "typecheck": "pnpm -r typecheck",
+        "tokens": "node scripts/build-tokens.mjs",
         "lint": "eslint --max-warnings 0 .",
         "lint:fix": "eslint --fix .",
+        "typecheck": "tsc -p tsconfig.json --noEmit",
         "test": "vitest run",
         "test:coverage": "vitest run --coverage",
-        "e2e": "playwright test",
-        "test:gates": "node e2e/gates/run.mjs",
-        "test:gates:update": "node e2e/gates/run.mjs --update-snapshots",
-        "check": "pnpm build:packages && pnpm lint && pnpm typecheck && pnpm test",
-        "db:up": "docker compose up -d --wait",
-        "db:down": "docker compose down",
-        "db:migrate": "pnpm --filter @starter/database migrate:dev",
-        "db:migration": "pnpm --filter @starter/database migration:create",
-        "db:deploy": "pnpm --filter @starter/database migrate:deploy",
-        "db:reset": "pnpm --filter @starter/database migrate:reset",
-        "openapi": "pnpm --filter @starter/api openapi:export && pnpm --filter @starter/client openapi:generate",
-        "init-project": "node scripts/init-project.mjs"
+        "check": "pnpm lint && pnpm typecheck && pnpm test"
+    },
+    "peerDependencies": {
+        "@primeuix/themes": "^2.0.3",
+        "@tanstack/vue-table": "^9.1.2",
+        "primevue": "^4.5.5",
+        "tailwindcss": "^4.3.3",
+        "vue": "^3.5.41",
+        "vue-router": "^5.2.0"
+    },
+    "peerDependenciesMeta": {
+        "@primeuix/themes": { "optional": true },
+        "@tanstack/vue-table": { "optional": true },
+        "primevue": { "optional": true },
+        "tailwindcss": { "optional": true },
+        "vue": { "optional": true },
+        "vue-router": { "optional": true }
     },
     "devDependencies": {
-        "@axe-core/playwright": "^4.14.1",
         "@drwade/eslint-config": "^2.0.0",
-        "@playwright/test": "^1.64.1",
+        "@primeuix/themes": "^2.0.3",
         "@stylistic/eslint-plugin": "^5.10.0",
-        "@types/node": "^26.6.6",
+        "@tanstack/vue-table": "^9.1.2",
+        "@types/node": "^24.0.0",
         "@vitest/coverage-v8": "^5.1.0",
         "eslint": "^10.14.0",
         "eslint-plugin-vue": "^10.12.0",
+        "primevue": "^4.5.5",
         "typescript": "^6.0.2",
         "typescript-eslint": "^8.72.1",
         "vitest": "^5.1.0",
-        "vue-eslint-parser": "^10.4.1"
+        "vue": "^3.5.41",
+        "vue-eslint-parser": "^10.4.1",
+        "vue-router": "^5.2.0"
     }
 }

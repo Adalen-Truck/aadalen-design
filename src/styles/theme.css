@@ -1,0 +1,997 @@
+/* ─── ÅDALEN shared design system ───────────────────────────────────────────
+   Single source of truth for the design tokens and surface/motion grammar
+   of the Vue apps (@aadalen/ui). Import from an app stylesheet AFTER
+   `@import "tailwindcss"`:
+
+     @import "tailwindcss";
+     @import "tailwindcss-primeui";
+     @import "@aadalen/ui/theme.css";
+
+   The Archivo/Hanken Grotesk/JetBrains Mono `@import`s (@fontsource, served
+   by the app itself) stay in each app's stylesheet, ahead of Tailwind. Pair
+   this file with the LisaPreset PrimeVue preset from `@aadalen/ui/preset`. */
+
+/* Mobile breakpoint variant (≤760px) — drives the additive mobile shell.
+   `mobile:hidden` / `mobile:pb-...` are no-ops above 760px so the desktop
+   render path stays byte-for-byte unchanged. */
+@custom-variant mobile (@media (max-width: 760px));
+
+/* List-row fold variants — ListRowCard's one responsive rule (see
+   src/components/list/list-row.ts). A card's figures and status
+   sit in columns beside the text when the card is wide enough to leave 21rem
+   for the lead, the text and the chevron, and fold under the text when not.
+   The card knows its columns' width, so it writes the width it needs —
+   21rem plus its columns, rounded up to a 4rem step — on its root
+   (`data-list-row-fold`, and `data-list-row-full` counting the
+   `repeats-meta` columns too), and these variants ask its container
+   (`@container/list-row`) that step's question:
+     list-row-wide:    the columns fit beside the text
+     list-row-folded:  they do not; they sit under it
+     list-row-full:    even the repeats-meta columns fit
+   Keep the steps in step with LIST_ROW_FOLD_STEPS. Only meaningful inside a
+   card; outside one neither applies. */
+@custom-variant list-row-wide {
+  @container list-row (min-width: 24rem) { &:where([data-list-row-fold="24"] *) { @slot; } }
+  @container list-row (min-width: 28rem) { &:where([data-list-row-fold="28"] *) { @slot; } }
+  @container list-row (min-width: 32rem) { &:where([data-list-row-fold="32"] *) { @slot; } }
+  @container list-row (min-width: 36rem) { &:where([data-list-row-fold="36"] *) { @slot; } }
+  @container list-row (min-width: 40rem) { &:where([data-list-row-fold="40"] *) { @slot; } }
+  @container list-row (min-width: 44rem) { &:where([data-list-row-fold="44"] *) { @slot; } }
+  @container list-row (min-width: 48rem) { &:where([data-list-row-fold="48"] *) { @slot; } }
+  @container list-row (min-width: 52rem) { &:where([data-list-row-fold="52"] *) { @slot; } }
+  @container list-row (min-width: 56rem) { &:where([data-list-row-fold="56"] *) { @slot; } }
+  @container list-row (min-width: 60rem) { &:where([data-list-row-fold="60"] *) { @slot; } }
+  @container list-row (min-width: 64rem) { &:where([data-list-row-fold="64"] *) { @slot; } }
+  @container list-row (min-width: 68rem) { &:where([data-list-row-fold="68"] *) { @slot; } }
+}
+@custom-variant list-row-folded {
+  @container list-row (width < 24rem) { &:where([data-list-row-fold="24"] *) { @slot; } }
+  @container list-row (width < 28rem) { &:where([data-list-row-fold="28"] *) { @slot; } }
+  @container list-row (width < 32rem) { &:where([data-list-row-fold="32"] *) { @slot; } }
+  @container list-row (width < 36rem) { &:where([data-list-row-fold="36"] *) { @slot; } }
+  @container list-row (width < 40rem) { &:where([data-list-row-fold="40"] *) { @slot; } }
+  @container list-row (width < 44rem) { &:where([data-list-row-fold="44"] *) { @slot; } }
+  @container list-row (width < 48rem) { &:where([data-list-row-fold="48"] *) { @slot; } }
+  @container list-row (width < 52rem) { &:where([data-list-row-fold="52"] *) { @slot; } }
+  @container list-row (width < 56rem) { &:where([data-list-row-fold="56"] *) { @slot; } }
+  @container list-row (width < 60rem) { &:where([data-list-row-fold="60"] *) { @slot; } }
+  @container list-row (width < 64rem) { &:where([data-list-row-fold="64"] *) { @slot; } }
+  @container list-row (width < 68rem) { &:where([data-list-row-fold="68"] *) { @slot; } }
+}
+@custom-variant list-row-full {
+  @container list-row (min-width: 24rem) { &:where([data-list-row-full="24"] *) { @slot; } }
+  @container list-row (min-width: 28rem) { &:where([data-list-row-full="28"] *) { @slot; } }
+  @container list-row (min-width: 32rem) { &:where([data-list-row-full="32"] *) { @slot; } }
+  @container list-row (min-width: 36rem) { &:where([data-list-row-full="36"] *) { @slot; } }
+  @container list-row (min-width: 40rem) { &:where([data-list-row-full="40"] *) { @slot; } }
+  @container list-row (min-width: 44rem) { &:where([data-list-row-full="44"] *) { @slot; } }
+  @container list-row (min-width: 48rem) { &:where([data-list-row-full="48"] *) { @slot; } }
+  @container list-row (min-width: 52rem) { &:where([data-list-row-full="52"] *) { @slot; } }
+  @container list-row (min-width: 56rem) { &:where([data-list-row-full="56"] *) { @slot; } }
+  @container list-row (min-width: 60rem) { &:where([data-list-row-full="60"] *) { @slot; } }
+  @container list-row (min-width: 64rem) { &:where([data-list-row-full="64"] *) { @slot; } }
+  @container list-row (min-width: 68rem) { &:where([data-list-row-full="68"] *) { @slot; } }
+}
+
+/* ─── Design tokens ─────────────────────────────────────────────────────────
+   Declared inside @theme so Tailwind generates utilities automatically:
+   - --color-*    → bg-*, text-*, border-*, ring-*, fill-*, stroke-*
+   - --font-*     → font-* (family)
+   - --radius-*   → rounded-*
+   - --shadow-*   → shadow-*
+   Anything used purely from CSS (PrimeVue token overrides, custom props
+   on components, etc.) stays as a regular custom property on :root below.
+*/
+@theme {
+  /* Petrol accent — primary actions, focus, hover. One hue (~225°); the ramp is a
+     lightness/chroma progression, so tweak the whole accent by shifting L/C here. */
+  --color-accent: oklch(0.4006 0.0647 218.07);        /* #28647a */
+  --color-accent-strong: oklch(0.3813 0.0647 218.07); /* #1f5163 */
+  --color-accent-soft: oklch(0.95 0.0095 222.06);     /* #e8f0f3 */
+  --color-accent-ink: oklch(0.3393 0.0492 225.34);    /* #173d4b */
+
+  /* Surfaces — the neutral elevation ramp, lightest first. Raised content is the
+     brightest ("lifted toward the light"); the page sits below it; recessed wells
+     are darker still. Tune the three L values to warm or cool the whole app.
+       paper   — raised content: cards, sheets, popovers, chips. The whitest.
+       canvas  — the page backdrop (body background).
+       sunken  — recessed wells inside content: inset rows, quiet fills, hovers. */
+  /* The handoff's "cool" palette (design_handoff_flat_details/theme.js, the
+     Petrol preset's default), from 2026-09-30. The warm set it replaced was
+     paper 0.9945/canvas 0.9558/sunken 0.9173 at hue 84.6. The borders and the
+     text ramp were already cool, so only these three changed. */
+  --color-paper: oklch(1 0 0);                          /* raised content — cards, inputs: white (#ffffff) */
+  --color-canvas: oklch(0.9873 0.0011 197.14);          /* page backdrop — cool near-white (#fafbfb) */
+  --color-sunken: oklch(0.955 0.004 250);               /* recessed wells — one step deeper (#eef0f2) */
+
+  /* Sidebar ink */
+  --color-ink: oklch(0.2071 0.0076 248.19);
+
+  /* Text ramp */
+  --color-text: oklch(0.27 0.012 250);
+  --color-text-2: oklch(0.46 0.012 250);
+  /* text-3 is the muted tier, but it still carries labels and meta lines at
+     12.5–13px, so it holds WCAG AA (4.5:1) on every surface: 5.3:1 on paper,
+     5.1:1 on canvas, 4.6:1 on sunken (cool palette). It was 0.6 (3.9 / 3.5:1)
+     before. The handoff's own text-3 (#7f858d) is 3.6:1 on the canvas, so
+     it is not used. */
+  --color-text-3: oklch(0.53 0.01 250);
+
+  /* Borders — three steps, quietest last.
+       border-strong — interactive control edges (input/select/textarea). A form
+                       field on a paper card is an empty box whose ONLY affordance
+                       is its outline, so it needs more edge than a static divider.
+       border        — card outlines and section dividers.
+       border-2      — internal hairlines (table rows), deliberately near-invisible. */
+  --color-border-strong: oklch(0.78 0.008 250);
+  --color-border: oklch(0.915 0.004 250);
+  --color-border-2: oklch(0.95 0.003 180);
+
+  /* Brand red — LOGO ONLY. Never buttons / links / accents. */
+  --color-brand-red: oklch(0.5982 0.2265 28.99);      /* #e8261d */
+
+  /* Status colors — exposed as `status-ok-fg`, `status-ok-bg`, etc.
+     Used by PrimeVue Tag severity overrides + the occasional ad-hoc badge.
+     Each pair shares a hue; -fg is the dark foreground, -bg the pale tint.
+     All four -fg values are the handoff's "ink" column (text on the pale tint),
+     not its mid "base" tone — danger used to be the odd one out at #b3261e and
+     is now #93291f like the rest. Danger is a DULLED red, deliberately distinct
+     from `--color-brand-red`, which stays logo-only. */
+  --color-status-ok-fg: oklch(0.5651 0.1218 152.85);     /* #1e6d3d */
+  --color-status-ok-bg: oklch(0.9567 0.0157 154.47);     /* #e9f4ec */
+  --color-status-warn-fg: oklch(0.498 0.0997 72.28);     /* #855811 */
+  --color-status-warn-bg: oklch(0.9634 0.0256 84.59);    /* #fbf2e0 */
+  --color-status-info-fg: oklch(0.3939 0.0563 220.19);   /* #1d4d5b */
+  --color-status-info-bg: oklch(0.9485 0.0114 217.54);   /* #e6f0f3 */
+  --color-status-danger-fg: oklch(0.4456 0.1432 29.34);  /* #93291f */
+  --color-status-danger-bg: oklch(0.9478 0.0199 25.17);  /* #fbe9e7 */
+  /* Marks — the mid tone of each status, for the small coloured thing that
+     carries the status beside neutral text: a status dot, the icon in an
+     outlined badge, a checklist tick. Too light for text; use `-fg` for that. */
+  --color-status-ok-mark: #2f8a52;
+  --color-status-warn-mark: #b07712;
+  --color-status-info-mark: #2c6b7d;
+  --color-status-danger-mark: #c53b2f;
+
+  /* Type families. Three faces, each with a job:
+       sans    — everything you read.
+       display — Archivo, for titles and labels that should feel industrial.
+       mono    — JetBrains Mono, for anything meant to be COMPARED or SCANNED
+                 rather than read: serial numbers, order/booking references,
+                 hour meters, quantities, dates in tables. Digits then stack in
+                 a column, which is the whole point; `tabular-nums` alone fixes
+                 digit width but leaves the letters proportional, so an
+                 alphanumeric serial still ragged. Use `font-mono`, and reach
+                 for `tabular-nums` only inside running body text. */
+  --font-sans: "Hanken Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Archivo", "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", monospace;
+
+  /* Shape — the whole app's roundness lives here. `rounded-card` for content
+     cards/tiles, `rounded-control` for buttons/inputs/chips/small controls,
+     `rounded-sheet` for the mobile bottom-sheet's top corners. Tweak these three
+     to restyle the app's feel; call sites use the tokens, not arbitrary px. */
+  --radius-card: 18px;
+  --radius-control: 12px;
+  --radius-sheet: 26px;
+
+  /* ── Type scale ────────────────────────────────────────────────────────────
+     Generates `text-display`, `text-h1`…`text-h4`, `text-body`, `text-caption`.
+     Display & headings pair with `font-display` (Archivo); body/caption with
+     `font-sans` (Hanken). Sizes step down on mobile via the `mobile:` variant
+     at call sites where needed. Tune on the first real screen. */
+  --text-display: 2.125rem;     /* 34px — page hero / dashboard headline */
+  --text-display--line-height: 1.1;
+  --text-display--letter-spacing: -0.02em;
+  --text-display--font-weight: 700;
+
+  --text-h1: 1.75rem;           /* 28px — primary page title */
+  --text-h1--line-height: 1.15;
+  --text-h1--letter-spacing: -0.018em;
+  --text-h1--font-weight: 700;
+
+  --text-h2: 1.375rem;          /* 22px — section title */
+  --text-h2--line-height: 1.2;
+  --text-h2--letter-spacing: -0.012em;
+  --text-h2--font-weight: 600;
+
+  --text-h3: 1.125rem;          /* 18px — card title / sub-section */
+  --text-h3--line-height: 1.3;
+  --text-h3--letter-spacing: -0.006em;
+  --text-h3--font-weight: 600;
+
+  --text-h4: 0.96875rem;        /* 15.5px — small heading / strong label */
+  --text-h4--line-height: 1.35;
+  --text-h4--font-weight: 600;
+
+  --text-body: 0.9375rem;       /* 15px — base body */
+  --text-body--line-height: 1.5;
+
+  --text-caption: 0.78125rem;   /* 12.5px — meta / secondary labels */
+  --text-caption--line-height: 1.35;
+
+  /* ── Shadows ──────────────────────────────────────────────────────────────
+     `shadow-card`  — quiet content surfaces.
+     `shadow-hero`  — raised / featured surfaces and detail-page heroes.
+     `shadow-glass` — floating chrome (sticky bars, popovers) over content. */
+  --shadow-card: 0 1px 2px rgba(20, 30, 40, 0.04), 0 6px 22px -12px rgba(20, 30, 40, 0.16);
+  --shadow-hero: 0 2px 4px rgba(20, 30, 40, 0.06), 0 18px 48px -20px rgba(20, 30, 40, 0.28);
+  --shadow-glass: 0 -1px 0 rgba(20, 30, 40, 0.04), 0 -10px 30px -16px rgba(20, 30, 40, 0.22);
+
+  /* ── Motion ───────────────────────────────────────────────────────────────
+     Three curves. Declared here so Tailwind emits `ease-out`, `ease-in-out`
+     and `ease-drawer`; the first two REPLACE Tailwind's defaults
+     (cubic-bezier(0,0,0.2,1) and (0.4,0,0.2,1)), which are too soft to read
+     as deliberate. From CSS, use `var(--ease-out)` etc.
+       ease-out     — anything entering or exiting, and every press. Starts
+                      fast, so the moment the user is watching is the first
+                      frame.
+       ease-in-out  — something already on screen that moves or resizes.
+       ease-drawer  — the sheet / drawer slide (iOS's curve).
+     Hover and colour changes keep the browser's `ease`. `ease-in` is never
+     right for UI (it delays the start); Tailwind's `ease-in` utility is left
+     in place but has no call sites — keep it that way. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* Non-utility design tokens that PrimeVue / page CSS consumes directly. */
+:root {
+  --card-padding: 26px;
+
+  /* ── Rich-paper primitives ─────────────────────────────────────────────
+     Promoted from one-off inline values that previously lived in the mobile
+     components (the PartnerBookingDetailMobile hero glow, the BottomTabBar
+     glass). Consumed from component CSS / inline styles, not as Tailwind
+     utilities, so they live here rather than in @theme. */
+
+  /* Dark hero surface gradient (accent-ink → ink), for surface-hero. */
+  --gradient-hero: linear-gradient(135deg, var(--color-accent-ink), var(--color-ink));
+  /* Subtle top-light sheen for raised surfaces. */
+  --gradient-accent: linear-gradient(180deg, color-mix(in oklab, var(--color-accent) 6%, var(--color-paper)), var(--color-paper));
+  /* Radial accent glow used inside hero surfaces (was inline on the mobile hero). */
+  --glow-accent: radial-gradient(circle, color-mix(in oklab, var(--color-accent) 60%, transparent), transparent 70%);
+  /* Frosted-glass fill + blur for floating chrome (was inline on BottomTabBar). */
+  --glass-fill: rgba(255, 255, 255, 0.75);
+  --glass-blur: blur(14px) saturate(180%);
+
+  /* ── Bottom chrome: one surface ────────────────────────────────────────
+     The three things fixed to the bottom of a phone screen — the tab dock
+     (BottomTabBar), a page's action bar (MobileActionBar) and the
+     select-then-act bar (SelectionActionBar) — are one family, so they share
+     one surface: a near-opaque frosted paper, the upward glass shadow and the
+     standard border. Applied with the `bottom-bar-surface` class below; each
+     component picks its own border SIDES (the dock is outlined, the bars have
+     a top edge). Top sticky bars (list bar, nav bar) are NOT this surface:
+     they stay solid. */
+  --bottom-bar-fill: color-mix(in oklab, var(--color-paper) 90%, transparent);
+  --bottom-bar-blur: blur(14px) saturate(180%);
+  --bottom-bar-border: var(--color-border);
+  --bottom-bar-shadow: var(--shadow-glass);
+
+  /* Clearance for fixed bottom chrome that must sit ABOVE the floating
+     BottomTabBar on mobile: the tab bar is fixed at bottom 12px + safe-area and
+     is ~71px tall, so its top edge is ~83px up — 88px leaves a 5px gap.
+     Consumed by SelectionActionBar, the toast, and AppLayout's content padding
+     while the dock shows; keep in sync with BottomTabBar geometry. */
+  --tab-bar-clearance: calc(88px + env(safe-area-inset-bottom));
+
+  /* The height of a page's action bar (MobileActionBar): 12px + a 48px button
+     + 12px + its 1px top border, plus the safe area. MobileActionBar reserves
+     it in the page flow itself, so content clears the bar with no page
+     padding; keep in sync with MobileActionBar's geometry. */
+  --action-bar-clearance: calc(73px + env(safe-area-inset-bottom));
+
+  /* The background of a flat detail page (DetailPageLayout): the canvas, like
+     every other page — settled 2026-09-30 against paper (the handoff's), which
+     a dev tweak compared. One variable still, so the call stays one line to
+     revisit. Anything on a detail page that must match the page behind it (a
+     sticky bar, a band that should read as page) paints
+     `bg-(--detail-surface)`, not `bg-canvas`. */
+  --detail-surface: var(--color-canvas);
+}
+
+/* ─── Base ──────────────────────────────────────────────────────────────── */
+html,
+body {
+  background-color: var(--color-canvas);
+}
+
+/* ─── Native-app feel guards ────────────────────────────────────────────────
+   Suppress the WebView/browser behaviours that read as "webpage": the grey tap
+   flash, rubber-band overscroll + accidental pull-to-refresh, long-press link
+   callouts, double-tap-zoom delay on controls, text inflation on rotate, and
+   selectable UI chrome. Content text (paragraphs, inputs, dl values) stays
+   selectable. */
+html {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+html,
+body {
+  overscroll-behavior: none;
+}
+
+a,
+button,
+[role="button"],
+label,
+summary {
+  touch-action: manipulation;
+  -webkit-touch-callout: none;
+}
+
+button,
+[role="button"],
+nav,
+.p-button,
+header.sticky h1 {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* iOS zooms the page whenever a focused input is under 16px. PrimeVue inputs
+   default to 14px; bump them to 16px on mobile only so desktop density keeps. */
+@media (max-width: 760px) {
+  .p-inputtext,
+  .p-textarea,
+  .p-select-label,
+  .p-inputnumber-input,
+  .p-datepicker-input,
+  .p-autocomplete-input {
+    font-size: 1rem;
+  }
+}
+
+/* Route-change transition ("screen"): a fast fade + rise so navigation reads as
+   a native screen change instead of an instant DOM swap. Kept under 150ms so it
+   never feels laggy; disabled for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .screen-enter-active {
+    transition: opacity 140ms var(--ease-out), transform 140ms var(--ease-out);
+  }
+  .screen-leave-active {
+    transition: opacity 90ms var(--ease-out);
+  }
+  .screen-enter-from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  .screen-leave-to {
+    opacity: 0;
+  }
+}
+
+/* Confirm dialogs slide up as a bottom sheet on mobile instead of a centered
+   desktop popup. */
+@media (max-width: 760px) {
+  .p-confirmdialog.p-dialog {
+    position: fixed;
+    inset: auto 0 0 0;
+    margin: 0;
+    width: 100%;
+    max-width: none;
+    max-height: none;
+    border-radius: 1.25rem 1.25rem 0 0;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* PrimeVue tabs (carried over) */
+:root {
+  --p-tabs-tablist-background: transparent !important;
+  --p-tabs-tab-active-color: var(--color-accent);
+  --p-tabs-active-bar-background: var(--color-accent);
+  --p-tabs-tab-hover-color: var(--color-accent-strong);
+}
+
+/* Outlined-secondary button = white "chip" used by the topbar
+   (language + profile triggers). PrimeVue's outlined base sets
+   background: transparent, so we paint a white surface here. */
+.p-button.p-button-outlined:not(:disabled) {
+  background: var(--color-paper);
+}
+
+/* Outlined buttons tint their border toward the accent on hover/press. Aura's
+   outlined variant exposes only borderColor / hoverBackground / activeBackground
+   -- there is no hover-border token -- so like `.p-card` below, the rule lives
+   here. On a small icon-only button (an edit pencil in a card header) the fill
+   change alone is too quiet to read as interactive; the border is what sells it.
+   Matches the hover language of `.nav-chip` and clickable cards. */
+.p-button.p-button-outlined:not(:disabled):hover {
+  border-color: color-mix(in oklab, var(--color-accent) 25%, var(--color-border));
+}
+.p-button.p-button-outlined:not(:disabled):active {
+  border-color: color-mix(in oklab, var(--color-accent) 40%, var(--color-border));
+}
+
+/* All cards get a subtle border + soft shadow + smooth transition. PrimeVue's
+   Card has no border-color token, so the rule lives here. */
+.p-card {
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-card);
+  transition: border-color 150ms ease, transform 160ms var(--ease-out), box-shadow 150ms ease;
+}
+
+/* Clickable cards (any card a page opts in with `cursor-pointer`) tint their
+   border on hover and press down 1.5% while held. On a real pointer they also
+   lift 2px with the hero shadow — a tap fires :hover too and would leave a
+   card stuck "lifted" after coming back to a kept-alive list, so the lift is
+   gated to hover-capable, fine pointers. Non-clickable cards stay quiet —
+   no false-affordance. */
+.p-card.cursor-pointer:hover {
+  border-color: color-mix(in oklab, var(--color-accent) 30%, var(--color-border));
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .p-card.cursor-pointer:hover {
+    box-shadow: var(--shadow-hero);
+    transform: translateY(-2px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .p-card.cursor-pointer:active {
+    transform: scale(0.985);
+  }
+}
+
+/* ─── Surface tiers ─────────────────────────────────────────────────────────
+   An intentional, shared vocabulary of card surfaces so heavy card usage stays
+   coherent instead of monotonous. Consumed via the <SurfaceCard> component
+   (@aadalen/ui) or applied directly as utility classes.
+
+   surface-quiet  — default content card. Quiet border + soft shadow.
+   surface-raised — featured/primary card. Top-light sheen + deeper shadow.
+   surface-hero   — dark hero band (detail-page headers, dashboard headline).
+                    Carries the accent glow via ::before. */
+.surface-quiet,
+.surface-raised,
+.surface-hero {
+  position: relative;
+  border-radius: var(--radius-card);
+}
+
+.surface-quiet {
+  background: var(--color-paper);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-card);
+}
+
+.surface-raised {
+  background: var(--gradient-accent);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-hero);
+}
+
+.surface-hero {
+  overflow: hidden;
+  background: var(--gradient-hero);
+  color: #fff;
+  box-shadow: var(--shadow-hero);
+}
+
+/* Accent glow in the top-right of hero surfaces — promoted from the inline
+   radial gradient that lived on the mobile booking hero. */
+.surface-hero::before {
+  content: "";
+  position: absolute;
+  top: -4rem;
+  right: -4rem;
+  width: 16rem;
+  height: 16rem;
+  background: var(--glow-accent);
+  pointer-events: none;
+}
+
+/* Interactive surfaces (opt-in) — every list row and detail card — get the
+   same accent border on hover as clickable cards, the same lift on a real
+   pointer, and a press while held. */
+.surface-quiet.is-interactive,
+.surface-raised.is-interactive {
+  cursor: pointer;
+  transition: border-color 150ms ease, transform 160ms var(--ease-out), box-shadow 150ms ease;
+}
+.surface-quiet.is-interactive:hover,
+.surface-raised.is-interactive:hover {
+  border-color: color-mix(in oklab, var(--color-accent) 30%, var(--color-border));
+}
+/* The lift, for hover-capable fine pointers only — see `.p-card.cursor-pointer`. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .surface-quiet.is-interactive:hover,
+  .surface-raised.is-interactive:hover {
+    box-shadow: var(--shadow-hero);
+    transform: translateY(-2px);
+  }
+}
+/* The press: every list row and detail card gives under the finger. A wide
+   card at 0.975 (tap-press's figure) moves its edges 5px; 0.985 reads the
+   same on a 48px button and stays calm on a full-width row. Declared after
+   the hover lift so a held card is pressed, not lifted. */
+@media (prefers-reduced-motion: no-preference) {
+  .surface-quiet.is-interactive:active,
+  .surface-raised.is-interactive:active {
+    transform: scale(0.985);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* PrimeVue's drawers slide in over half a second (the phone's product and
+     job drawers come in from the right like a pushed page); for anyone who
+     asked for less motion they simply appear. With no animation, Vue's
+     transition ends at once, so opening and closing still complete. */
+  .p-drawer-enter-active,
+  .p-drawer-leave-active {
+    animation: none !important;
+  }
+}
+
+/* ─── Sidebar: the active item ───────────────────────────────────────────────
+   Accent, laid into the ink rail as a left-to-right gradient rather than a flat
+   fill, so the item reads as lit from the rail's edge. Paired with the 3px bar
+   that bleeds off the left edge (rendered by SidebarMenu). This is one of the
+   four sanctioned uses of accent — primary button, links, focus, active nav. */
+.nav-ink-active {
+  background: linear-gradient(
+    90deg,
+    color-mix(in oklab, var(--color-accent) 34%, var(--color-ink)),
+    color-mix(in oklab, var(--color-accent) 16%, var(--color-ink))
+  );
+}
+
+/* ─── Toasts ─────────────────────────────────────────────────────────────────
+   A pill on ink at the bottom of the screen, per the design system: transient
+   confirmation belongs near the thumb, not over the page title.
+
+   PrimeVue has no token for "make the whole message a dark pill", so the rules
+   live here alongside `.p-card`. NotificationsHost marks messages that carry a
+   title or an action with `data-toast-rich`; those keep card corners, because a
+   999px radius on a three-line box gives it stadium ends. */
+.p-toast .p-toast-message {
+  background: var(--color-ink);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 9999px;
+  box-shadow: var(--shadow-hero);
+  color: #fff;
+}
+
+.p-toast .p-toast-message:has([data-toast-rich]) {
+  border-radius: var(--radius-card);
+}
+
+.p-toast .p-toast-message-content {
+  padding: 0.6875rem 1.125rem;
+  gap: 0.5625rem;
+  align-items: center;
+}
+
+.p-toast .p-toast-message:has([data-toast-rich]) .p-toast-message-content {
+  padding: 0.875rem 1.125rem;
+  align-items: flex-start;
+}
+
+/* Severity rides on the ICON, not the ground: the pill stays ink so toasts
+   read as one object, and the colour still says which kind it is. */
+.p-toast .p-toast-message-icon {
+  color: color-mix(in oklab, var(--color-status-ok-fg) 45%, #fff);
+}
+
+.p-toast .p-toast-message-warn .p-toast-message-icon {
+  color: color-mix(in oklab, var(--color-status-warn-fg) 40%, #fff);
+}
+
+.p-toast .p-toast-message-error .p-toast-message-icon {
+  color: color-mix(in oklab, var(--color-status-danger-fg) 45%, #fff);
+}
+
+.p-toast .p-toast-message-info .p-toast-message-icon {
+  color: color-mix(in oklab, var(--color-accent-soft) 80%, #fff);
+}
+
+.p-toast .p-toast-close-button {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.p-toast .p-toast-close-button:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+/* An error must not read as a success: besides its icon it carries a danger
+   edge, and a warning a warn edge. The ground stays ink. */
+.p-toast .p-toast-message-error {
+  border-color: color-mix(in oklab, var(--color-status-danger-fg) 70%, #fff);
+}
+
+.p-toast .p-toast-message-warn {
+  border-color: color-mix(in oklab, var(--color-status-warn-fg) 60%, #fff);
+}
+
+/* Never wider than the screen: PrimeVue's 25rem toast is 400px, and centred on
+   a 390px phone it ran past both edges. */
+.p-toast {
+  width: min(25rem, calc(100vw - 1.5rem));
+}
+
+/* Bottom-centre would sit under the floating BottomTabBar on mobile; lift it by
+   the same clearance SelectionActionBar uses. `!important` because PrimeVue
+   writes the toast's `bottom: 20px` as an INLINE style, which beat this rule
+   until now — the toast sat on top of the dock. */
+@media (max-width: 760px) {
+  .p-toast.p-toast-bottom-center {
+    bottom: var(--tab-bar-clearance) !important;
+  }
+}
+
+/* Toast motion. PrimeVue's keyframes were drawn for a top-right stack: in from
+   scale(0.6), out upward on ease-in. Ours sits on the bottom edge, so it rises
+   in from just below its place and settles back down on the way out, both on
+   the strong ease-out. The leave keeps PrimeVue's grid-template-rows collapse,
+   which is what lets the toasts above it close the gap. Unlayered, so these
+   outrank the `primevue` layer at any specificity. */
+@media (prefers-reduced-motion: no-preference) {
+  .p-toast .p-toast-message-enter-active {
+    animation: aadalen-toast-enter 240ms var(--ease-out);
+  }
+  .p-toast .p-toast-message-leave-active {
+    animation: aadalen-toast-leave 200ms var(--ease-out);
+  }
+  .p-toast .p-toast-message-content {
+    transition: padding 200ms var(--ease-out);
+  }
+
+  @keyframes aadalen-toast-enter {
+    from {
+      opacity: 0;
+      transform: translateY(12px) scale(0.97);
+    }
+  }
+  @keyframes aadalen-toast-leave {
+    to {
+      opacity: 0;
+      margin-bottom: 0;
+      grid-template-rows: 0fr;
+      transform: translateY(8px) scale(0.98);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .p-toast .p-toast-message-enter-active {
+    animation: aadalen-toast-fade-in 200ms ease;
+  }
+  .p-toast .p-toast-message-leave-active {
+    animation: aadalen-toast-fade-out 150ms ease;
+  }
+  .p-toast .p-toast-message-content {
+    transition: padding 150ms ease;
+  }
+
+  @keyframes aadalen-toast-fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes aadalen-toast-fade-out {
+    to {
+      opacity: 0;
+      margin-bottom: 0;
+      grid-template-rows: 0fr;
+    }
+  }
+}
+
+/* ─── Bottom chrome surface ─────────────────────────────────────────────────
+   The one surface of the dock, the action bar and the selection bar (tokens
+   `--bottom-bar-*` above). Sets fill, blur, shadow and border COLOUR only: the
+   component sets which sides carry a border (`border`, `border-t`). In the
+   components layer, so a utility on the element still wins. */
+@layer components {
+  .bottom-bar-surface {
+    background: var(--bottom-bar-fill);
+    -webkit-backdrop-filter: var(--bottom-bar-blur);
+    backdrop-filter: var(--bottom-bar-blur);
+    border-color: var(--bottom-bar-border);
+    box-shadow: var(--bottom-bar-shadow);
+  }
+}
+
+/* ─── Nav chips ──────────────────────────────────────────────────────────────
+   Compact pill triggers for top-bar controls (account, language, profile,
+   notification bell). One fixed 2rem height keeps mixed content — labels,
+   tiny avatars, icons — on a single optical line. `nav-chip-icon` is the
+   square variant for icon-only triggers. */
+.nav-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 2rem;
+  padding: 0 0.75rem;
+  /* The control radius, not a pill: a fully round back affordance reads as a
+     tag rather than a button, and sits oddly against the squarer cards below
+     it. `nav-chip-icon` still rounds fully — an icon-only chip IS a pill. */
+  border-radius: var(--radius-control);
+  border: 1px solid var(--color-border);
+  background: var(--color-paper);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-text);
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 160ms var(--ease-out);
+}
+.nav-chip:hover {
+  background: color-mix(in oklab, var(--color-sunken) 55%, var(--color-paper));
+  border-color: color-mix(in oklab, var(--color-accent) 20%, var(--color-border));
+}
+.nav-chip:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+/* The press: a chip gives a little while held. */
+@media (prefers-reduced-motion: no-preference) {
+  .nav-chip:active {
+    transform: scale(0.96);
+  }
+}
+/* Icon-only variant: a square-ish chip carrying one glyph, so it goes back to a
+   circle. Belongs on the CHIP, never on the icon inside a labelled one — there
+   it stretches the glyph to the full 2rem. */
+.nav-chip-icon {
+  width: 2rem;
+  justify-content: center;
+  padding: 0;
+  border-radius: 9999px;
+}
+
+/* ─── DataTable rows ─────────────────────────────────────────────────────────
+   Bespoke row treatment for the shared <DataTable>. Clickable rows get a quiet
+   accent-tinted hover that matches the card hover language; the last row drops
+   its hairline so it sits flush against the card's rounded bottom edge. */
+.dt-row > td {
+  transition: background-color 120ms ease;
+}
+.dt-row:last-child > td {
+  border-bottom-color: transparent;
+}
+.dt-row.cursor-pointer:hover > td {
+  background: color-mix(in oklab, var(--color-accent) 5%, var(--color-paper));
+}
+.dt-row.cursor-pointer:active > td {
+  background: color-mix(in oklab, var(--color-accent) 10%, var(--color-paper));
+}
+.dt-row.cursor-pointer:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+}
+
+/* ─── Mobile motion & press feedback ────────────────────────────────────────
+   Entrance animations are gated behind prefers-reduced-motion so users who
+   opt out get instant, static UI. `.tap-press` gives interactive rows the
+   native-feeling scale-down on touch. */
+.tap-press {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Expands a control's HIT AREA to the 44px minimum without changing what it
+   paints or how it lays out. Several controls are deliberately small — the
+   30px sheet close button, 34px filter pills, a 24px photo-remove badge — and
+   growing them for real would bloat the design; this grows only the touchable
+   box, centred on the control.
+   Only on coarse pointers, so mouse hit areas and hover targets are unchanged.
+   The pseudo-element needs a positioned ancestor: pair it with `relative` at
+   the call site (an already-`absolute` control is its own containing block and
+   needs nothing), and it must not be clipped — no `truncate` /
+   `overflow-hidden` on the control itself. test/frontend/tap-target.spec.ts
+   gates both.
+
+   PrimeVue buttons get it without asking: every compact one (small or
+   icon-only — a 31–40px control) carries the enlarged hit area on a touch
+   screen, and a default-size labelled one opts in with the class. It needs no
+   `relative` (the root is positioned), but two PrimeVue theme rules used to
+   swallow the hit area: `.p-button` clips its overflow, and an icon-only button
+   hides its own ::after (`visibility: hidden; width: 0`). These rules are
+   unlayered, so they outrank PrimeVue's theme (in the `primevue` cascade
+   layer) whatever the specificity. PrimeVue's ripple is off in this app, so
+   nothing needs the clipping.
+   test/browser/tap-target.spec.ts measures the result. */
+@media (pointer: coarse) {
+  .tap-target::after,
+  .p-button:is(.tap-target, .p-button-sm, .p-button-icon-only)::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    visibility: visible;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+  }
+
+  .p-button:is(.tap-target, .p-button-sm, .p-button-icon-only) {
+    overflow: visible;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* 160ms on the strong ease-out: the press-in is felt on the first frames,
+     the release settles. */
+  .tap-press {
+    transition: transform 160ms var(--ease-out), background-color 150ms ease, border-color 150ms ease;
+  }
+  .tap-press:active {
+    transform: scale(0.975);
+  }
+
+  @keyframes screenIn {
+    from {
+      transform: translateX(26px);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+  .screen-in {
+    animation: screenIn 260ms var(--ease-drawer);
+  }
+
+  @keyframes cardFadeUp {
+    from {
+      transform: translateY(8px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+  /* The list grammar's entrance. On a list's `li`s: the first eight start 30ms
+     apart, the rest come with the eighth, so a long list never waits on its
+     tail. Decorative — the rows are tappable from the first frame — and it
+     runs only for rows that are new to the DOM: a kept-alive list page comes
+     back still, and a filter change animates only the rows it added.
+     Every ListRowGroup's rows get it, not only ListRowItem's: most lists put a
+     plain `<li>` in the group, and used to skip it. Skeleton rows stay still. */
+  .card-fade-up,
+  [data-list-row-group] > ul > li:not([data-list-row-skeleton]) {
+    animation: cardFadeUp 260ms var(--ease-out) both;
+  }
+  :is(.card-fade-up, [data-list-row-group] > ul > li:not([data-list-row-skeleton])):nth-child(2) { animation-delay: 30ms; }
+  :is(.card-fade-up, [data-list-row-group] > ul > li:not([data-list-row-skeleton])):nth-child(3) { animation-delay: 60ms; }
+  :is(.card-fade-up, [data-list-row-group] > ul > li:not([data-list-row-skeleton])):nth-child(4) { animation-delay: 90ms; }
+  :is(.card-fade-up, [data-list-row-group] > ul > li:not([data-list-row-skeleton])):nth-child(5) { animation-delay: 120ms; }
+  :is(.card-fade-up, [data-list-row-group] > ul > li:not([data-list-row-skeleton])):nth-child(6) { animation-delay: 150ms; }
+  :is(.card-fade-up, [data-list-row-group] > ul > li:not([data-list-row-skeleton])):nth-child(7) { animation-delay: 180ms; }
+  :is(.card-fade-up, [data-list-row-group] > ul > li:not([data-list-row-skeleton])):nth-child(n + 8) { animation-delay: 210ms; }
+
+  /* A confirmation arrives. `.arrive` on the block that answers a submit (the
+     sent/signed/approved state): it rises 8px into place as it mounts. Inside
+     it, the element marked `data-arrive-mark` — the check in its well — holds
+     back a beat, then pops. Rare moments, so they get the one overshoot in the
+     app. Nothing here delays interaction: the block is clickable from frame 1. */
+  .arrive {
+    transition: opacity 240ms var(--ease-out), transform 240ms var(--ease-out);
+
+    @starting-style {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+  .arrive [data-arrive-mark] {
+    animation: arriveMark 360ms var(--ease-out) 120ms both;
+  }
+  @keyframes arriveMark {
+    0% {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+    60% {
+      opacity: 1;
+      transform: scale(1.08);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  /* The same pop for a mark that changes in place rather than arriving with a
+     block: the moment a gate opens (the contract read to its last page). Put
+     the class on only when the state changes, never on an element that mounts
+     already done, or every revisit replays it. */
+  .mark-pop {
+    animation: arriveMark 360ms var(--ease-out) both;
+  }
+
+  /* A nudge points at what to do next, after an attempt that could not go
+     through yet (signing before the contract was read). Two dips toward where
+     the reader must go, on the on-screen curve: 640ms all told, but each beat
+     is 160ms and nothing waits on it. `.nudge-down` for "scroll down",
+     `.nudge-forward` for a row that opens. To replay it, remount the element
+     (a :key that changes per attempt): an animation restarts from zero, which
+     is right for a gesture that has no end state to retarget to. */
+  @keyframes nudgeDown {
+    0%, 50%, 100% { transform: translateY(0); }
+    25%, 75% { transform: translateY(4px); }
+  }
+  @keyframes nudgeForward {
+    0%, 50%, 100% { transform: translateX(0); }
+    25%, 75% { transform: translateX(4px); }
+  }
+  .nudge-down {
+    animation: nudgeDown 640ms var(--ease-in-out) both;
+  }
+  .nudge-forward {
+    animation: nudgeForward 640ms var(--ease-in-out) both;
+  }
+
+  /* Quiet opacity fade for the app loader overlay (App.vue). Plain transition
+     on both phases — no animation/fill-mode that could strand the element. */
+  .route-fade-enter-active,
+  .route-fade-leave-active {
+    transition: opacity 200ms ease;
+  }
+  .route-fade-enter-from,
+  .route-fade-leave-to {
+    opacity: 0;
+  }
+}
+
+/* A collapsible DetailSection opens and closes instead of snapping: its
+   content (everything but the summary) grows from nothing and fades in, on the
+   strong ease-out. Needs `::details-content` and `interpolate-size` (Chrome
+   131+); without them the section snaps, as it always did. Opacity-only under
+   reduced motion. */
+details[data-detail-collapsible] {
+  interpolate-size: allow-keywords;
+}
+details[data-detail-collapsible]::details-content {
+  opacity: 0;
+  transition: opacity 200ms var(--ease-out), content-visibility 200ms allow-discrete;
+}
+details[data-detail-collapsible][open]::details-content {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  details[data-detail-collapsible]::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition: block-size 200ms var(--ease-out), opacity 200ms var(--ease-out), content-visibility 200ms allow-discrete;
+  }
+  details[data-detail-collapsible][open]::details-content {
+    block-size: auto;
+  }
+}
+
+/* Reduced motion keeps the list's arrival, gentler: the rows fade in together,
+   with no rise and no stagger. */
+@media (prefers-reduced-motion: reduce) {
+  @keyframes listRowFade {
+    from {
+      opacity: 0;
+    }
+  }
+  .card-fade-up,
+  [data-list-row-group] > ul > li:not([data-list-row-skeleton]) {
+    animation: listRowFade 160ms ease both;
+  }
+}
+
+/* Hidden scrollbar helper for horizontal chip rows / wheel columns. */
+.hide-scrollbar {
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}

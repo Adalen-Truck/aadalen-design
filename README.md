@@ -1,35 +1,105 @@
-# Starter
+# aadalen-design — `@aadalen/ui`
 
-<!-- starter:begin -->
-A template for a new project on the [handbook](https://github.com/Dr-Wade/handbook)'s
-stack, with a small to-do app that runs through every layer: Prisma model, NestJS
-module, Zod contract, OpenAPI, generated client, TanStack Query, PrimeVue page, a
-BullMQ job, and tests at each level.
+Ådalen's design system, in one package:
 
-Start a project from it: `gh repo create <owner>/<name> --template Dr-Wade/starter`,
-then `pnpm install && pnpm init-project <name>`. [`CLAUDE.md`](CLAUDE.md) has the
-whole procedure, and an agent can follow it on its own.
-<!-- starter:end -->
+| Path | What | For |
+| --- | --- | --- |
+| `profil/` | The brand profile from *Ådalen profilmanual*: colours, typefaces, logo rules. `tokens.json` is the source; `tokens.css` is generated from it. | Every product: the Vue apps, TryggJobb, D365, the mail templates, anything else |
+| `logo/` | The original logo files. Never redraw or retype the logo. | Every product |
+| `src/` | The Vue 3 component kit, the Tailwind 4 theme (`theme.css`) and the PrimeVue preset. | The Vue apps: the customer portal, Utleiepark, the handbook |
 
-## Develop
+The package ships **source**: the consuming app owns its Vue, Tailwind and
+TypeScript pipeline, as with any workspace package. It has no i18n, store or
+API dependency: the words it says itself come from the app through
+`UI_LABELS`.
 
-Needs Node 26, pnpm (the version in `package.json`) and Docker.
+## Status
 
-```sh
-cp .env.example .env
-pnpm install
-pnpm db:up && pnpm db:migrate
-pnpm dev
+**0.1.0** is the move, not the redesign. `src/` is the customer portal's
+`packages/ui` as of `customer-portal@39174a7b`, unchanged, so an app looks
+exactly as it did. `profil/` carries the manual's values but nothing in
+`src/` uses them yet: adopting the profile in each app comes next, one app at
+a time. `profil/tokens.json` lists what the manual still leaves open (`open`).
+
+The manual itself (PDF) is kept out of this public repository. Ask IT for it.
+
+## Install
+
+From GitHub, pinned to a tag. The repository is public: no token is needed,
+in a build or on a laptop.
+
+```jsonc
+// package.json
+"@aadalen/ui": "github:Adalen-Truck/aadalen-design#v0.1.0"
 ```
 
-The app is on the `CLIENT_PORT` from `.env`, the API's documentation on
-`/api/docs`. `pnpm check` runs lint, typecheck and tests.
+A Vue app also lists the peers it uses: `vue`, `vue-router`, `primevue`,
+`@primeuix/themes`, `@tanstack/vue-table`, `tailwindcss` 4. They are optional
+peers so that an app that only takes the profile (React, a mail template)
+installs nothing it does not use.
 
-| | |
-| --- | --- |
-| API | NestJS 12, Prisma 7, better-auth, BullMQ 6, Zod 4 |
-| Client | Vue 3.5, PrimeVue 4, Tailwind 4, TanStack Query, vue-i18n |
-| Tests | Vitest 5, Playwright |
-| Deploy | Docker images on GHCR, Dokploy |
+### A Vue app
 
-See [`CLAUDE.md`](CLAUDE.md) for the conventions and how a resource is added.
+```css
+/* The app's stylesheet. Fonts first (the app owns font loading), then: */
+@import "tailwindcss";
+@import "tailwindcss-primeui";
+@import "@aadalen/ui/theme.css";
+
+/* Tailwind does not scan node_modules: point it at the kit's classes. */
+@source "../node_modules/@aadalen/ui/src/**/*.{vue,ts}";
+```
+
+```ts
+// main.ts
+import LisaPreset from "@aadalen/ui/preset";
+import { UI_LABELS } from "@aadalen/ui";
+
+app.use(PrimeVue, { theme: { preset: LisaPreset } });
+app.provide(UI_LABELS, labels); // the kit's accessible names, in the app's language
+```
+
+```ts
+// vite.config.ts (and a Vitest browser config). The package is .vue and .ts
+// source, which Vite's pre-bundler cannot read, and Vite does not scan an
+// excluded package for the modules it imports. This excludes the kit and
+// lists its imports, so a page never re-bundles and reloads mid-session.
+import { aadalenUiOptimizeDeps } from "@aadalen/ui/vite";
+
+optimizeDeps: aadalenUiOptimizeDeps
+// or merge: { include: [...yours, ...aadalenUiOptimizeDeps.include], exclude: [...] }
+```
+
+### Anything else
+
+```css
+@import "@aadalen/ui/profil/tokens.css"; /* --profil-red, --profil-petrol, --profil-font-profile … */
+```
+
+`@aadalen/ui/profil/tokens.json` has the same values with the manual's rules
+for each, and `@aadalen/ui/logo/<file>` the logo files.
+
+## Changing it
+
+`pnpm check` runs lint, typecheck and the tests. After editing
+`profil/tokens.json`, run `pnpm tokens` to regenerate `profil/tokens.css`.
+
+To try a change in an app before releasing it, link it from the app's
+package (`pnpm link ../../../aadalen-design` from `customer-portal/apps/web`, for
+instance) and never commit the link.
+
+## Releasing
+
+1. Bump `version` in `package.json`: **major** when a consumer must change
+   (a token, export or prop renamed or removed), **minor** for anything a user
+   can see, **patch** for a fix that changes nothing visible.
+2. Add the version to `CHANGELOG.md`: what changed and what an app must do.
+   A visible change gets a before/after screenshot.
+3. Merge, then tag the merge commit `v<version>` and push the tag.
+   The apps move to it with a PR each.
+
+## Rights
+
+The Ådalen name, logos and symbol are trademarks of Ådalen Truck AS. This
+repository is public so that builds need no token, not as a licence to use
+them.
