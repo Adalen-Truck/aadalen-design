@@ -1,21 +1,27 @@
+<script setup lang="ts">
+const shadows = [
+    { name: "Card", token: "shadow-card", use: "Quiet content: a hairline under the card." },
+    { name: "Raised", token: "shadow-hero", use: "A featured surface, a record page's hero." },
+    { name: "Floating", token: "shadow-glass", use: "Chrome over content. It casts upward, like the phone's bottom bars." }
+];
+</script>
+
 <template>
   <div class="grid gap-6 md:grid-cols-3">
-    <div class="rounded-card bg-paper p-5 shadow-card">
-      <code class="font-mono text-xs text-text">shadow-card</code>
-      <p class="mt-1 text-caption text-text-2">
-        Quiet content surfaces: a hairline under the card.
+    <div
+      v-for="shadow in shadows"
+      :key="shadow.token"
+      class="rounded-card bg-paper p-5"
+      :class="shadow.token"
+    >
+      <p class="text-h4 text-text">
+        {{ shadow.name }}
       </p>
-    </div>
-    <div class="rounded-card bg-paper p-5 shadow-hero">
-      <code class="font-mono text-xs text-text">shadow-hero</code>
-      <p class="mt-1 text-caption text-text-2">
-        Raised or featured surfaces, a detail page's hero.
+      <p class="text-caption text-text-2">
+        {{ shadow.use }}
       </p>
-    </div>
-    <div class="rounded-card bg-paper p-5 shadow-glass">
-      <code class="font-mono text-xs text-text">shadow-glass</code>
-      <p class="mt-1 text-caption text-text-2">
-        Floating chrome over content: it casts upward, like the bottom bars.
+      <p class="mt-1 font-mono text-xs text-text-3">
+        {{ shadow.token }}
       </p>
     </div>
   </div>

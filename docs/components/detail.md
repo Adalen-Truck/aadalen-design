@@ -1,11 +1,10 @@
 ---
-title: Detail pages
-description: The flat record page, DetailPageLayout, and the parts that fill it — sections, the glance strip, facts, contacts, files, the status badge, cards and the tracker.
+title: Record pages
+description: "The page about one record — a machine, an order, a customer — and the parts that fill it: sections, the headline figures, facts, contacts, files, the status badge, cards and the progress tracker."
 ---
 
 <script setup>
 import DetailPageDemo from "./demos/DetailPageDemo.vue";
-import DetailLoadingDemo from "./demos/DetailLoadingDemo.vue";
 import DetailSectionDemo from "./demos/DetailSectionDemo.vue";
 import DetailGlanceDemo from "./demos/DetailGlanceDemo.vue";
 import DetailFactsDemo from "./demos/DetailFactsDemo.vue";
@@ -17,113 +16,114 @@ import DetailTrackerDemo from "./demos/DetailTrackerDemo.vue";
 import DetailNavBarDemo from "./demos/DetailNavBarDemo.vue";
 </script>
 
-## Which one
-
 | The page has to show… | Use |
 | --- | --- |
-| The record's two to four headline facts, under its title | `DetailGlance` + `DetailGlanceItem` |
-| A page's key figures («12 Planlagt», «3 Forsinket») | the same strip, with an `icon` and `tone` per item |
-| Labelled facts: details, an order's information, a sum | `DetailFacts` + `DetailFact` |
-| A person, and how to reach them | `DetailContact`, then `DetailActionRow`s |
-| A link or an action as a row: call, mail, map, another page | `DetailActionRow` |
-| Documents and photos | `DetailFileRow` |
-| A status, anywhere | `DetailStatusBadge` |
-| A list of like things inside a section: jobs, visits, lines | `DetailCard`s (or `ListRowCard`s for whole records) |
-| Where the record is in its life | `DetailTracker` |
-| That a section has nothing in it | `DetailEmpty` |
+| A whole record: its title, its sections, its actions | [DetailPageLayout](#detailpagelayout) |
+| A block of the page, or that a block is empty | [DetailSection and DetailEmpty](#detailsection-and-detailempty) |
+| Two to four headline figures, or a page's key figures | [DetailGlance](#detailglance) |
+| Labelled facts: details, order information, a sum | [DetailFacts](#detailfacts) |
+| A person, and how to reach them; a link as a row | [DetailContact and DetailActionRow](#detailcontact-and-detailactionrow) |
+| Documents and photos | [DetailFileRow](#detailfilerow) |
+| A status, anywhere | [DetailStatusBadge](#detailstatusbadge) |
+| A list of like things inside a section: visits, jobs | [DetailCard](#detailcard) |
+| Where the record is in its life | [DetailTracker](#detailtracker) |
+| The phone's bar with the way back | [DetailNavBar](#detailnavbar) |
 
-## The page
-
-Every record page is flat: sections sit on the page, divided by hairlines,
-and nothing is boxed. `DetailPageLayout` lays it out. On a desktop, a main
-column carries the title block and the sections, and a side column runs the
-full height beside it under a rule, headed by the page's actions. Below
-1080px the side column stacks under the main one and the actions move up
-under the title, so a tablet in the field never scrolls the whole record to
-act on it.
+## DetailPageLayout
 
 <Demo title="A machine on rent" flush>
   <DetailPageDemo />
 </Demo>
 
-::: details Source
+The frame of every page about one record. The title and the sections fill
+the main column; the actions head a side column beside it.
+
+**When to use**
+- Any page about one thing: a machine, an order, a customer, an agreement.
+
+**Rules**
+- Flat: sections sit on the page between hairlines. Nothing is boxed.
+- Under the title, on one line: the status, the reference, a few words of
+  context.
+- The actions head the side column: at most one primary button, the rest
+  text buttons.
+- On a tablet the side column moves under the main one, and the actions move
+  up under the title.
+- On a phone the page has exactly one footer: its own action bar, or the tab
+  bar when it has no actions.
+- While the record loads, the title and the buttons are grey placeholders,
+  never a stand-in name.
+
+::: tip Do
+Give every state of the page a phone action: «Kontakt Ådalen», «Bestill på
+nytt», or «Prøv igjen» when it failed to load.
+:::
+
+::: details For developers
+
+```ts
+import { DetailPageLayout } from "@aadalen/ui";
+```
+
+| Prop | What it does |
+| --- | --- |
+| `title` | The h1, in the display face. `title-class` only for a record named by an identifier |
+| `subtitle` | A plain subline; the `#subtitle` slot for badge · reference · context |
+| `back-label`, `@back` | «‹ Maskiner» in the phone's nav bar |
+| `crumbs` | The trail in the app's topbar, desktop only; the last crumb is this page |
+| `aside-width`, `aside-padded` | Side column: 360 by default (340 narrow, 380 wide); padding off for sections that run edge to edge |
+| `title-rule` | A rule under the title block |
+| `loading`, `loading-actions` | Skeletons for the title, the current crumb and that many buttons (0 when the actions live elsewhere) |
+
+Slots: default (the main column), `#actions`, `#aside`, `#mobile-actions`
+(the phone's action bar), `#mobile` (compose the phone screen yourself),
+`#mobile-nav`, `#mobile-hero`.
+
+- The side column stacks below 1080px; the phone layout starts at 760px.
+- Leave `#mobile-actions` empty, or let every `v-if` in it be false, and the
+  tab dock stays. Don't pad the content for the action bar: it clears it by
+  itself.
+- `#aside` is wrapped in the side-column scope: sections there are spaced,
+  not ruled, and fact rows lose their hairlines. The scope is not exported.
+- `title` is ignored while `loading`.
 
 <<< ./demos/DetailPageDemo.vue
 
 :::
 
-- **Title block.** `title` is the h1, in the display face; `titleClass`
-  overrides it only for a record named by an identifier. The `subtitle` slot
-  holds badge · reference · context on one baseline (`subtitle` for a plain
-  line).
-- **Actions** (`#actions`): at most one primary, the rest text buttons, all
-  full width in the side column.
-- **Crumbs** (`crumbs`) go to the app's topbar and replace any in-page back
-  link; the last crumb is the current page. Desktop only.
-- **Side column**: `asideWidth` is 360 by default, 340 for a narrow page, 380
-  for a wide one; `asidePadded` off for side sections that run edge to edge.
-  Its sections are spaced, not ruled (see `DetailAsideScope` below).
+## DetailSection and DetailEmpty
 
-### On a phone
-
-At 760px and under (resize this page to see it) the page becomes a nav bar
-with "‹ Parent" (`back-label`, which emits `back`), the title in the page,
-then the main column and the side column. `#mobile` composes a phone screen
-differently when the page needs it.
-
-The phone has exactly one footer, never none. Fill `#mobile-actions` and its
-buttons go in the action bar, fixed to the bottom, and the tab dock steps
-aside; leave it empty, or let every `v-if` in it be false, and the dock
-stays.
-
-::: tip Do
-Give every state of the page a phone action. The fallback is usually
-"Kontakt Ådalen", "Til markedsplassen" or "Bestill på nytt". On a load error,
-offer a way forward ("Prøv igjen"), or leave the slot empty and the dock
-returns.
-:::
-
-::: danger Don't
-Pad the bottom of the content for the action bar: the content clears it by
-itself.
-:::
-
-### Loading
-
-While the record loads, `loading` turns the title, the current crumb and the
-side column's actions into skeletons, so the page never flashes a stand-in
-title that then changes. `loading-actions` says how many buttons are coming
-(and sizes the phone's placeholder bar, one or two), so nothing shifts when
-they arrive; 0 for a page whose actions live elsewhere.
-
-<Demo title="Waiting for the order" flush>
-  <DetailLoadingDemo />
-</Demo>
-
-::: details Source
-
-<<< ./demos/DetailLoadingDemo.vue
-
-:::
-
-## DetailSection
-
-What used to be a card: a title, the content and a hairline under it (none
-under the last section of a column), on a phone too, where a long record
-would otherwise read as one column. `count` sits beside the title in the
-muted face, `note` is a muted word after it ("valgfritt"), `required` adds a
-decorative asterisk, and `#actions` holds the section's own controls at the
-right. In the side column, `size="sm"` sets the quieter title.
-
-`collapsible` renders it as `<details>`, closed unless `open`, for content a
-reader opens on purpose: a permission matrix, a long spec list. Bind
-`v-model:open` to keep the state yourself.
-
-<Demo title="Count, actions, a note, and collapsed">
+<Demo title="Actions, a note, an empty section, and a folded one">
   <DetailSectionDemo />
 </Demo>
 
-::: details Source
+A section is a title, its content and a hairline under it. A section with
+nothing in it says so in one quiet line.
+
+**Rules**
+- A count beside the title when the section is a list.
+- The section's own small text buttons sit on the right of its title.
+- Fold away content a reader opens on purpose: a long list of specifications,
+  a permission matrix.
+- Empty is one quiet line, no box. When a first-time reader needs to know
+  what to do, write a title and a sentence instead.
+
+::: details For developers
+
+```ts
+import { DetailSection, DetailEmpty } from "@aadalen/ui";
+```
+
+| Prop | What it does |
+| --- | --- |
+| `title`, `count`, `note` | The title, a muted count beside it, a muted word after it («valgfritt») |
+| `required` | A decorative asterisk; the controls carry `required` themselves |
+| `size` | `sm` for the side column's quieter title |
+| `collapsible`, `v-model:open` | Renders as `<details>`, closed unless open |
+| `heading-id` | The heading's id, for a control group labelled by it |
+
+`#actions` holds the section's controls. No hairline under the last section
+of a column. `DetailEmpty` takes `text` and an optional `icon`.
 
 <<< ./demos/DetailSectionDemo.vue
 
@@ -131,59 +131,83 @@ reader opens on purpose: a permission matrix, a long spec list. Bind
 
 ## DetailGlance
 
-The overview strip under a page's title: two to four headline facts,
-transparent, between hairlines. Each `DetailGlanceItem` is a sentence-case
-label, the value in the display face, and an optional muted line under it
-(`#sub`); a value that is an absence ("Ikke ennå") passes `muted`.
-
-A strip of four folds into a 2×2 grid below 1180px, phones included; two or
-three stay on one row at every width. `fit` sizes the items to their content,
-for a strip that mixes short figures with a name that must not be cut off;
-below 640px it becomes label / value rows. `rule-top` off when the title
-block already draws a rule.
-
-A page's key figures are the same strip with an `icon` before each label,
-coloured by its `tone`. Only the icon carries the tone: the figure stays in
-the text colour, so four figures read as one row of facts, not four alarms.
-
-<Demo title="A record's glance, and a page's key figures">
+<Demo title="A record's headline figures, and a page's key figures">
   <DetailGlanceDemo />
 </Demo>
 
-::: details Source
+A strip of two to four headline figures under a page's title, between
+hairlines.
+
+**When to use**
+- The few facts a reader looks for first: hours, next service, the price.
+- A page's key figures, each with a coloured icon: «12 Planlagt»,
+  «3 Forsinket».
+
+**Rules**
+- Two to four figures. Four fold into two rows on narrower screens.
+- A figure that is an absence is muted: «Ikke ennå».
+- In key figures only the icon carries the colour; the number stays in the
+  text colour.
+
+::: danger Don't
+Box the figures as tiles, or make them filters. Filtering is the list's job.
+:::
+
+::: details For developers
+
+```ts
+import { DetailGlance, DetailGlanceItem } from "@aadalen/ui";
+```
+
+| Prop | What it does |
+| --- | --- |
+| `label`, `value` | On `DetailGlanceItem`; `#sub` is the muted line under the value |
+| `muted` | For a value that is an absence |
+| `icon`, `tone` | Key figures: `accent`, `ok`, `info`, `warn`, `danger`, `neutral` |
+| `fit` | On `DetailGlance`: items sized to content; label / value rows below 640px |
+| `rule-top` | Off when the title block already draws a rule |
+
+Under a record page's title the strip keeps its own space above; straight in
+`PageLayout` it takes the layout's gap instead.
 
 <<< ./demos/DetailGlanceDemo.vue
 
 :::
 
-::: tip Do
-Let the key figures report. Selecting is the list's filter chips' job.
-:::
-
-::: danger Don't
-Box the figures as KPI tiles, or make them filters.
-:::
-
 ## DetailFacts
 
-A list of labelled facts, in one of three layouts:
-
-| `layout` | Looks like | For |
-| --- | --- | --- |
-| `stack` (default) | label over value, rows spaced | side columns ("Ordreinformasjon") |
-| `rows` | label left, value right, hairlines between | main-column summaries (a sum, an invoice) |
-| `grid` | a fixed label column (`label-width`, 112px) beside the values | dense side panels ("Maskindetaljer", "Om rollen") |
-
-On a phone every layout becomes 44px rows between hairlines. A `DetailFact`
-takes its value as the default slot or `value`; `mono` sets an identifier in
-the mono face, `empty` mutes an absence ("Ikke oppgitt"). In the desktop side
-column `rows` drops its hairlines and is spaced instead.
-
-<Demo title="stack, rows and grid">
+<Demo title="Stacked, in rows, and in a grid">
   <DetailFactsDemo />
 </Demo>
 
-::: details Source
+Labelled facts in one of three layouts: stacked, label over value; in rows,
+label left and value right; or in a grid with a fixed label column.
+
+**When to use**
+- Stacked: in the side column («Ordreinformasjon»).
+- Rows: a summary in the main column, a sum, an invoice.
+- Grid: a dense side panel («Maskindetaljer»).
+
+**Rules**
+- Identifiers in the code face.
+- A missing value is muted: «Ikke oppgitt».
+- On a phone every layout becomes rows between hairlines.
+
+::: details For developers
+
+```ts
+import { DetailFacts, DetailFact } from "@aadalen/ui";
+```
+
+| Prop | What it does |
+| --- | --- |
+| `layout` | On `DetailFacts`: `stack` (default), `rows`, `grid` |
+| `label-width` | The grid's label column, 112px by default |
+| `label`, `value` | On `DetailFact`; the default slot replaces `value` |
+| `mono`, `empty` | An identifier; an absence |
+
+In the desktop side column, `rows` drops its hairlines and is spaced
+instead.
 
 <<< ./demos/DetailFactsDemo.vue
 
@@ -191,175 +215,216 @@ column `rows` drops its hairlines and is spaced instead.
 
 ## DetailContact and DetailActionRow
 
-`DetailContact` is a person: a round avatar with their initials, their name
-and their role. The ways to reach them follow as `DetailActionRow`s.
-
-A `DetailActionRow` is a flat row that goes somewhere: `href` for a phone
-number, an email or a map, `to` for another page in the app. With `button` it
-does something on the page instead (opens a sheet; listen with `@click`). It
-is an icon well, then a label over a value or a single line, and a small
-"leaves the page" arrow on hover for an external link. With neither a
-destination nor `button` it is a plain row: no hover, nothing to click.
-
 <Demo title="A contact, and rows that go somewhere">
   <DetailContactDemo />
 </Demo>
 
-::: details Source
+A person, with their initials, name and role, then the ways to reach them as
+rows. A row can also lead to a map, another page, or open something on this
+one.
+
+**Rules**
+- One row per way to reach someone: phone, e-mail, address.
+- A row that leaves the app shows a small arrow on hover.
+- A row with nowhere to go is plain text: no hover, nothing to click.
+
+::: details For developers
+
+```ts
+import { DetailContact, DetailActionRow } from "@aadalen/ui";
+```
+
+| Prop | What it does |
+| --- | --- |
+| `name`, `role` | On `DetailContact` |
+| `icon`, `label`, `value` | On `DetailActionRow`; without `label` it is one line |
+| `href` | A phone number, an e-mail, a map |
+| `to` | Another page in the app |
+| `button`, `@click` | Acts on this page instead (opens a sheet) |
 
 <<< ./demos/DetailContactDemo.vue
 
 :::
 
-## DetailFileRow and DetailEmpty
-
-`DetailFileRow` is one file: a paper "page" naming its format (from `format`,
-or the name), the name and a meta line, and a download mark that lights up
-with the row. The whole row is the link. `thumbnail` shows a photo in place
-of the glyph, and falls back to the glyph when the browser cannot draw it
-(HEIC outside Safari, a removed file). `#action` is one per-row control
-beside the download mark, a delete.
-
-`DetailEmpty` is a section with nothing in it: one quiet line, no box.
+## DetailFileRow
 
 <Demo title="Documents, and none">
   <DetailFilesDemo />
 </Demo>
 
-::: details Source
+One file: a small sheet naming its format («PDF», «XLS»), the name, a line
+about it, and a download mark. The whole row is the link.
+
+**Rules**
+- A photo shows a small picture of itself instead of the sheet; one the
+  browser cannot draw falls back to the sheet.
+- At most one extra control per row, such as delete.
+- No files: one quiet line.
+
+::: details For developers
+
+```ts
+import { DetailFileRow } from "@aadalen/ui";
+```
+
+| Prop | What it does |
+| --- | --- |
+| `href`, `name`, `meta` | The link, the name, the line under it |
+| `format` | A file name or MIME type, when the name does not say the format |
+| `thumbnail` | A small image of the file, for photos |
+| `download-label` | The download mark's name and tooltip («Last ned»); the app's own label when omitted |
+
+`#action` is the per-row control. Name the row in its `aria-label`: «Slett
+Skade gaffelkjede.jpg».
 
 <<< ./demos/DetailFilesDemo.vue
 
 :::
 
-::: tip Do
-Name the row in the action's `aria-label` ("Slett Skade gaffelkjede.jpg").
-For a first-run state that should say what to do, use a title and a sentence
-instead of `DetailEmpty`.
-:::
-
 ## DetailStatusBadge
 
-The one way the app says a status: list rows, detail sublines, table cells.
-A filled tag in the status's colour pair. `tone` carries health, not
-progress:
-
-| `tone` | Means |
-| --- | --- |
-| `ok` | done, in order |
-| `info` | a normal step: planned, assigned, in progress |
-| `warn` | needs attention: due soon, waiting on the reader |
-| `danger` | overdue or failed |
-| `neutral` | no colour: skipped, cancelled, a category |
-
-`icon` overrides the tone's icon with one that says the state (`pi pi-send`
-for submitted). `mark="dot"` swaps the icon for a dot, and `size="sm"` (20px)
-is for dense rows and table cells. A neutral status with no icon is a faint
-fill; with an icon or a dot, an outline.
-
-<Demo title="Tones, own icons, and the dense table variant" surface="paper">
+<Demo title="Colours, own icons, and the small size for tables" surface="paper">
   <DetailStatusBadgeDemo />
 </Demo>
 
-::: details Source
+The one way the apps show a status: in list rows, under a title, in table
+cells.
+
+**Rules**
+- The colour says health, not progress: green done, blue a normal step,
+  yellow waits on the reader, red overdue or failed, grey no colour at all.
+- An icon of its own can say the state: a paper plane for «Bud sendt».
+- In dense tables, the small size, with a dot in place of the icon.
+
+::: tip Do
+Keep «Tildelt» and «Pågår» blue: they are normal steps. Yellow only when the
+reader must act.
+:::
+
+::: danger Don't
+Recolour it by hand, or use it for a count or a category.
+:::
+
+::: details For developers
+
+```ts
+import { DetailStatusBadge } from "@aadalen/ui";
+```
+
+| Prop | What it does |
+| --- | --- |
+| `tone`, `label` | `ok`, `info`, `warn`, `danger`, `neutral` |
+| `icon` | A PrimeIcons class instead of the tone's icon: `pi pi-send` |
+| `mark` | `dot` in place of the icon |
+| `size` | `sm` (20px) for tables and dense rows |
+
+A neutral badge with no icon is a faint fill; with an icon or a dot, an
+outline. A category chip on a card is `ListRowCard`'s `chip`.
 
 <<< ./demos/DetailStatusBadgeDemo.vue
 
 :::
 
-::: tip Do
-Use `warn` only for what needs the reader. "Tildelt" and "Pågår" are normal
-steps: `info`.
-:::
-
-::: danger Don't
-Recolour it by hand, put a `Tag` beside it, or use it for a count or a
-category chip (`ListRowCard`'s `chip` is that). Don't use the brand red for a
-status: errors use the dulled `danger`.
-:::
-
 ## DetailCard
-
-Sections are never boxed, but when a section is a list of like things, each
-item is a card: the app's one list-item surface, the same as `ListRowCard`'s.
-Put the cards in a `ul` with an 8px gap (`grid grid-cols-[minmax(0,1fr)]
-gap-2`); the card renders as the `li`. `highlighted` outlines the one the
-page is about ("this visit"), `interactive` adds the hover lift for a card
-that opens something.
 
 <Demo title="Visits to one machine">
   <DetailCardDemo />
 </Demo>
 
-::: details Source
+When a section is a list of like things, each one is a card, 8px apart.
+
+**Rules**
+- For free-form items inside a section: visits, service jobs, invoice lines.
+- Outline the one the page is about: «this visit».
+- A whole record with a status and figures, the kind a list page shows, is a
+  list row card instead, see [Lists](./lists.html).
+
+::: details For developers
+
+```ts
+import { DetailCard } from "@aadalen/ui";
+```
+
+| Prop | What it does |
+| --- | --- |
+| `highlighted` | Outlines the one the page is about |
+| `interactive` | The hover lift, for a card that opens something |
+| `as` | The element, `li` by default |
+
+Put the cards in `<ul class="grid grid-cols-[minmax(0,1fr)] gap-2">`.
 
 <<< ./demos/DetailCardDemo.vue
 
 :::
 
-::: danger Don't
-Use it for a whole record with a status and figures, a row a list page would
-show: that is `ListRowCard`. `DetailCard` is for free-form content.
-:::
-
 ## DetailTracker
-
-Where a record is in its life: an order on its way, a trade-in under
-assessment, a bid waiting for an answer. It is the one raised card on such a
-page, since it answers the reader's first question. Done steps are in the
-accent; the current one is an accent ring, or warn when it waits on the
-reader (`attention`). A step may carry a short `note`. It runs across the
-card where the card is wide enough and down it where not, decided by the
-card's own width, not the viewport's. `#footer` sits under a hairline inside
-(who carries an order, a delivery remark).
 
 <Demo title="An order, and a trade-in waiting on the customer">
   <DetailTrackerDemo />
 </Demo>
 
-::: details Source
+Where a record is in its life: an order on its way, a trade-in being
+assessed, a bid waiting for an answer.
+
+**Rules**
+- The one raised card on the page: it answers the reader's first question.
+- Done steps in petrol; the current one is ringed, in yellow when it waits on
+  the reader.
+- A short note per step: a date, «Venter på deg».
+- It runs across when there is room and down when there is not.
+
+::: details For developers
+
+```ts
+import { DetailTracker, type DetailTrackerStep } from "@aadalen/ui";
+```
+
+| Prop | What it does |
+| --- | --- |
+| `steps` | `{ key, label, state: "done" \| "now" \| "todo", attention?, note? }` |
+| `aria-label` | The list's name, «Ordrens fremdrift». Always give one |
+| `labels` | `{ done, current }`: the state in words for a screen reader |
+
+`#footer` sits under a hairline inside the card. Across or down is decided
+by the card's own width, not the window's.
 
 <<< ./demos/DetailTrackerDemo.vue
 
 :::
 
-::: tip Do
-Pass `labels` in the page's language: the state is said in words for a
-screen reader, never by colour alone.
-:::
-
 ## DetailNavBar
-
-The phone's nav bar on every page with a parent: "‹ Parent" on the left, the
-page's own icon actions on the right, and, once the h1 has scrolled under it
-(`title-shown`), the title in the middle and a hairline under the bar. The
-back label is the only way out of the page, so against a long title it keeps
-its room and the title gives way. `DetailPageLayout` renders it for record
-pages and `PageLayout` for a flow page with a parent; `inline` is for a bar
-at the head of a container with its own scroller (a drawer).
 
 <Demo title="Before and after the title scrolls under" phone flush>
   <DetailNavBarDemo />
 </Demo>
 
-::: details Source
+The phone's top bar on every page with a parent: the way back, «Maskiner»,
+on the left, the page's icon buttons on the right. Once the title scrolls under it, the
+bar takes the title.
+
+**Rules**
+- The way back is the only way out, so it keeps its room; a long title gives
+  way.
+- The page's own actions sit on the right, as icons.
+
+::: details For developers
+
+```ts
+import { DetailNavBar, useTitleUnderNav } from "@aadalen/ui";
+```
+
+| Prop | What it does |
+| --- | --- |
+| `title`, `back-label`, `@back` | The title echoed in the bar; the parent's name |
+| `title-shown` | The h1 is under the bar: show the title and a hairline |
+| `inline` | At the head of a container with its own scroller (a drawer): not sticky |
+
+`DetailPageLayout` renders it for record pages and `PageLayout` for a flow
+page with a parent. A page shell of your own calls
+`useTitleUnderNav(h1Ref, { root? })` for `title-shown`. `useDetailChrome()`
+is the phone's one-footer rule: the action bar claims the footer and the
+shell hides its dock; pages never call it.
 
 <<< ./demos/DetailNavBarDemo.vue
 
 :::
-
-## Composables and scopes
-
-- **`useTitleUnderNav(h1Ref, { root? })`** says whether the h1 has scrolled
-  under the nav bar, and so when the bar takes the title. The layouts call
-  it; a page shell of your own calls it with its h1 (and `root` when the bar
-  sits above its own scroller).
-- **`useDetailChrome()`** is the phone's footer rule: `MobileActionBar` claims
-  the footer while it is mounted, and the app shell hides its dock while
-  `isDetailPage` is true. A page never calls it; the bar does.
-- **`DetailAsideScope`** marks its content as the desktop side column
-  (`detail-aside.ts`, `useDetailAside()`, reads it). There, sections are set
-  apart by space alone and fact rows lose their hairlines, which is why the
-  side column of the first demo has no rules. `DetailPageLayout` wraps its
-  `#aside` in it; neither is exported, so the side column is always the
-  layout's.

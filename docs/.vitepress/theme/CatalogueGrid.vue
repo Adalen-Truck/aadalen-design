@@ -4,7 +4,15 @@ import { computed, ref } from "vue";
 import { CATALOGUE_GROUPS, type CatalogueEntry } from "./catalogue";
 
 const files = import.meta.glob<{ default: CatalogueEntry[] }>("../../components/catalogue/*.ts", { eager: true });
-const entries = Object.values(files).flatMap(file => file.default);
+/** The pages' order in the menu, so a group lists its parts as the pages do. */
+const PAGE_ORDER = ["shell", "lists", "filters", "data-table", "detail", "forms", "controls", "feedback", "mobile"];
+const rank = (path: string) => {
+    const i = PAGE_ORDER.indexOf(path.replace(/^.*\/|\.ts$/g, ""));
+    return i === -1 ? PAGE_ORDER.length : i;
+};
+const entries = Object.entries(files)
+    .sort(([a], [b]) => rank(a) - rank(b))
+    .flatMap(([, file]) => file.default);
 
 const query = ref("");
 const groups = computed(() => {

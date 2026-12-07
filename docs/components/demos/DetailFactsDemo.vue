@@ -8,7 +8,7 @@ import { DetailFact, DetailFacts, DetailSection } from "@aadalen/ui";
     <div>
       <DetailSection
         size="sm"
-        title="stack"
+        title="Stacked"
       >
         <DetailFacts>
           <DetailFact
@@ -32,7 +32,7 @@ import { DetailFact, DetailFacts, DetailSection } from "@aadalen/ui";
     <div>
       <DetailSection
         size="sm"
-        title="rows"
+        title="Rows"
       >
         <DetailFacts layout="rows">
           <DetailFact
@@ -58,7 +58,7 @@ import { DetailFact, DetailFacts, DetailSection } from "@aadalen/ui";
     <div>
       <DetailSection
         size="sm"
-        title="grid"
+        title="Grid"
       >
         <DetailFacts layout="grid">
           <DetailFact

@@ -1,66 +1,92 @@
 ---
-title: Mobile
-description: The phone's own parts — the tab dock, the list bar, the action bar, sheets and More — and the 760px line that switches them on.
+title: Phone
+description: The phone's own parts — the tabs at the bottom, More, the list bar, the action bar and the sheets — and the width where they take over.
 ---
 
 <script setup>
 import ShellRouter from "./demos/ShellRouter.vue";
+import MobileFooterRule from "./demos/MobileFooterRule.vue";
 import MobileVariant from "./demos/MobileVariant.vue";
 import MobileTabBar from "./demos/MobileTabBar.vue";
+import CatalogueMobileMore from "./demos/CatalogueMobileMore.vue";
 import MobileListScreen from "./demos/MobileListScreen.vue";
 import MobileActionScreen from "./demos/MobileActionScreen.vue";
 import MobileSheet from "./demos/MobileSheet.vue";
 import MobilePickers from "./demos/MobilePickers.vue";
+import MobileStillBeside from "./demos/MobileStillBeside.vue";
+import CatalogueMobileSheet from "./demos/CatalogueMobileSheet.vue";
+import CatalogueMobileActionBar from "./demos/CatalogueMobileActionBar.vue";
+import CatalogueMobilePicker from "./demos/CatalogueMobilePicker.vue";
 </script>
 
-On a phone the app is a different shape, not a squeezed desktop. The
-sidebar and topbar go; a floating tab dock takes the bottom of the screen;
-each list keeps its title in a sticky bar; a record or a form puts its
-actions in a bar at the bottom; and choices open as sheets from below. The
-desktop render is untouched: every part on this page is added on top of it.
-
-::: info Seeing the phone
-The demos sit in a phone-wide frame, but the 760px line is the window's,
-not the frame's. The parts that check it (the action bar, the phone's page
-header) show their desktop face here until you narrow the window to 760px
-or less.
-:::
-
-## Which one
+On a phone the app takes a different shape, not a squeezed desktop: the
+menu and the top bar go, tabs sit at the bottom, and choices slide up from
+below. The computer's layout is untouched.
 
 | On a phone, the page needs… | Use |
 | --- | --- |
-| The app's main sections, one tap away | `BottomTabBar`, built by the app shell |
-| Every other page, the account, signing out | `MoreScreen`, from the dock's last tab |
-| A list's title, search and filters, kept in view as it scrolls | `MobileListHeader`, through `PageLayout` or `DataTable` |
-| A record's or a flow's actions, at the thumb | `MobileActionBar`, through the layout's `#mobile-actions` |
-| A small task or more detail without leaving the page | `BottomSheet` |
-| One or several values from a short list | `OptionPickerSheet` |
-| A different layout or a part hidden below 760px | the `mobile:` variant in classes, `useIsMobile()` in script |
+| The app's main sections, one tap away | [Tab dock](#tab-dock) |
+| Every other page, the account, «Logg ut» | [More](#more) |
+| A list's title, search and filters, kept in view | [List bar](#list-bar) |
+| A record's or a form's buttons, under the thumb | [Action bar](#action-bar) |
+| A small task without leaving the page | [Bottom sheet](#bottom-sheet) |
+| One or several values from a short list | [Option picker](#option-picker) |
 
-## The footer rule
+::: info Seeing the phone
+Some demos below show their computer face until the browser window itself
+is 760 px wide or narrower. Narrow the window to see them switch.
+:::
 
-Every page on a phone has exactly **one footer**. A page with a parent (a
-record, or a flow reached from one) that has actions shows them in
-`MobileActionBar`, and the dock steps aside; every other page shows the dock.
-Never both, and never neither. The bar claims the footer itself through
-`useDetailChrome()` while it is mounted; the app shell reads
-`isDetailPage` and hides its dock meanwhile.
+## One footer per page
 
-## The 760px line
+<Demo>
+  <MobileFooterRule />
+</Demo>
 
-`mobile:` is the kit's Tailwind variant for 760px or narrower, and
-`useIsMobile()` is the same line as a ref, for a script that renders
-something else on a phone. Use the variant for styling and the composable
-only where the two widths render different things. `useMediaQuery(query)`
-is the general form, and `useKeyboardOpen()` is true while the on-screen
-keyboard is up, so fixed bars can step out of its way.
+Every page on a phone has exactly one thing at the bottom of the screen.
 
-<Demo title="Narrow the window to 760px to switch">
+**Rules**
+- A page with a parent and buttons of its own (a machine, an order, a form
+  reached from one) shows its [action bar](#action-bar).
+- Every other page shows the [tab dock](#tab-dock).
+- Never both, never neither.
+
+::: details For developers
+
+The action bar claims the footer through `useDetailChrome()` while it is
+mounted; the app's layout reads `isDetailPage` and hides the dock
+meanwhile. You get this for free when the bar comes from a layout's
+`#mobile-actions`.
+
+:::
+
+## The phone width
+
+<Demo title="Narrow the window to 760 px to switch">
   <MobileVariant />
 </Demo>
 
-::: details Source
+A phone is a screen 760 px wide or narrower. Everything wider, tablets
+included, gets the computer's layout.
+
+**Rules**
+- One page for every width: the phone parts are added to it, never a
+  separate phone page.
+- Change how something looks with the width; render something else only
+  where the two really differ.
+
+::: details For developers
+
+| Tool | What it does |
+| --- | --- |
+| `mobile:` | The kit's Tailwind variant for 760px and less: `mobile:hidden`, `mobile:px-3` |
+| `useIsMobile()` | The same line as a ref, for a script that renders something else on a phone |
+| `useMediaQuery(query)` | The general form |
+| `useKeyboardOpen()` | True while the on-screen keyboard is up, so fixed bars can step aside |
+
+```ts
+import { useIsMobile, useKeyboardOpen, useMediaQuery } from "@aadalen/ui";
+```
 
 <<< ./demos/MobileVariant.vue
 
@@ -68,190 +94,284 @@ keyboard is up, so fixed bars can step out of its way.
 
 ## Tab dock
 
-`BottomTabBar` is the phone's floating dock: the footer of every page that
-has no action bar of its own. The app shell renders it once and builds its
-`items` per app: four in the portal, five where a staff app gives the
-assistant a tab, up to six in TryggJobb, with "Meny" last. Each item is a
-`TabItem`: a `key`, a `label`, a PrimeIcons `icon`, and a `route`, or
-`action: true` for a tab that does something instead of routing, such as
-opening More. `active-key` lights a tab ("" for none); `@select` hands the
-app the tab.
-
-Tabs share the dock equally, and a label longer than its share widens its
-own tab instead of being cut, so labels never truncate while the dock fits.
-
-<Demo title="The dock, and Meny opening More" phone flush>
+<Demo title="The dock, and «Meny» opening More" phone flush>
   <ShellRouter start="/demo/maskiner">
     <MobileTabBar />
   </ShellRouter>
 </Demo>
 
-::: details Source
+The floating row of tabs at the bottom of the phone: the app's main
+sections, one tap away. Tap them.
+
+**When to use**
+- At the bottom of every phone page that has no action bar.
+
+**Rules**
+- Four to six tabs, «Meny» last; it opens [More](#more).
+- Short labels: they are never cut off, so a long one squeezes the others.
+- The dock hides while the keyboard is open.
+
+::: danger Don't
+Show the dock on a page whose action bar is showing. One footer per page.
+:::
+
+::: details For developers
+
+```ts
+import { BottomTabBar, type TabItem } from "@aadalen/ui";
+```
+
+The app's layout renders it once, outside the pages.
+
+| Prop | What it does |
+| --- | --- |
+| `items` | `TabItem[]`: `key`, `label`, `icon`, and a `route`, or `action: true` for a tab that does something (opens More) |
+| `active-key` | The lit tab; `""` for none |
+| `@select` | A tab was tapped: route, or open More |
+
+- Render it with `v-if="showTabBar && !keyboardOpen"`, hidden while the
+  action bar holds the footer (`useDetailChrome().isDetailPage`).
+- While it shows, give the page `pb-(--tab-bar-clearance)` so the last row
+  scrolls clear of it.
+- A tab whose label says too little gets an `ariaLabel` that contains the
+  label.
 
 <<< ./demos/MobileTabBar.vue
 
 :::
 
-::: tip Do
-Hide the dock while the on-screen keyboard is open
-(`v-if="showTabBar && !keyboardOpen"`), and give the page's content
-`pb-(--tab-bar-clearance)` while it shows, so the last row scrolls clear of
-it. Give a tab whose label says too little an `aria-label` that contains the
-label.
-:::
-
-::: danger Don't
-Show the dock on a page whose action bar holds the footer: one footer per
-page. The shell hides it while `useDetailChrome().isDetailPage` is true.
-:::
-
 ## More
 
-`MoreScreen` is the sheet behind the dock's "Meny": the signed-in person at
-the top, then the menu, then signing out. It reads the sidebar's own
-`menu-items`, grouped under the same headings (a separator, or a group's
-name), so a page reachable on a desktop is reachable on a phone. With
-`show-all-items` it lists the dock's pages too and is a complete menu;
-without it, it leaves out `primary-routes`, the ones already on the dock.
+<Demo>
+  <CatalogueMobileMore />
+</Demo>
 
-`route-match` says whether the items' routes are names (the default) or
-paths, `profile-route` makes the person's card a link, and `version` prints
-the app's version at the bottom. Two slots take the app's own rows:
-`#after-profile` (the company the person acts for) and `#extra` (contact,
-the assistant, preferences), both handed `go` and `close`. Press **Meny** in
-the dock above to open it.
+The sheet behind «Meny»: the signed-in person at the top, then the rest of
+the app's menu, then «Logg ut». Tap «Meny» in the dock above to open the
+real one.
+
+**When to use**
+- Behind the dock's last tab, in every app.
+
+**Rules**
+- It lists the same menu as the computer, under the same headings, so
+  every page can be reached on a phone.
+- «Logg ut» is last, in red, with the app's version under it.
 
 ::: tip Do
-Pass the sidebar's menu as it is, gated by the same `visible` rules, rather
-than a second list for the phone. A row in `#extra` uses the menu's row
-markup, as the demo's "Kontakt Ådalen" does.
+Pass the sidebar's menu as it is, with the same rules for who sees what,
+rather than a second list for the phone.
+:::
+
+::: details For developers
+
+```ts
+import { MoreScreen } from "@aadalen/ui";
+```
+
+| Prop | What it does |
+| --- | --- |
+| `v-model` | Open or closed |
+| `title` | The sheet's heading: «Meny» |
+| `menu-items` | The sidebar's `SidebarMenuItem[]` |
+| `primary-routes` | The dock's routes, left out of the list… |
+| `show-all-items` | …unless this is set: then More is a complete menu |
+| `route-match` | `"name"` (default) or `"path"`, as the items' routes are written |
+| `user-label`, `user-email`, `user-initial`, `user-image` | The person's card |
+| `profile-route` | Makes the person's card a link |
+| `sign-out-label`, `@sign-out` | The last row |
+| `version` | Printed at the bottom |
+
+`#after-profile` (the company the person acts for) and `#extra` (contact,
+preferences) take the app's own rows; both get `go` and `close`. A row there
+copies the menu's row markup, as «Kontakt Ådalen» does in the dock's demo
+source above.
+
 :::
 
 ## List bar
 
-`MobileListHeader` is a list's sticky header on a phone: the page's title in
-the page's own heading face, and on its right the page's `#actions` and,
-with `searchable`, the compact search (an icon that opens into a field and
-takes the whole row while open). `#chips` holds the filters under it, so a
-filtered list whose filters have scrolled away never looks like a short one.
-
-You rarely place it: `PageLayout` renders it for a top-level page with
-`sticky-mobile-title`, and `DataTable` for its own list. Placed directly, it
-takes `v-model:search`, `back-label` (a back chevron, emitting `back`) and
-`subtitle`.
-
-<Demo title="Leieavtaler, with search, an action and filters" phone flush>
+<Demo title="Leieavtaler, with search, a button and filters" phone flush>
   <MobileListScreen />
 </Demo>
 
-::: details Source
+A list's title on a phone, with its buttons, search and filters, kept at
+the top as the list scrolls. The search is an icon that opens into a field.
+
+**When to use**
+- Every list page on a phone. It comes with the page header and the table;
+  you seldom place it yourself.
+
+**Rules**
+- Filters sit under the title and stay in view, so a filtered list never
+  looks like a short one.
+- No line under the title to say what the page is. It is only for the
+  steps of a task: «Skann hylla, legg til delene, lagre».
+
+::: details For developers
+
+```ts
+import { MobileListHeader } from "@aadalen/ui";
+```
+
+`PageLayout` renders it for a top-level page with `sticky-mobile-title`, and
+`DataTable` for its own list. Placed directly:
+
+| Prop | What it does |
+| --- | --- |
+| `title` | The page's title |
+| `searchable`, `v-model:search` | The search that opens from an icon |
+| `back-label`, `@back` | A back chevron before the title |
+| `subtitle` | One truncated line, for the steps of a task |
+
+`#actions` holds the buttons on the right, `#chips` the filters under it.
 
 <<< ./demos/MobileListScreen.vue
 
 :::
 
-::: danger Don't
-Use `subtitle` to say what the page is. It is one truncated line for what
-the reader does next, the steps of a field task ("Skann hylla, legg til
-delene, lagre").
-:::
-
 ## Action bar
 
-`MobileActionBar` is a page's own actions fixed to the bottom of the phone,
-in place of the dock. It renders only at 760px or less: the desktop keeps
-its actions in the page. It reserves its own height at the end of the page,
-so nothing needs bottom padding, and it hides while the keyboard is open.
-
-You rarely mount it yourself. Fill `#mobile-actions` on `DetailPageLayout`,
-or on `PageLayout` for a flow page with a `back-label`, and the layout
-renders the bar exactly while that slot has content. An empty slot (every
-`v-if` in it false) renders no bar, and the dock comes back.
-
-<Demo title="A flow page: Bestill service" phone flush>
-  <MobileActionScreen />
+<Demo title="A form page: Bestill service">
+  <MobileStillBeside>
+    <template #still>
+      <CatalogueMobileActionBar />
+    </template>
+    <MobileActionScreen />
+  </MobileStillBeside>
 </Demo>
 
-::: details Source
+A page's own buttons, fixed to the bottom of the phone in place of the
+tabs. On a computer the buttons stay in the page: narrow the window to
+760 px to see the real bar.
+
+**When to use**
+- A record's page: a machine, an order, an agreement.
+- A form or a step reached from one: «Bestill service».
+- Not a top-level page: its footer is the tab dock.
+
+**Rules**
+- The main button last, on the right; the others outlined, before it.
+- Two buttons with words at most, plus icon-only ones.
+- Every state of a record has one action: «Kontakt Ådalen», «Bestill på
+  nytt».
+- It hides while the keyboard is open.
+
+::: details For developers
+
+```ts
+import { MobileActionBar } from "@aadalen/ui";
+```
+
+You rarely mount it. Fill `#mobile-actions` on `DetailPageLayout`, or on
+`PageLayout` for a flow page with a `back-label`, and the layout renders the
+bar while that slot has content. An empty slot (every `v-if` false) renders
+no bar, and the dock comes back.
+
+- It renders only at 760px and less, and reserves its own height at the end
+  of the page: add no bottom padding.
+- The bar sizes the buttons (48px tall): give them no size of your own.
+- An icon-only button needs an `aria-label`.
 
 <<< ./demos/MobileActionScreen.vue
 
 :::
 
-::: tip Do
-One primary button, last, on the right; the rest outlined or secondary
-before it. Two labelled buttons at most, plus icon-only ones, each with an
-`aria-label`. Every button is 48px tall: the bar sizes them, so give them
-no size of your own.
-:::
-
-::: danger Don't
-Leave a record with no action in some state: give every state one ("Kontakt
-Ådalen", "Bestill på nytt"). And don't use the bar on a top-level page: its
-footer is the dock.
-:::
-
 ## Bottom sheet
 
-`BottomSheet` slides up from the bottom over a scrim, for a small task or
-more detail that should not take the reader off the page. `v-model` opens
-it; a tap on the scrim, Esc, the close button or a swipe down on the handle
-closes it, unless `dismissible` is false. `title` heads it, the default
-slot scrolls, and `#footer` holds a button that stays in view. Focus moves
-into the sheet (or to `initial-focus`), stays there, and returns to what
-opened it on close; the page behind does not scroll.
-
-On a desktop it spans the window: it is meant to be opened on a phone.
-
-<Demo title="Meld feil, in a sheet" phone>
-  <MobileSheet />
+<Demo title="Meld feil, in a sheet">
+  <MobileStillBeside>
+    <template #still>
+      <CatalogueMobileSheet />
+    </template>
+    <MobileSheet />
+  </MobileStillBeside>
 </Demo>
 
-::: details Source
+A panel that slides up from the bottom over the page, for a small task or
+more detail. Press the button to open the real one.
+
+**When to use**
+- A small task tied to this page: «Meld feil».
+- More detail about something on the page, without leaving it.
+
+**Rules**
+- A tap outside, a swipe down or the cross closes it.
+- The sheet's one button sits at its foot and stays in view, however long
+  the content.
+- It is made for phones; on a computer it spans the window.
+
+::: details For developers
+
+```ts
+import { BottomSheet } from "@aadalen/ui";
+```
+
+| Prop | What it does |
+| --- | --- |
+| `v-model` | Open or closed |
+| `title` | The heading |
+| `dismissible` | `false` stops the scrim, Esc and the swipe from closing it |
+| `initial-focus` | A selector to focus on open (default: the panel) |
+| `max-height` | The panel's height limit (default 76% of the screen) |
+
+The default slot scrolls; `#footer` holds the button that stays in view.
+Focus stays inside and returns to the opener on close; the page behind does
+not scroll. A sheet opened from another sheet is fine: the page stays
+locked until the last one closes.
 
 <<< ./demos/MobileSheet.vue
 
 :::
 
-::: tip Do
-Put the sheet's one action in `#footer`, so it is in reach however long the
-content is. A sheet opened from another sheet (a picker from a form) is
-fine: the page stays locked until the last one closes.
-:::
-
 ## Option picker
 
-`OptionPickerSheet` is a `BottomSheet` with a list of options, for picking a
-value from a short list on a phone. Each option is a `label`, a `value` and
-an optional `count`. Single choice (the default) commits on the tap and
-closes; with `multi`, the ticks are a draft until "Apply", and "Clear" empties
-them. `v-model:selected` is a string, or a string array with `multi`.
-
-A single-choice filter, where nothing chosen means all, takes `clearable`:
-while something is chosen the sheet has a "Clear" button that sets the
-selection back to `""`. Leave it off for a choice that always has a value,
-such as a sort order or the language.
-
-<Demo title="Lokasjon (one) and merke (several)" phone>
-  <MobilePickers />
+<Demo title="Lokasjon (one) and Merke (several)">
+  <MobileStillBeside>
+    <template #still>
+      <CatalogueMobilePicker />
+    </template>
+    <MobilePickers />
+  </MobileStillBeside>
 </Demo>
 
-::: details Source
+A sheet with a short list, for picking a value on a phone. Tap the two
+buttons to open the real ones.
+
+**When to use**
+- Picking one value: a location, a sort order.
+- Picking several: brands, machine types.
+
+**Rules**
+- One choice: a tap picks it and closes the sheet.
+- Several: the ticks wait until «Bruk»; «Nullstill» empties them.
+- A filter where nothing picked means all gets a «Tøm» button, shown while
+  something is picked. A choice that always has a value has none.
+- A count beside an option only when it covers the whole set.
+
+::: danger Don't
+Add an «Alle» option to a one-choice filter: «Tøm» does that. And for a
+few states the reader flips between (all, active, expired), use
+[filter chips](./filters.html), not a picker.
+:::
+
+::: details For developers
+
+```ts
+import { OptionPickerSheet } from "@aadalen/ui";
+```
+
+| Prop | What it does |
+| --- | --- |
+| `v-model` | Open or closed |
+| `title` | The heading |
+| `options` | `{ label, value, count? }[]` |
+| `v-model:selected` | A string, or a string array with `multi` |
+| `multi` | Several values; committed with «Apply» |
+| `clearable` | One-choice only: a «Clear» button, while something is picked, that sets the value to `""` |
+| `apply-label`, `clear-label` | The buttons' words; the app's `UI_LABELS` when left out |
+| `max-height` | The sheet's height limit (default 70%) |
 
 <<< ./demos/MobilePickers.vue
 
-:::
-
-::: tip Do
-Pass `apply-label` and `clear-label` in the app's language, and a `count`
-only where it covers the whole set.
-:::
-
-::: danger Don't
-Add an "All" option to a single-choice filter's list: that is
-`clearable`'s job.
-
-Use a picker for a handful of states the reader flips between (all,
-active, expired): that is `FilterChips`, see
-[Filters and search](./filters.html).
 :::

@@ -15,7 +15,7 @@ const call = () => notifyInfo("Ringer verkstedet, 22 90 40 00");
 
 <template>
   <!-- The app shell's content padding, which the phone's nav bar bleeds over. -->
-  <div class="min-h-[520px] bg-canvas px-4 py-6">
+  <div class="min-h-[420px] bg-canvas px-4 py-6">
     <PageLayout
       back-label="Linde H25"
       subtitle="Linde H25 · 0412 · hos Bygg & Anlegg AS"

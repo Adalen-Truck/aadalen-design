@@ -1,70 +1,54 @@
 ---
 title: Logo
-description: The logo files, the grounds they stand on, their clear space and smallest sizes, and what is still to come.
+description: The Ådalen logo and the Å symbol, the backgrounds they stand on, the space they need, their smallest sizes, and what never to do with them.
 ---
 
 <script setup>
 import tokens from "../../profil/tokens.json";
-import pill from "../../logo/aadalen-pille.svg";
-import symbol from "../../logo/aadalen-symbol.png";
-
-const grounds = [
-    { name: "White", hex: tokens.color.white.hex, edge: true },
-    { name: "Graphite", hex: tokens.color.graphite.hex },
-    { name: "Petrol", hex: tokens.color.petrol.hex }
-];
+import DownloadsLink from "./demos/DownloadsLink.vue";
+import LogoClearSpace from "./demos/LogoClearSpace.vue";
+import LogoDonts from "./demos/LogoDonts.vue";
+import LogoGrounds from "./demos/LogoGrounds.vue";
+import LogoSizes from "./demos/LogoSizes.vue";
 
 const SIZES = {
-    pill: "The pill",
-    symbol: "The symbol",
+    pill: "The logo",
+    symbol: "The Å symbol",
     lockupHorizontal: "Horizontal lockup",
     lockupStacked: "Stacked lockup"
 };
 const sizes = Object.entries(tokens.logo.minimumWidth).map(([key, width]) => ({ key, label: SIZES[key] ?? key, ...width }));
-const logoOpen = tokens.open.filter(item => /^(The red|Official vector)/.test(item));
 </script>
 
-## The files
+## The logo
 
-Two files in `logo/`, and only these. They are the logo; **never redraw,
-trace or retype it**, and never set "ÅDALEN" in a typeface to stand in for
-it.
+<Demo>
+  <LogoGrounds />
+</Demo>
 
-| File | What | For |
-| --- | --- | --- |
-| `aadalen-pille.svg` | The pill: the white wordmark on the red pill, vector | Every header, document and page that carries the logo |
-| `aadalen-symbol.png` | The Å symbol, a red disc with a white Å, 1721 px raster taken from the portal's favicon | The app icons, until the vector arrives |
+The white name on the red pill, on white or on graphite. The profile manual
+also has a white pill for petrol and a graphite pill for light grey, but
+their files are not here yet: ask IT, never make one. The Å symbol alone is
+for a small space: a profile picture, an app icon.
 
-<div class="not-doc grid gap-3 md:grid-cols-2 xl:grid-cols-4">
-  <figure
-    v-for="ground in grounds"
-    :key="ground.name"
-    class="flex flex-col overflow-hidden rounded-card border border-border bg-paper"
-  >
-    <div
-      class="flex h-36 items-center justify-center px-8"
-      :class="ground.edge ? 'border-b border-border' : ''"
-      :style="{ background: ground.hex }"
-    >
-      <img alt="Ådalen" class="h-12 w-auto" :src="pill">
-    </div>
-    <figcaption class="flex items-baseline justify-between gap-2 p-3 text-sm">
-      <span class="font-semibold">On {{ ground.name.toLowerCase() }}</span>
-      <code class="font-mono text-xs text-text-2">{{ ground.hex }}</code>
-    </figcaption>
-  </figure>
-  <figure class="flex flex-col overflow-hidden rounded-card border border-border bg-paper">
-    <div class="flex h-36 items-center justify-center border-b border-border">
-      <img alt="The Ådalen symbol" class="size-20" :src="symbol">
-    </div>
-    <figcaption class="p-3 text-sm">
-      <span class="font-semibold">The symbol</span>
-      <span class="block text-xs text-text-3">The app icons recolour it pixel by pixel; see <a href="./apps.html">App identity</a>.</span>
-    </figcaption>
-  </figure>
-</div>
+<DownloadsLink
+  text="SVG for print and signs, PNG for slides, documents and e-mail, and the Å symbol."
+  title="Download the logo"
+/>
 
-In code, take the file from the package, as this site's own header does:
+**Rules**
+- The logo is a file. Take it from [Downloads](./downloads.html), never from
+  a screenshot or an old presentation.
+- Never redraw, trace or retype it.
+- Red is the logo: keep the rest of the surface mostly white, graphite or
+  petrol. See [Colours](./colours.html).
+- A version that is missing (a white or graphite logo, the business units'
+  logos) comes from the manual's owner. Ask for it; never make one.
+
+::: details For developers
+
+The files are in the package; take them from there, as this site's header
+does:
 
 ```ts
 import logo from "@aadalen/ui/logo/aadalen-pille.svg";
@@ -74,17 +58,39 @@ import logo from "@aadalen/ui/logo/aadalen-pille.svg";
 <img :src="logo" alt="Ådalen" class="h-9 w-auto">
 ```
 
-## The rules
+| File | What |
+| --- | --- |
+| `logo/aadalen-pille.svg` | The logo, vector. Every header, document and page that carries it |
+| `logo/aadalen-symbol.png` | The Å symbol, a 1721 px raster taken from the portal's favicon. The app icons are made from it |
 
-- **Red is the logo.** The pill is the brand's red, and all the red on a
-  surface, the logo included, stays at about 10 % or less. Text on red is
-  white. See [Colours](./colours.html).
-- **Clear space.** {{ tokens.logo.clearSpace }}
-- **The logo is a file.** A variant that is missing (the symbol as a vector,
-  the colour variants, a business unit's logo) comes from the manual's owner,
-  not from a redraw.
+The SVG has a margin round the pill: measure clear space and sizes from the
+pill, not from the file's edge. Three reds are in play: the manual's
+`#ED1D24`, the SVG's fill `#ED2024`, and the symbol PNG's ground, which
+`scripts/build-icons.mjs` measures at RGB 217 37 41.
 
-### Smallest sizes
+<<< ./demos/LogoGrounds.vue
+
+:::
+
+## Clear space
+
+<Demo surface="paper">
+  <LogoClearSpace />
+</Demo>
+
+Nothing else enters the hatched band: no text, no picture, no edge.
+
+**Rules**
+- {{ tokens.logo.clearSpace }}
+- Measure from the pill itself.
+
+## Smallest size
+
+<Demo surface="paper">
+  <LogoSizes />
+</Demo>
+
+Shown above at the smallest size on a screen. Never smaller.
 
 <table>
   <thead>
@@ -99,30 +105,31 @@ import logo from "@aadalen/ui/logo/aadalen-pille.svg";
   </tbody>
 </table>
 
-The lockups are in the manual; their files are not in `logo/` yet.
+The lockups are in the manual; their files are still to come.
 
-::: tip Do
-Use `aadalen-pille.svg` as it is, at least 100 px wide on a screen, with half
-its height free on every side.
-:::
+## Never
+
+<Demo>
+  <LogoDonts />
+</Demo>
+
+Each wrong version above is the real file, bent out of shape.
 
 ::: danger Don't
-Draw, trace or type the logo, or make a colour variant of your own: the
-variants come from the manual's owner.
+Type «ÅDALEN» in a typeface to stand in for the logo, not even in a hurry.
+The logo is always the file.
 :::
 
 ## Business units
 
 {{ tokens.logo.businessUnits.join(", ") }}. A unit's name is set in
-Montserrat, the profile face. Their logos are among the files still to come.
+Montserrat, the profile's typeface. Their logos are still to come from the
+manual's owner.
 
-## Still open
+## Not settled yet
 
-From `tokens.json` `open`:
-
-<ul>
-  <li v-for="item in logoOpen" :key="item">{{ item }}</li>
-</ul>
-
-The symbol PNG is a third red: `scripts/build-icons.mjs` measures its
-ground at RGB 217 37 41 and maps that onto each app's ground.
+- The Å symbol as a vector file: today it is a large picture, sharp to about
+  1700 px.
+- The white and graphite versions of the logo, the lockups and the business
+  units' logos.
+- Which red the logo file should use exactly. See [Colours](./colours.html).

@@ -10,7 +10,7 @@ const isMobile = useIsMobile();
     <!-- Styles: the variant, at 760px or less. -->
     <div class="rounded-card border border-border bg-paper p-4 mobile:border-accent mobile:bg-accent-soft">
       <p class="text-xs font-semibold uppercase tracking-wider text-text-3">
-        mobile: variant
+        Styled by width
       </p>
       <p class="mt-1 text-base font-semibold text-text">
         <span class="mobile:hidden">Over 760 px: skrivebord og nettbrett</span>
@@ -19,10 +19,10 @@ const isMobile = useIsMobile();
     </div>
     <div class="rounded-card border border-border bg-paper p-4">
       <p class="text-xs font-semibold uppercase tracking-wider text-text-3">
-        useIsMobile()
+        Read by the script
       </p>
-      <p class="mt-1 font-mono text-base text-text">
-        {{ isMobile }}
+      <p class="mt-1 text-base font-semibold text-text">
+        {{ isMobile ? "Telefon" : "Ikke telefon" }}
       </p>
     </div>
   </div>

@@ -1,49 +1,68 @@
 ---
-title: App identity
-description: One symbol, one ground per app, and the head and tab title every Ådalen app gets from profil/apps.json.
+title: App icons
+description: Every Ådalen app's icon, the same Å on the app's own colour, as it looks in a browser tab and on a phone, and the rules for a new one.
 ---
 
 <script setup>
 import AppCards from "./demos/AppCards.vue";
+import AppIconGrid from "./demos/AppIconGrid.vue";
+import AppIconsInUse from "./demos/AppIconsInUse.vue";
+import DownloadsLink from "./demos/DownloadsLink.vue";
 </script>
 
 ## The apps
 
-Every Ådalen app carries the **Å symbol on its own ground**, with its own
-name, so a tab, a bookmark or a home screen tells the apps apart while they
-stay one family. Each card below is an entry in `profil/apps.json` with the
-icons `pnpm icons` made from it: the round icon a tab or a bookmark shows,
-the home-screen icon cropped as a phone crops it, and the favicon in a tab.
+<Demo surface="paper">
+  <AppIconGrid />
+</Demo>
+
+Every Ådalen app has the same Å symbol, each on its own colour. One family,
+and still easy to tell apart.
+
+<DownloadsLink
+  text="Each app's icon as a 512 px PNG."
+  title="Download the app icons"
+/>
+
+**Rules**
+- The same Å on every app, from the logo's symbol. Never a new mark, and
+  never a redrawn Å.
+- Each app has its own colour. No two apps share one.
+- An icon is always the file. Never recolour or edit it yourself: a new app,
+  or a new colour, is made by the developers from the list of apps.
+
+## In a tab and on a phone
+
+<Demo>
+  <AppIconsInUse />
+</Demo>
+
+**Rules**
+- The tab says the page first, then the app: «Ordre 40213 — Ådalen». A
+  narrow tab cuts from the right, so the page stays readable.
+- Outside the live apps, the tab starts with «[dev]».
+
+::: details For developers
+
+**Each app's entry.** `profil/apps.json` lists every app: its names, what it
+is for, its audience, and the ground and glyph colours of its icon. A ground
+is a colour name from `tokens.json`, or a hex where the apps' own colour
+differs from the manual's, with a `groundNote` that says why. A new app is a
+new entry with a ground no other app has; the test refuses a repeat.
+
+**The icons.** `pnpm icons` maps the symbol's red and white onto the app's
+ground and glyph pixel by pixel (never redrawn) and writes `icons/<id>/`:
+favicons, home-screen icons and a 1200 × 630 card for link previews. Never
+hand-edit a file there: change `apps.json` and run `pnpm icons`.
 
 <Demo title="profil/apps.json">
   <AppCards />
 </Demo>
 
-## The rules
-
-- **One symbol.** Every icon is the Å symbol from `logo/`, never a new mark.
-- **One ground per app.** A new app is a new entry in `apps.json` and a ground
-  no other app has; the test refuses a repeat. A ground is a colour name from
-  `tokens.json`, or a hex where the apps' own colour differs from the manual's,
-  with a `groundNote` that says why.
-- **Recoloured, never redrawn.** `pnpm icons` maps the symbol's red and white
-  onto the app's ground and glyph pixel by pixel, and writes `icons/<id>/`:
-  favicons, home-screen icons and a 1200 × 630 card for link previews.
-- **The plugin owns the head.** An app never writes its title, icons,
-  manifest, theme colour or description by hand.
-- **«Page — App» in the tab.** The page first, then the app, because a narrow
-  tab cuts from the right. Outside production the title starts with `[dev] `.
-
-::: danger Don't
-Give two apps the same ground, draw an app its own mark, or hand-edit a file
-in `icons/`: change `apps.json` and run `pnpm icons`.
-:::
-
-## The head
-
-The app's `index.html` keeps only its charset, its viewport and its own
-extras. `aadalenHead()` writes the rest, and fails the build if `index.html`
-still has its own `<title>`, icon, manifest, theme colour or description.
+**The head.** The plugin owns it: the app's `index.html` keeps only its
+charset, its viewport and its own extras, and `aadalenHead()` fails the build
+if it still has its own `<title>`, icon, manifest, theme colour or
+description.
 
 ```ts
 // vite.config.ts
@@ -68,11 +87,9 @@ head: headTags("handbok", { openGraph: false }),
 vite: { plugins: [aadalenHead("handbok", { html: false })] }
 ```
 
-## The tab title
-
-`@aadalen/ui/title` sets the title after every navigation, from the route's
-`meta.title` unless told otherwise. It has no component imports, so an app
-that takes only this (Filmstudio) can.
+**The tab title.** `@aadalen/ui/title` sets it after every navigation, from
+the route's `meta.title` unless told otherwise. It has no component imports,
+so an app that takes only this (Filmstudio) can.
 
 ```ts
 // router
@@ -83,8 +100,8 @@ installDocumentTitle(router, { appName: "TryggJobb",               // or another
     title: routeMetaTitle("tittel", key => t(`nav.${key}`)) });
 ```
 
-A record's page names itself once it has loaded; until then the route's title
-stands.
+A record's page names itself once it has loaded; until then the route's
+title stands.
 
 ```ts
 import { useDocumentTitle } from "@aadalen/ui/title";
@@ -107,9 +124,12 @@ import { untitledRoutes } from "@aadalen/ui/title";
 expect(untitledRoutes(routes)).toEqual([]);
 ```
 
-## Still open
+<<< ./demos/AppIconGrid.vue
 
-The grounds are colour variants of the symbol, chosen on 2026-12-07; they
-are still to be confirmed with the manual's owner. The symbol is a raster
-(`logo/aadalen-symbol.png`) until the manual's owner supplies the vector;
-then it replaces the PNG and the apps gain an SVG favicon.
+:::
+
+## Not settled yet
+
+- The app colours are still to be confirmed with the manual's owner.
+- The Å symbol is a large picture until the manual's owner supplies it as a
+  vector file; then the apps also get a sharper icon for the browser tab.

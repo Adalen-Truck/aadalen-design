@@ -17,6 +17,9 @@
 
 @source "../../../src/**/*.{vue,ts}";
 @source "../../**/*.{md,vue,ts}";
+/* The logo red is used by no class on the site, yet its swatch reads the
+   variable: emit it. */
+@source inline("bg-brand-red");
 
 /* Avenir Next is licensed and this repository is public, so its files are
    not in it. The deployed site copies them in at build time from the
@@ -190,11 +193,13 @@ html {
   /* `::: details Source`: a demo's code, folded under it. */
   .doc .custom-block.details {
     max-width: 72rem;
-    margin-top: -0.75rem;
     padding: 0;
     border: 0;
     background: transparent;
   }
+  /* Right under a demo, the fold reads as the demo's own; anywhere else it
+     keeps the page's rhythm. */
+  .doc figure.demo + .custom-block.details { margin-top: -0.5rem; }
   .doc .custom-block.details > summary {
     display: inline-flex;
     align-items: center;

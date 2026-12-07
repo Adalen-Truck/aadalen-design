@@ -1,8 +1,8 @@
 <script setup lang="ts">
 const shapes = [
-    { token: "rounded-card", px: "14px", use: "Cards, tiles, list rows, this frame" },
-    { token: "rounded-control", px: "10px", use: "Buttons, fields, chips, small controls" },
-    { token: "rounded-sheet", px: "26px", use: "A bottom sheet's top corners on a phone" }
+    { name: "Cards", token: "rounded-card", px: "14px", use: "Cards, tiles, list rows, this frame" },
+    { name: "Controls", token: "rounded-control", px: "10px", use: "Buttons, fields, chips, small controls" },
+    { name: "Sheets", token: "rounded-sheet", px: "26px", use: "A bottom sheet's top corners on a phone" }
 ];
 </script>
 
@@ -18,10 +18,14 @@ const shapes = [
         :class="shape.token"
       />
       <div>
-        <code class="font-mono text-xs text-text">{{ shape.token }}</code>
-        <span class="text-xs text-text-3"> · {{ shape.px }}</span>
-        <p class="text-xs text-text-2">
+        <p class="text-h4 text-text">
+          {{ shape.name }}
+        </p>
+        <p class="text-caption text-text-2">
           {{ shape.use }}
+        </p>
+        <p class="mt-1 font-mono text-xs text-text-3">
+          {{ shape.token }} · {{ shape.px }}
         </p>
       </div>
     </div>

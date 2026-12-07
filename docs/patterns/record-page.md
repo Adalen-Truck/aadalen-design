@@ -1,37 +1,113 @@
 ---
 title: A record page
-description: One whole screen for one thing — a service job, an order, a machine — put together from the kit the way the portal puts it together, on a desktop and on a phone.
+description: One whole screen for one thing — a service job, an order, a machine — part by part, on a computer and on a phone.
 ---
 
 <script setup>
+import PatternMarks from "./demos/PatternMarks.vue";
 import PatternServiceOrder from "./demos/PatternServiceOrder.vue";
 import PatternServiceOrderPhone from "./demos/PatternServiceOrderPhone.vue";
+
+const marks = [
+    { n: 1, find: "nav[aria-label='Brødsmulesti']" },
+    { n: 2, find: "h1" },
+    { n: 3, find: "header + dl" },
+    { n: 4, find: root => root.querySelector(".pi-exclamation-triangle")?.closest("header ~ div") },
+    { n: 5, find: root => root.querySelector("ol[aria-label='Oppdragets fremdrift']")?.parentElement },
+    { n: 6, find: "header ~ section h2" },
+    { n: 7, find: "[aria-label='Godkjenn tilleggsarbeid']" }
+];
+
+const phoneMarks = [
+    { n: 1, find: "nav" },
+    { n: 2, find: "h1 ~ dl" },
+    { n: 3, find: ".bottom-bar-surface" }
+];
 </script>
 
-A record page shows one thing: a service job, an order, a machine, a bid. It
-answers the reader's questions in the order they ask them (what is this,
-where is it, what must I do), and it is flat: sections on the page divided by
-hairlines, not cards in a grid. This is a service job in the portal, opened
-from the [list page](./list-page.html), waiting for the customer to approve
-extra work.
+One thing on one screen: a service job, an order, a machine, a bid. It
+answers the reader's questions in the order they ask them: what is this,
+where is it, what must I do.
 
 <Demo title="Ordre 40213, as the customer sees it" flush>
   <ClientOnly>
-    <PatternServiceOrder />
+    <PatternMarks
+      computer
+      :marks="marks"
+    >
+      <PatternServiceOrder />
+    </PatternMarks>
   </ClientOnly>
 </Demo>
 
-Press the actions, or the «Service» crumb to go back to the list. Narrow your
-window below 1080px and the side column moves under the main one, with the
-actions under the title; below 760px the same screen turns into the phone's.
+Try the buttons, or the «Service» crumb to go back to the
+[list page](./list-page.html). On a narrower window the side column moves
+under the main one.
 
-::: details Source
+## The parts
+
+1. **Trail.** Where the record sits, in the top bar, and the way back.
+   → [Breadcrumbs](../components/shell.html#breadcrumbs)
+2. **Title.** The record's name, then one line: its status, its reference,
+   and the customer. → [DetailPageLayout](../components/detail.html#detailpagelayout),
+   [DetailStatusBadge](../components/detail.html#detailstatusbadge)
+3. **Key figures.** The two to four facts read first: when, who, where.
+   → [DetailGlance](../components/detail.html#detailglance)
+4. **What to do.** The one thing waiting on the reader, here approving extra
+   work. → [Callout](../components/feedback.html#callout)
+5. **Progress.** Where the job is in its life, and who carries it now.
+   → [DetailTracker](../components/detail.html#detailtracker)
+6. **Sections.** Everything else, one heading each: the work, the machine,
+   the documents. → [DetailSection](../components/detail.html#detailsection-and-detailempty),
+   [DetailFacts](../components/detail.html#detailfacts),
+   [DetailFileRow](../components/detail.html#detailfilerow)
+7. **Side column.** The actions first, then the order's own facts and the
+   person to ask. → [DetailContact](../components/detail.html#detailcontact-and-detailactionrow)
+
+**Rules**
+- Flat: sections on the page divided by thin lines, never cards in a grid.
+  The progress is the only raised box.
+- One callout, high on the page, only for what waits on the reader. Never
+  two.
+- The status is yellow only when the record waits on the reader.
+- One main action, at the top of the side column; the others as text
+  buttons under it.
+- No back link on a computer: the trail is the way back.
+- An empty section says so in one quiet line, not a big empty state.
+
+::: danger Don't
+Box the sections or the key figures in cards.
+:::
+
+::: details For developers
+
+| # | Part | Drawn by |
+| --- | --- | --- |
+| 1 | Trail | `DetailPageLayout crumbs` → `TopbarCrumbs` |
+| 2 | Title | `DetailPageLayout title`, `#subtitle` with `DetailStatusBadge` |
+| 3 | Key figures | `DetailGlance fit` › `DetailGlanceItem` |
+| 4 | What to do | `Callout tone="warn"` |
+| 5 | Progress | `DetailTracker` with `#footer` |
+| 6 | Sections | `DetailSection` with `DetailFacts layout="rows"`, text, `DetailFileRow`, `DetailEmpty` |
+| 7 | Side column | `#actions`, then `#aside`: `DetailSection size="sm"`, `DetailFacts`, `DetailContact`, `DetailActionRow` |
+
+- **Crumbs**: the list first, this record last. Below 1100px the trail
+  folds to «‹ Service».
+- **The subtitle** is one line on one baseline: badge, reference in the mono
+  face, then context. Give the badge `tone="warn"` only when the record
+  waits on the reader.
+- **`DetailGlance fit`** sizes the items to their content, so a name is not
+  cut to give a date an equal share. The figures never filter or link.
+- **`loading`** holds the title, the crumb and the actions as skeletons while
+  the record loads.
+- **Density** comes from the app's preset and root size, as on the
+  [list page](./list-page.html#a-denser-app).
 
 The page:
 
 <<< ./demos/PatternServiceOrder.vue
 
-The job it shows, shared with the phone version below:
+The job it shows, shared with the phone version:
 
 <<< ./demos/PatternServiceOrderData.ts
 
@@ -41,123 +117,44 @@ The stand-in for the app shell, the same as on the list page:
 
 :::
 
-## Anatomy
-
-| Region | Drawn by | Says |
-| --- | --- | --- |
-| Trail | `DetailPageLayout crumbs` → `TopbarCrumbs` | Where the record sits, and the way back |
-| Title block | `DetailPageLayout` with `#subtitle` | What this is: name, status, reference |
-| Key figures | `DetailGlance` › `DetailGlanceItem` | The few facts read first |
-| What to do | `Callout` | The one thing waiting on the reader |
-| Progress | `DetailTracker` | Where the record is in its life |
-| Sections | `DetailSection` with `DetailFacts`, text, `DetailFileRow` | Everything else, one heading each |
-| Side column | `#actions`, then `#aside`: `DetailFacts`, `DetailContact`, `DetailActionRow` | What to do with it, and who to ask |
-
-### Trail and title
-
-`DetailPageLayout` puts the title in the page and the trail in the app's
-topbar: pass `crumbs`, the list first and this record last, and
-`TopbarCrumbs` renders them there. On a desktop the trail is the way back,
-so the page draws no back link of its own; below 1100px it folds to «‹
-Service».
-
-The title is the record's name, in the display face. Under it the
-`#subtitle` slot holds one line on one baseline: the status as a
-`DetailStatusBadge`, the reference in the mono face, then context («Bygg &
-Anlegg AS»). The badge's tone follows the same rule as on the list: `warn`
-only when the record waits on the reader.
-
-### Key figures
-
-`DetailGlance` is a strip of two to four facts between hairlines, open on the
-page, never boxed tiles: «Avtalt tid», «Tekniker», «Sted», each with a muted
-sub-line. `fit` sizes the items to their content, so a name is not cut off to
-give a date an equal share. They inform; they do not filter or link.
-
-### What to do
-
-A `Callout` is the one tinted box the page allows, for the thing the reader
-must act on: here, approving the extra work. One title, one or two
-sentences, at most a small control or two. It sits high, before the
-progress, where it cannot be missed, and never stacks with another. The
-tones are on [Feedback](../components/feedback.html).
-
-### Progress
-
-`DetailTracker` is the record's place in its life: done steps in the accent,
-the current one ringed, in warn when it waits on the reader (`attention`),
-and a note under a step where a date or a word helps. It is the one raised
-card on the page, because it answers the first question. It runs across where
-the column is wide enough and down where it is not, by its own width. The
-`#footer` holds a line about who carries it now.
-
-### Sections
-
-Everything else is a `DetailSection`: a heading, the content, a hairline
-under it, none under the last. A list of facts is `DetailFacts`
-(`layout="rows"` in the main column: label left, value right), prose is a
-paragraph held to a readable measure, and documents are `DetailFileRow`s, the
-whole row a download. A section with nothing in it says so in one quiet line
-(`DetailEmpty`), not with a big empty state.
-
-### Side column
-
-The page's actions head the side column: one primary, full width, and the
-rest as text buttons under it («Flytt avtalen», «Avbestill»). Then quieter
-sections (`size="sm"`): the order's own facts stacked label over value, and
-the person to ask, `DetailContact` with a `DetailActionRow` for each way to
-reach them. The side column is spaced, not ruled. Every part is on
-[Detail pages](../components/detail.html).
-
 ## On a phone
 
 <Demo title="The same page on a phone" phone flush>
   <ClientOnly>
-    <PatternServiceOrderPhone />
+    <PatternMarks :marks="phoneMarks">
+      <PatternServiceOrderPhone />
+    </PatternMarks>
   </ClientOnly>
 </Demo>
 
-::: details Source
+The same page below 760px wide. Scroll inside the frame.
+
+1. **A nav bar instead of the trail.** «‹ Service» goes back; once the title
+   has scrolled under the bar, the bar shows it.
+   → [DetailNavBar](../components/detail.html#detailnavbar)
+2. **One column.** The main column, then the side column. The status line
+   keeps to one line; the key figures become label and value rows.
+3. **The page's own footer.** Its actions sit in a bar at the bottom, and
+   the tab dock steps aside: one footer, never two, never none. One main
+   button, last. → [Action bar](../components/mobile.html#action-bar)
+
+::: tip Do
+Give every state of the page a phone action, a load error included («Prøv
+igjen»). If there is nothing else, «Kontakt Ådalen».
+:::
+
+::: details For developers
+
+- **`DetailNavBar`** takes its label from `back-label`; wire `@back` to a
+  back that knows the history.
+- **`#mobile-actions`** fills `MobileActionBar`; an icon-only button goes
+  before the main one.
+- The context in the subtitle steps aside with `mobile:hidden`.
+
+In an app the first demo's code is all there is. `DetailPageLayout` and
+`MobileActionBar` decide by the window's width, not the frame's, so this
+demo puts the phone's parts together by hand.
 
 <<< ./demos/PatternServiceOrderPhone.vue
 
 :::
-
-- **A nav bar instead of the trail.** `DetailNavBar` names the parent
-  («‹ Service»), from `back-label`; wire `@back` to a history-aware back.
-  Once the title has scrolled under the bar, the bar shows it. Scroll the
-  frame to see it.
-- **One column.** The main column, then the side column, each section under
-  a hairline. The context in the subline steps aside (`mobile:hidden`) so it
-  keeps to one line; the key figures become label and value rows.
-- **The page's own footer.** The page's `#mobile-actions` go in
-  `MobileActionBar` at the bottom, and the tab dock steps aside: one footer,
-  never two, never none. One primary, last; an icon-only button before it.
-  Every state of the page needs an action there, even if it is only «Kontakt
-  Ådalen».
-
-The frame is a phone's width but your window is not, and `DetailPageLayout`
-and `MobileActionBar` decide by the window, so this demo puts the phone's
-parts together by hand. In an app the first demo's code is all there is. More
-on [Mobile](../components/mobile.html).
-
-## Do and don't
-
-::: tip Do
-Pass `loading` while the record loads: the title, the crumb and the actions
-hold their places as skeletons instead of flashing a stand-in. Give every
-state a phone action, a load error included («Prøv igjen»).
-:::
-
-::: danger Don't
-Box the sections or the key figures in cards, put a back button in the page
-on a desktop (the trail is the way back), stack callouts, or put two primary
-buttons in the side column.
-:::
-
-## Density
-
-Density is set per app, not per page: Utleiepark's own preset and its 14px
-root make every part of the kit tighter at once, a record page's parts
-included, with no component of its own. See
-[Density](./list-page.html#density) on the list page.

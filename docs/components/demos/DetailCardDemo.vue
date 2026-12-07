@@ -30,7 +30,10 @@ const visits: Visit[] = [
             {{ visit.note }}
           </p>
         </div>
-        <DetailStatusBadge v-bind="visit.status" />
+        <DetailStatusBadge
+          class="shrink-0"
+          v-bind="visit.status"
+        />
       </div>
     </DetailCard>
   </ul>

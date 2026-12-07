@@ -1,28 +1,48 @@
 ---
 title: Getting started
-description: Putting @aadalen/ui in an app — the package, the stylesheet, OpenVue, the head and the tab title — and how a change to it reaches the apps.
+description: Adding @aadalen/ui to a Vue app, step by step — the package, the stylesheet, OpenVue, the head and the tab title — and how a new version reaches the app.
 ---
 
-## The package
+`@aadalen/ui` gives a Vue app Ådalen's look and parts in one package:
 
-`@aadalen/ui` is installed from GitHub, pinned to a tag. The repository is
-public: no token is needed, in a build or on a laptop.
+- **The components**: the app shell, lists, record pages, filters, forms,
+  feedback, the phone parts.
+- **The theme**: the colours, type, shapes, shadows and motion as Tailwind
+  classes, and the OpenVue preset that dresses OpenVue's own controls.
+- **The app's identity**: its title, icons and manifest in the page head, and
+  «Page — App» tab titles.
+
+It ships as source: the app keeps its own Vue, Tailwind and TypeScript
+build. It has no i18n, store or API of its own. Not a Vue app? See
+[Only the brand](#only-the-brand).
+
+## 1. Add the package
+
+Pin it to a release tag. The repository is public, so no token is needed,
+in a build or on a laptop.
 
 ```jsonc
-// package.json
-"@aadalen/ui": "github:Adalen-Truck/aadalen-design#v0.9.0"
+// package.json, "dependencies"
+"@aadalen/ui": "github:Adalen-Truck/aadalen-design#v0.9.2"
 ```
 
-It ships **source**: the app owns its Vue, Tailwind and TypeScript pipeline.
-It has no i18n, store or API of its own. A Vue app also lists the peers it
-uses: `vue`, `vue-router`, `openvue`, `@openvue/themes`,
-`@tanstack/vue-table`, `tailwindcss` 4.
+Then add what the kit builds on, if the app does not have it yet:
 
-## The stylesheet
+```sh
+pnpm add vue vue-router openvue @openvue/themes @openvue/openicons @tanstack/vue-table @fontsource/jetbrains-mono
+pnpm add -D tailwindcss @tailwindcss/vite tailwindcss-primeui
+```
+
+OpenVue is the MIT-licensed fork of PrimeVue 4.5.5: its components,
+`p-` classes and presets are PrimeVue's, so PrimeVue 4's documentation
+applies.
+
+## 2. Set up the stylesheet
+
+In the app's main stylesheet:
 
 ```css
-/* The app's stylesheet. The cascade order first, so OpenVue's theme sits
-   above Tailwind's base and below its utilities. */
+/* The cascade order first: OpenVue's theme above Tailwind's base, below its utilities. */
 @layer theme, base, openvue, components, utilities;
 
 @import "@fontsource/jetbrains-mono/400.css";
@@ -33,8 +53,20 @@ uses: `vue`, `vue-router`, `openvue`, `@openvue/themes`,
 /* Tailwind does not scan node_modules: point it at the kit's classes. */
 @source "../node_modules/@aadalen/ui/src/**/*.{vue,ts}";
 
-/* Avenir Next is licensed: the app serves the two files itself, never this
-   public package. Regular up to 500, Demi from 600. */
+html { text-rendering: geometricPrecision; }
+```
+
+Keep `geometricPrecision`: without it, Linux (the CI browser, the handbook's
+video renderer) snaps Avenir to whole pixels and opens gaps inside words.
+
+## 3. Add the fonts
+
+Avenir Next is licensed, so its two files are not in this public package.
+The app serves them itself: copy them from the customer portal
+(`apps/web/src/assets/fonts/`) and declare them, in the same stylesheet, as
+the family «Aadalen Avenir»: Regular up to weight 500, Demi from 600.
+
+```css
 @font-face {
   font-family: "Aadalen Avenir";
   font-weight: 100 500;
@@ -51,15 +83,9 @@ uses: `vue`, `vue-router`, `openvue`, `@openvue/themes`,
   ascent-override: 84%;
   descent-override: 16%;
 }
-
-html { text-rendering: geometricPrecision; }
 ```
 
-`geometricPrecision` is not decoration: without it, Linux (the CI browser,
-the handbook's video renderer) snaps Avenir's glyphs to whole pixels and
-opens gaps inside words.
-
-## OpenVue and the labels
+## 4. Install OpenVue with the preset
 
 ```ts
 // main.ts
@@ -68,69 +94,97 @@ import "@openvue/openicons/primeicons.css";
 import LisaPreset, { lisaThemeOptions } from "@aadalen/ui/preset";
 import { UI_LABELS } from "@aadalen/ui";
 
-// The options are not optional: without them OpenVue follows the system's
-// dark mode and the kit's fields turn black on a light page.
 app.use(OpenVue, { theme: { preset: LisaPreset, options: lisaThemeOptions } });
-
-// The words the kit says itself ("Lukk", "Neste side", "Ingen treff"),
-// in the app's language. A prop a page passes still wins.
 app.provide(UI_LABELS, labels);
 ```
 
-## Vite
+- **Pass the options.** Without `lisaThemeOptions`, OpenVue follows the
+  system's dark mode and the kit's fields turn black on a light page.
+- **`UI_LABELS`** are the words the kit says itself («Lukk», «Neste side»,
+  «Ingen treff»), in the app's language. A label a page passes as a prop
+  still wins.
+
+## 5. Configure Vite
 
 ```ts
 // vite.config.ts
+import tailwindcss from "@tailwindcss/vite";
+import vue from "@vitejs/plugin-vue";
+import { defineConfig } from "vite";
 import { aadalenHead, aadalenUiOptimizeDeps } from "@aadalen/ui/vite";
 
 export default defineConfig({
-    plugins: [vue(), aadalenHead("utleie")],
-    // The kit is .vue source, which Vite's pre-bundler cannot read: this
-    // excludes it and lists its imports, so a page never reloads mid-session.
+    plugins: [vue(), tailwindcss(), aadalenHead("utleie")],
     optimizeDeps: aadalenUiOptimizeDeps
 });
 ```
 
-`aadalenHead()` writes the `<head>`: the title, description, icons, manifest
-and theme colour, from the app's entry in `profil/apps.json`. `index.html`
-must not carry any of them itself; the build fails if it does. See
-[App identity](../profile/apps.html).
+- **`aadalenHead("<id>")`** writes the page head from the app's entry in
+  `profil/apps.json`: title, description, icons, manifest, theme colour. A
+  new app adds its entry there first. See [App icons](../profile/apps.html).
+- **Empty the head of `index.html`** down to its charset and viewport: the
+  build fails if it still has its own title, icon, manifest, theme colour or
+  description.
+- **`aadalenUiOptimizeDeps`** keeps Vite from reloading a page mid-session:
+  the kit is `.vue` source, which Vite's pre-bundler cannot read. Use it in a
+  Vitest browser config too.
 
-## The tab title
+## 6. Name the tabs
 
 ```ts
 // router.ts
 import { installDocumentTitle } from "@aadalen/ui/title";
 
 installDocumentTitle(router, { appName: "Utleiepark" });
-// routes: { path: "/maskiner", meta: { title: "Maskinpark" } } → «Maskinpark — Utleiepark»
+
+// { path: "/maskiner", meta: { title: "Maskinpark" } }  →  «Maskinpark — Utleiepark»
 ```
 
-On a `dev.` host or localhost every title starts with `[dev] `.
+Give every route a `meta.title`. On a `dev.` host or localhost each title
+starts with `[dev] `.
 
-## The profile without the kit
+## 7. Check it
+
+Start the app. The tab shows the app's icon and «[dev] Maskinpark —
+Utleiepark», and a button is petrol with rounded corners:
+
+```vue
+<script setup lang="ts">
+import Button from "openvue/button";
+</script>
+
+<template>
+  <Button label="Lagre" />
+</template>
+```
+
+From here, start a page from a whole screen: a
+[list page](../patterns/list-page.html) or a
+[record page](../patterns/record-page.html).
+
+## Only the brand
 
 A product that is not a Vue app (a mail template, D365, a React app) takes
-only the brand:
+the brand alone:
 
 ```css
 @import "@aadalen/ui/profil/tokens.css"; /* --profil-red, --profil-petrol, --profil-font-profile … */
 ```
 
-`@aadalen/ui/profil/tokens.json` has the same values with the manual's rule
-for each, and `@aadalen/ui/logo/<file>` the logo files.
+`@aadalen/ui/profil/tokens.json` has the same values with the profile
+manual's rule for each, and `@aadalen/ui/logo/<file>` the logo files.
 
-## How a change reaches the apps
+## New versions
 
-A change here is a release: a version in `CHANGELOG.md` that says what each
-app must do, a tag, and then one pull request per app that moves its pin to
-the new tag. Nothing reaches an app until it moves its pin. This site always
-shows `main`, the newest version; the version in the top bar says which.
+A change to the kit is a release: a version in the changelog that says what
+each app must do, and a tag. **Nothing reaches an app until it moves its
+pin** to the new tag, in a pull request of its own. This site always shows
+the newest version; the version in the top bar says which.
 
 | App | Takes |
 | --- | --- |
 | Customer portal | the kit, the theme, the preset |
-| Utleiepark | the kit, on its own denser preset on top |
+| Utleiepark | the kit, with its own denser preset on top |
 | TryggJobb | the kit, the theme, the preset |
-| Filmstudio | the title and the head (its kit is its own copy) |
+| Filmstudio | the tab titles and the head (its kit is its own copy) |
 | Håndbok | the head; its VitePress theme copies the tokens |
