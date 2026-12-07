@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eef2f4"/>
+      <stop offset="0.78" stop-color="#e2e8eb"/>
+      <stop offset="0.78" stop-color="#d5dcdf"/>
+      <stop offset="1" stop-color="#cdd5d9"/>
+    </linearGradient>
+  </defs>
+  <rect width="160" height="120" fill="url(#bg)"/>
+  <ellipse cx="80" cy="104" rx="58" ry="5" fill="#000" opacity="0.14"/>
+  <!-- guard rail -->
+  <path d="M34 34 V18 H126 V34 M58 18 V34 M80 18 V34 M102 18 V34" fill="none" stroke="#c7cdd1" stroke-width="2.5"/>
+  <rect x="32" y="16" width="96" height="4" rx="1.5" fill="#d9dee1"/>
+  <!-- platform -->
+  <rect x="28" y="34" width="104" height="8" rx="1.5" fill="#2f74b5"/>
+  <!-- scissors -->
+  <path d="M42 42 L118 62 M118 42 L42 62 M42 62 L118 82 M118 62 L42 82" stroke="#3a3f44" stroke-width="5" stroke-linecap="round"/>
+  <!-- base -->
+  <rect x="32" y="82" width="96" height="13" rx="3" fill="#2f74b5"/>
+  <rect x="40" y="86" width="30" height="3" rx="1.5" fill="#fff" opacity="0.35"/>
+  <circle cx="46" cy="98" r="7" fill="#1b1d1f"/>
+  <circle cx="114" cy="98" r="7" fill="#1b1d1f"/>
+  <circle cx="46" cy="98" r="2.5" fill="#8b9298"/>
+  <circle cx="114" cy="98" r="2.5" fill="#8b9298"/>
+</svg>

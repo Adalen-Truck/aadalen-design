@@ -105,6 +105,7 @@ stay one family. `profil/apps.json` holds each app's entry:
 | TryggJobb | `trygg-jobb` | orange | «Avvik — TryggJobb» |
 | The handbook | `handbok` | graphite | «Selge langtidsleie — Håndbok» |
 | Filmstudio | `film-studio` | light grey, graphite Å | «Filmer — Filmstudio» |
+| Ådalen design (this repo's site) | `design` | white, red Å | «Colours — Ådalen design» |
 
 `pnpm icons` writes `icons/<id>/` from it: the symbol recoloured pixel by
 pixel (never redrawn), as favicons, home-screen icons and a 1200 × 630 card
@@ -151,6 +152,14 @@ expect(untitledRoutes(routes)).toEqual([]);
 
 `@aadalen/ui/title` has no component imports, for an app that takes only
 this (Filmstudio, which keeps its own copy of the kit).
+
+## The design site
+
+`docs/` is the design system shown with itself, at
+[design.aadalen.cloud](https://design.aadalen.cloud) (Ådalen sign-in): the
+profile, the tokens, every kit component running live with its source, and
+whole screens put together from them. `pnpm docs:dev` runs it locally;
+`pnpm docs:fonts` first gives it Avenir from a portal clone. It shows `main`.
 
 ## Changing it
 

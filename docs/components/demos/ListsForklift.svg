@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eef2f4"/>
+      <stop offset="0.78" stop-color="#e2e8eb"/>
+      <stop offset="0.78" stop-color="#d5dcdf"/>
+      <stop offset="1" stop-color="#cdd5d9"/>
+    </linearGradient>
+  </defs>
+  <rect width="160" height="120" fill="url(#bg)"/>
+  <ellipse cx="80" cy="104" rx="64" ry="5" fill="#000" opacity="0.14"/>
+  <!-- mast -->
+  <rect x="38" y="18" width="6" height="82" rx="1" fill="#3a3f44"/>
+  <rect x="45" y="24" width="4" height="76" rx="1" fill="#50565c"/>
+  <!-- carriage and forks -->
+  <rect x="31" y="70" width="8" height="26" rx="1" fill="#2b2f33"/>
+  <rect x="8" y="94" width="31" height="3.5" rx="1" fill="#2b2f33"/>
+  <!-- overhead guard -->
+  <path d="M60 64 L66 28 L110 28 L110 64" fill="none" stroke="#2b2f33" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="62" y="25" width="50" height="5" rx="2" fill="#2b2f33"/>
+  <!-- seat and wheel -->
+  <rect x="88" y="48" width="14" height="14" rx="3" fill="#1f2326"/>
+  <path d="M74 60 L80 46" stroke="#1f2326" stroke-width="3" stroke-linecap="round"/>
+  <!-- body and counterweight -->
+  <rect x="50" y="62" width="74" height="28" rx="5" fill="#f0a91b"/>
+  <path d="M112 54 h18 a6 6 0 0 1 6 6 v26 a6 6 0 0 1 -6 6 h-18 z" fill="#d98f0b"/>
+  <rect x="56" y="68" width="40" height="4" rx="2" fill="#fff" opacity="0.35"/>
+  <!-- wheels -->
+  <circle cx="66" cy="92" r="12" fill="#1b1d1f"/>
+  <circle cx="66" cy="92" r="4.5" fill="#8b9298"/>
+  <circle cx="117" cy="94" r="10" fill="#1b1d1f"/>
+  <circle cx="117" cy="94" r="3.8" fill="#8b9298"/>
+</svg>
