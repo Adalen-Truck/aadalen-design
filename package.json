@@ -1,6 +1,6 @@
 {
     "name": "@aadalen/ui",
-    "version": "0.9.0",
+    "version": "0.9.1",
     "description": "Ådalen's design system: the brand profile (colours, fonts, logos) and the shared Vue 3 component kit. Ships source; the consuming app owns the Vue/Tailwind/TypeScript pipeline.",
     "private": true,
     "type": "module",

@@ -3,6 +3,20 @@
 Each version says what changed and what an app must do to take it.
 See *Releasing* in the README for what a major, minor or patch means.
 
+## 0.9.1 — 2026-12-07
+
+**Fix**
+
+- **`FormField`'s error is no longer an assertive alert.** OpenVue's Message is
+  `role="alert"`, so a refused form with five errors announced all five at
+  once, interrupting each other. The form should move focus to its first
+  invalid field instead, which reads its error through `aria-describedby`.
+  Found by TryggJobb's UX audit.
+
+**To take it**: bump the tag. A form that relied on the error being announced
+should focus its first invalid field on a refused submit (TryggJobb's
+`useForm` does).
+
 ## 0.9.0 — 2026-12-07
 
 Fixes TryggJobb found by adopting the kit, and three of its parts made shared.
