@@ -21,7 +21,7 @@ type Props = {
 
 const props = withDefaults(defineProps<Props>(), {
     closeOnRouteChange: true,
-    mode: "colorful",
+    mode: "ink",
     surface: "canvas"
 });
 

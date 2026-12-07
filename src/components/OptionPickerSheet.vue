@@ -15,12 +15,20 @@ const props = withDefaults(defineProps<{
     /** Current selection — a string (single) or string[] (multi). */
     selected: string | string[]
     multi?: boolean
+    /**
+     * Single choice only: a Clear button while something is chosen, which sets
+     * the selection to "". For a filter, where nothing chosen means all (a
+     * location, a status). Off for a choice that always has a value (a sort
+     * order, the language). A multi picker always has Clear beside Apply.
+     */
+    clearable?: boolean
     /** Footer button labels; the app's "Apply" / "Clear" when omitted. */
     applyLabel?: string
     clearLabel?: string
     maxHeight?: string
 }>(), {
     multi: false,
+    clearable: false,
     applyLabel: undefined,
     clearLabel: undefined,
     maxHeight: "70%"
@@ -71,7 +79,9 @@ function clear () {
     }
 }
 
-const showFooter = computed(() => props.multi);
+/** A single-choice picker has a footer only to clear, and only when there is something to clear. */
+const showClearOnly = computed(() => !props.multi && props.clearable && toArray(props.selected).length > 0);
+const showFooter = computed(() => props.multi || showClearOnly.value);
 </script>
 
 <template>
@@ -121,6 +131,7 @@ const showFooter = computed(() => props.multi);
           @click="clear"
         />
         <Button
+          v-if="multi"
           class="flex-1"
           :label="applyLabel ?? uiLabels.apply"
           @click="apply"

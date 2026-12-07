@@ -23,8 +23,13 @@ import type { DetailTrackerStep } from "../../types/detail";
  */
 const props = defineProps<{
     steps: DetailTrackerStep[]
-    /** The list's accessible name ("Ordrens fremdrift"). */
-    ariaLabel: string
+    /**
+     * The list's accessible name ("Ordrens fremdrift"). Always give one; write it
+     * `aria-label="…"`. Optional in the type only: vue-tsc reads a hyphenated
+     * `aria-label` on a component as the HTML attribute, not this prop, and
+     * reported a required prop as missing (0.9.2). Vue still passes it here.
+     */
+    ariaLabel?: string
     /** Screen-reader words for a done and the current step, in the page's language. */
     labels: { done: string; current: string }
 }>();

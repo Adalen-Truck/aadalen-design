@@ -11,7 +11,7 @@ type Props = {
     mode?: "colorful" | "white" | "ink"
 };
 
-const props = withDefaults(defineProps<Props>(), { onItemClick: undefined, activeMatch: undefined, mode: "colorful" });
+const props = withDefaults(defineProps<Props>(), { onItemClick: undefined, activeMatch: undefined, mode: "ink" });
 const route = useRoute();
 
 function isVisible (item: SidebarMenuItem): boolean {
@@ -158,7 +158,9 @@ function linkClass (item: SidebarMenuItem): string {
         // a flat white tint left it as the only one that didn't.
         return active ? "nav-ink-active text-white" : "text-white/70 hover:bg-white/[0.04] hover:text-white";
     }
-    return active ? "nav-ink-active text-white" : "text-text-3 hover:bg-white/5 hover:text-white";
+    // Colorful (petrol): white at 75 %, as legible on petrol as ink's 70 % on
+    // ink. The muted text grey it had was barely readable there (0.9.2).
+    return active ? "nav-ink-active text-white" : "text-white/75 hover:bg-white/5 hover:text-white";
 }
 
 function iconClass (item: SidebarMenuItem): string {
@@ -169,7 +171,7 @@ function iconClass (item: SidebarMenuItem): string {
     if (props.mode === "ink") {
         return active ? "text-white" : "text-white/60";
     }
-    return active ? "text-white" : "text-text-3";
+    return active ? "text-white" : "text-white/65";
 }
 
 /** The badge, when there is one to show: set, and not a zero. */
@@ -209,9 +211,7 @@ const uiLabels = useUiLabels();
           v-if="section.heading"
           :id="headingId(section.heading)"
           class="mb-1 px-3 text-[11px] font-semibold uppercase tracking-[0.14em]"
-          :class="props.mode === 'white' ? 'text-text-3'
-            : props.mode === 'ink' ? 'text-white/60'
-              : 'text-text-3'"
+          :class="props.mode === 'white' ? 'text-text-3' : 'text-white/60'"
         >
           {{ section.heading.label }}
         </h2>
@@ -233,11 +233,11 @@ const uiLabels = useUiLabels();
                     ? 'text-text-2 hover:bg-accent-soft hover:text-accent-ink'
                     : props.mode === 'ink'
                       ? 'text-white/70 hover:bg-white/[0.04] hover:text-white'
-                      : 'text-text-3 hover:bg-white/5 hover:text-white',
+                      : 'text-white/75 hover:bg-white/5 hover:text-white',
                   // A collapsed group still has to say the current page is in
                   // there, or closing it loses the only 'you are here' cue.
                   activeGroupLabel === item.label && !isGroupOpen(item)
-                    ? (props.mode === 'ink' ? 'text-white' : 'text-text')
+                    ? (props.mode === 'white' ? 'text-text' : 'text-white')
                     : '',
                 ]"
                 type="button"
@@ -249,8 +249,7 @@ const uiLabels = useUiLabels();
                   :class="[
                     item.icon,
                     'text-[18px]',
-                    props.mode === 'white' ? 'text-accent'
-                    : props.mode === 'ink' ? 'text-white/60' : 'text-text-3',
+                    props.mode === 'white' ? 'text-accent' : 'text-white/60',
                   ]"
                 />
                 <span class="flex-1 text-left">{{ item.label }}</span>
@@ -260,14 +259,14 @@ const uiLabels = useUiLabels();
                   v-if="activeGroupLabel === item.label && !isGroupOpen(item)"
                   aria-hidden="true"
                   class="size-1.5 shrink-0 rounded-full"
-                  :class="props.mode === 'ink' ? 'bg-white/70' : 'bg-accent'"
+                  :class="props.mode === 'white' ? 'bg-accent' : 'bg-white/70'"
                 />
                 <span
                   aria-hidden="true"
                   class="pi pi-chevron-down text-[12px] motion-safe:transition-transform"
                   :class="[
                     isGroupOpen(item) ? '' : '-rotate-90',
-                    props.mode === 'ink' ? 'text-white/40' : 'text-text-3',
+                    props.mode === 'white' ? 'text-text-3' : 'text-white/50',
                   ]"
                 />
               </button>
@@ -352,9 +351,9 @@ const uiLabels = useUiLabels();
               v-else
               v-ripple
               class="flex items-center gap-3 rounded-control px-3 py-2 text-sm font-medium transition"
-              :class="props.mode === 'ink'
-                ? 'text-white/70 hover:bg-white/[0.04] hover:text-white'
-                : 'text-text-3 hover:bg-accent-strong/60 hover:text-white'"
+              :class="props.mode === 'white'
+                ? 'text-text-2 hover:bg-accent-soft hover:text-accent-ink'
+                : 'text-white/70 hover:bg-white/[0.04] hover:text-white'"
               :href="item.url"
               :target="item.target"
               @click="handleItemClick"
@@ -365,7 +364,7 @@ const uiLabels = useUiLabels();
                 :class="[
                   item.icon,
                   'text-[18px]',
-                  props.mode === 'ink' ? 'text-white/60' : 'text-text-3',
+                  props.mode === 'white' ? 'text-accent' : 'text-white/60',
                 ]"
               />
               <span>{{ item.label }}</span>

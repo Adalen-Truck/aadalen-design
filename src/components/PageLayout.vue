@@ -202,7 +202,7 @@ defineExpose({ focusSearch });
        whatever `overflow-x-auto` wrapper the page put around the table. -->
   <div
     ref="root"
-    :class="`grid min-w-0 grid-cols-[minmax(0,1fr)] gap-${gap}`"
+    :class="`aadalen-page-stack grid min-w-0 grid-cols-[minmax(0,1fr)] gap-${gap}`"
   >
     <!-- Phone, a page with a parent: the record pages' header. The nav bar has
          to be a direct child of this grid to stay sticky down the whole page. -->
