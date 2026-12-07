@@ -64,6 +64,19 @@ describe("aadalenHead", () => {
         expect(emitted).toEqual(expect.arrayContaining(["icons/favicon.ico", "icons/og-image.png", "manifest.webmanifest", "robots.txt"]));
     });
 
+    it("resolves its own files when a component imports one (Vue turns <img src> into an import)", () => {
+        const plugin = aadalenHead("portal") as unknown as {
+            configResolved: (config: { base: string; publicDir: string }) => void
+            resolveId: (source: string) => string | null
+            load: (id: string) => string | null
+        };
+        plugin.configResolved({ base: "/", publicDir: "/nowhere" });
+        const id = plugin.resolveId("/icons/apple-touch-icon.png");
+        expect(id).toBeTruthy();
+        expect(plugin.load(id!)).toBe("export default \"/icons/apple-touch-icon.png\";");
+        expect(plugin.resolveId("/icons/elsewhere.png")).toBeNull();
+    });
+
     it("names the apps there are when one is misspelt", () => {
         expect(() => aadalenApp("utleiepark")).toThrow(/there are: portal, utleie/);
     });

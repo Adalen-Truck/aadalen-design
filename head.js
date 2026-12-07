@@ -181,6 +181,9 @@ export function appFiles (id, { base = "/", themeColor, publicDir } = {}) {
     return files;
 }
 
+/** A file of the plugin's, imported from a component: its URL, as for a file in public/. */
+const VIRTUAL = "\0aadalen-head:";
+
 const CONTENT_TYPES = {
     ".ico": "image/x-icon",
     ".png": "image/png",
@@ -213,6 +216,17 @@ export function aadalenHead (id, options = {}) {
                 res.setHeader("Content-Type", CONTENT_TYPES[ext] ?? "application/octet-stream");
                 res.end(bytes);
             });
+        },
+        // `<img src="/icons/apple-touch-icon.png">` in a component: Vue makes
+        // it an import, which must find the file although it is not in public/.
+        resolveId (source) {
+            const path = source.split("?")[0];
+            if (path.startsWith(base) && files.has(path.slice(base.length))) return `${VIRTUAL}${path}`;
+            return null;
+        },
+        load (id) {
+            if (id.startsWith(VIRTUAL)) return `export default ${JSON.stringify(id.slice(VIRTUAL.length))};`;
+            return null;
         },
         generateBundle () {
             for (const [fileName, source] of files) this.emitFile({ type: "asset", fileName, source });
