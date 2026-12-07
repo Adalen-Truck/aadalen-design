@@ -227,6 +227,11 @@ an optional `count`. Single choice (the default) commits on the tap and
 closes; with `multi`, the ticks are a draft until "Apply", and "Clear" empties
 them. `v-model:selected` is a string, or a string array with `multi`.
 
+A single-choice filter, where nothing chosen means all, takes `clearable`:
+while something is chosen the sheet has a "Clear" button that sets the
+selection back to `""`. Leave it off for a choice that always has a value,
+such as a sort order or the language.
+
 <Demo title="Lokasjon (one) and merke (several)" phone>
   <MobilePickers />
 </Demo>
@@ -243,6 +248,9 @@ only where it covers the whole set.
 :::
 
 ::: danger Don't
+Add an "All" option to a single-choice filter's list: that is
+`clearable`'s job.
+
 Use a picker for a handful of states the reader flips between (all,
 active, expired): that is `FilterChips`, see
 [Filters and search](./filters.html).

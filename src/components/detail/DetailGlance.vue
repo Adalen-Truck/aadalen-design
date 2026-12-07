@@ -10,6 +10,10 @@
  * mistake). The fold keys off the item count with :has(), so pages don't have
  * to say how many they passed.
  *
+ * Under a record page's title it keeps its own space above (mt-5); placed
+ * straight in PageLayout it takes the layout's gap instead, as every other row
+ * there does, rather than both (0.9.2).
+ *
  * `fit` sizes the items to their content instead of sharing the width equally,
  * for strips that mix short figures with a name that must not be cut off. Below
  * 640px such a strip becomes label/value rows, since no phone fits a name and
@@ -27,7 +31,7 @@ withDefaults(defineProps<{
 
 <template>
   <dl
-    class="mt-5 flex border-b border-border [&>*]:min-w-0 [&>*]:py-[18px] [&>*]:pr-5 [&>*+*]:border-l [&>*+*]:border-border-2 [&>*+*]:pl-5 [&:has(>:nth-child(4))]:max-[1180px]:grid [&:has(>:nth-child(4))]:max-[1180px]:grid-cols-2 [&:has(>:nth-child(4))]:max-[1180px]:[&>*:nth-child(odd)]:border-l-0 [&:has(>:nth-child(4))]:max-[1180px]:[&>*:nth-child(odd)]:pl-0 [&:has(>:nth-child(4))]:max-[1180px]:[&>*:nth-child(n+3)]:border-t"
+    class="mt-5 flex border-b [.aadalen-page-stack>&]:mt-0 border-border [&>*]:min-w-0 [&>*]:py-[18px] [&>*]:pr-5 [&>*+*]:border-l [&>*+*]:border-border-2 [&>*+*]:pl-5 [&:has(>:nth-child(4))]:max-[1180px]:grid [&:has(>:nth-child(4))]:max-[1180px]:grid-cols-2 [&:has(>:nth-child(4))]:max-[1180px]:[&>*:nth-child(odd)]:border-l-0 [&:has(>:nth-child(4))]:max-[1180px]:[&>*:nth-child(odd)]:pl-0 [&:has(>:nth-child(4))]:max-[1180px]:[&>*:nth-child(n+3)]:border-t"
     :class="[
       ruleTop ? 'border-t' : '',
       fit

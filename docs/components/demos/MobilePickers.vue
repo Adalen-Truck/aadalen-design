@@ -4,7 +4,6 @@ import { computed, ref } from "vue";
 import { OptionPickerSheet } from "@aadalen/ui";
 
 const locations = [
-    { label: "Alle lokasjoner", value: "alle" },
     { label: "Ådalen Oslo", value: "oslo", count: 46 },
     { label: "Ådalen Trondheim", value: "trondheim", count: 21 },
     { label: "Ådalen Bergen", value: "bergen", count: 17 }
@@ -17,7 +16,7 @@ const brands = [
 ];
 
 const locationOpen = ref(false);
-const location = ref("alle");
+const location = ref("oslo");
 const brandOpen = ref(false);
 const brand = ref<string[]>(["linde", "toyota"]);
 
@@ -54,10 +53,13 @@ const brandLabel = computed(() => brand.value.length ? `Merke: ${brand.value.len
       />
     </button>
 
-    <!-- One choice: a tap picks it and closes the sheet. -->
+    <!-- One choice: a tap picks it and closes the sheet. `clearable`: «Tøm»
+         goes back to no location, which means all of them. -->
     <OptionPickerSheet
       v-model="locationOpen"
       v-model:selected="location"
+      clear-label="Tøm"
+      clearable
       :options="locations"
       title="Lokasjon"
     />

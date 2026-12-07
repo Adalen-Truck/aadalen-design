@@ -33,8 +33,8 @@ that it becomes a drawer behind the menu button; on a phone (760px or less)
 the topbar goes as well, and the page's own bars and the tab dock take over.
 
 `mode` picks the sidebar: `ink`, the dark sidebar every Ådalen app uses
-(the profile manual's web page), or `white`. Always pass it: the prop's
-default, `colorful` (a petrol sidebar), is a leftover no app uses.
+(the profile manual's web page, and the default since 0.9.2), `white`, or
+`colorful`, a petrol sidebar no app uses.
 `surface` picks the page's ground: `canvas`, the off-white backdrop that
 cards sit on, or `paper` for a page laid out without cards, whose structure
 comes from columns and rules, where a backdrop behind nothing would read as

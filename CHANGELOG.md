@@ -11,6 +11,36 @@ See *Releasing* in the README for what a major, minor or patch means.
 - **`profil/apps.json` gains `design`**, the site's own identity: the red Å
   on white.
 
+## 0.9.2 — 2026-12-07
+
+The rest of what the design site's demos found.
+
+- **`DetailTracker` type-checks as apps write it.** `aria-label="…"` on the
+  component is read by vue-tsc as the HTML attribute, so the required
+  `ariaLabel` prop was reported missing (Utleiepark and TryggJobb check with
+  vue-tsc). The prop is optional in the type now; Vue passes `aria-label` to
+  it as before, so nothing changes at run time. Still always give it.
+  `test/fixtures/DetailTrackerUsage.vue` keeps it checked.
+- **`OptionPickerSheet` takes `clearable`.** A single-choice picker could not
+  go back to "nothing chosen": its Clear button only existed beside Apply in
+  multi mode. With `clearable`, a single picker shows Clear while something
+  is chosen, which sets the selection to `""`. Off by default, for a choice
+  that always has a value (a sort order, the language).
+- **The shell's default is the ink sidebar.** `AppShellLayout` and
+  `SidebarMenu` defaulted to `colorful` (petrol), whose links, headings and
+  group toggles were the muted text grey on petrol, barely legible. Every app
+  passes `mode="ink"`; that is the default now, and `colorful` uses white at
+  60–75 % like ink. An external link in `white` mode no longer turns white on
+  a petrol hover.
+- **`DetailGlance` straight in `PageLayout` takes the layout's gap only.**
+  It kept its own `mt-5` on top of the gap (TryggJobb's Årshjul, Sjekklister
+  and Revisjoner). Under a record page's title it keeps it. `PageLayout`'s
+  root has the class `aadalen-page-stack` for this.
+
+**To take it**: bump the tag. An app that passed no `mode` gets the ink
+sidebar. A filter that uses `OptionPickerSheet` for a single choice may add
+`clearable` and drop its own "all" option.
+
 ## 0.9.1 — 2026-12-07
 
 **Fix**
