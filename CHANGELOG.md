@@ -11,6 +11,45 @@ See *Releasing* in the README for what a major, minor or patch means.
 - **`profil/apps.json` gains `design`**, the site's own identity: the red Å
   on white.
 
+## 0.9.1 — 2026-12-07
+
+**Fix**
+
+- **`FormField`'s error is no longer an assertive alert.** OpenVue's Message is
+  `role="alert"`, so a refused form with five errors announced all five at
+  once, interrupting each other. The form should move focus to its first
+  invalid field instead, which reads its error through `aria-describedby`.
+  Found by TryggJobb's UX audit.
+- **Text buttons and links are petrol again.** Aura declares the text and
+  link variants' colours under `colorScheme.light`, so the preset's values at
+  `root` were silently discarded: «Avbryt» (`severity="secondary" text`) was
+  Aura's muted grey with a canvas hover, and links were `accent`, not
+  `accent-strong`. They now sit where Aura declares them.
+- **Danger is the dulled status red.** `severity="danger"` buttons (filled,
+  outlined, text), and so `ConfirmDialog`'s `danger`, took Aura's bright
+  `{red.500}`; they now use `--color-status-danger-*`, as Tag and Callout do.
+- **`Message` speaks the status pairs.** Its info, success, warn and error
+  were Aura's cyan, lime, yellow and its own reds; they are now the kit's
+  `status-*` pairs, so a form's message matches its Tag and Callout.
+- **An off `ToggleSwitch` is visible.** Its track was a border grey, about
+  1.1:1 on white; it is now 3.2:1, over the 3:1 a control needs.
+- **`ConfirmDialog` is a bottom sheet on a phone**, as theme.css meant: the
+  rule looked for OpenVue's `.p-confirmdialog`, and the kit's dialog is a
+  plain `Dialog` (now `.aadalen-confirm-dialog`).
+- **«Logg ut» in `MoreScreen` is the status red**, not `brand-red`, which is
+  the logo's alone.
+- **`CompactSearch`'s button at the end of the field** is named «Tøm søket»
+  or «Lukk» (`clearSearch` / `close`) after what it does, not «Søk».
+- Two stale comments (`ListRowCard`'s `tone`, portal names in
+  `filter-chips-visibility.ts`).
+
+Found while building the design site's demos.
+
+**To take it**: bump the tag. A form that relied on the error being announced
+should focus its first invalid field on a refused submit (TryggJobb's
+`useForm` does). An app that styled around the grey «Avbryt» or the bright
+danger red can drop that.
+
 ## 0.9.0 — 2026-12-07
 
 Fixes TryggJobb found by adopting the kit, and three of its parts made shared.

@@ -85,7 +85,7 @@ async function onExpand () {
       />
     </span>
     <button
-      :aria-label="searchName"
+      :aria-label="hasQuery ? uiLabels.clearSearch : uiLabels.close"
       class="tap-press tap-target relative flex size-10 shrink-0 items-center justify-center rounded-full text-text-2"
       type="button"
       @click="clear"

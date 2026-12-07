@@ -27,7 +27,10 @@ import { formFieldDescribedBy, formFieldIds } from "./form-field";
  *   controls that take one, InputNumber and DatePicker).
  *
  * The error shows under the control, never only as a red border, and names
- * what to do («Skriv inn navnet.»). From TryggJobb (0.9.0).
+ * what to do («Skriv inn navnet.»). It is not a live alert: the form focuses
+ * its first invalid field on a refused submit, and that field reads its error
+ * through `aria-describedby`; five fields announcing at once read as noise.
+ * From TryggJobb (0.9.0).
  */
 const props = withDefaults(defineProps<{
     /** The control's id: the label's `for`, and the stem of the hint's and the error's ids. */
@@ -66,6 +69,7 @@ const describedBy = computed(() => formFieldDescribedBy(props.id, props));
     <Message
       v-if="error"
       :id="ids.error"
+      :pt="{ root: { role: null, 'aria-live': null, 'aria-atomic': null } }"
       severity="error"
       size="small"
       variant="simple"

@@ -90,7 +90,8 @@ The primary button is petrol with a 600-weight label. `severity="secondary"`
 is the quiet grey fill. `outlined` is a white button with a hairline border
 that tints toward petrol on hover, for an action on a card (Rediger,
 Eksporter). `text` is an inline action with no border; `link` looks like a
-link. `severity="danger"` is red, for deleting and the like only: it is what
+link. `severity="danger"` is the dulled status red (`--color-status-danger-fg`,
+never the logo's), for deleting and the like only: it is what
 [ConfirmDialog](../components/forms.html#confirmdialog) puts on its button
 with `danger`.
 
@@ -229,9 +230,9 @@ the status colours exist to draw.
 
 A message inside a form or a dialog: why a save failed, at the top of the
 form; a note about what was just typed. `variant="simple" size="small"` is
-the bare line under a field that FormField draws for its error. The preset
-does not restyle Message: its colours are Aura's own, not the status pairs a
-Tag and a Callout use.
+the bare line under a field that FormField draws for its error. Its four
+severities (`info`, `success`, `warn`, `error`) are the kit's status pairs,
+the same as a Tag's and a Callout's (since 0.9.1).
 
 <Demo title="In a form" surface="paper">
   <ControlsMessages />

@@ -35,7 +35,6 @@ import {
  *     <ListRowItem v-for="m in machines" :key="m.id">
  *       <ListRowCard
  *         :to="{ name: 'trade-in-machines.detail', params: { id: m.id } }"
- *         tone="warn"
  *         :reference="m.number"
  *         :chip="category"
  *         :title="m.model"
@@ -67,7 +66,8 @@ import {
  * Do:
  * - Give every card in one list the same figures and the same `#status`
  *   (a figure with no value keeps its column), or they fold at different widths.
- * - Let `tone` match the badge's tone; `none` only when the list has no status.
+ * - Let the `#status` badge carry the status: since 0.7.0 the card has no
+ *   coloured rail of its own, so the badge is the only place it shows.
  * - Set `hide-status-when-folded` when a ListRowGroup heading already names
  *   the status (a list grouped by status): folded, the badge would repeat it.
  * - Set `meta-beside-title` when the meta is short facts that read as part of

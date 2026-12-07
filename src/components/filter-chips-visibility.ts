@@ -4,8 +4,8 @@
  * Extracted from the components because the interesting cases are the ones
  * that are awkward to check by hand — the active option going empty, the reset
  * option going empty, counts arriving late — and each of them strands the user
- * somewhere different. `FilterChips`, `FilterSelect` and the DataTable's
- * declarative filters all decide through this one function, so a filter hides
+ * somewhere different. `FilterChips`, an app's filter select and the
+ * DataTable's declarative filters all decide through this one function, so a filter hides
  * the same options wherever it is drawn.
  */
 
@@ -17,7 +17,7 @@ export type ChipVisibilityOption<T extends string> = {
 export type VisibilityOptions = {
     /**
      * Whether the first option is the reset ("Alle") and must always survive.
-     * True for chip rows and the FilterSelect, whose first entry is the way
+     * True for chip rows and a filter select, whose first entry is the way
      * back; false for DataTable filters, which have no "all" option — clearing
      * the control is their way back.
      */
@@ -41,7 +41,7 @@ export type VisibilityOptions = {
  *
  * An option with no `count` is always shown: a count is an optional promise
  * about the whole set, and controls that cannot make that promise honestly
- * omit it (see MarketplacePage). Absence of a number is not evidence of
+ * omit it (the portal's marketplace does). Absence of a number is not evidence of
  * absence of matches.
  */
 export function visibleChips<T extends string, O extends ChipVisibilityOption<T>> (

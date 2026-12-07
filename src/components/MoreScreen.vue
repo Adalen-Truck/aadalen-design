@@ -197,13 +197,13 @@ function signOut () {
         type="button"
         @click="signOut"
       >
-        <span class="flex size-8 shrink-0 items-center justify-center rounded-control bg-status-danger-bg text-brand-red">
+        <span class="flex size-8 shrink-0 items-center justify-center rounded-control bg-status-danger-bg text-status-danger-fg">
           <i
             aria-hidden="true"
             class="pi pi-sign-out"
           />
         </span>
-        <span class="flex-1 text-[15.5px] font-semibold text-brand-red">{{ signOutLabel }}</span>
+        <span class="flex-1 text-[15.5px] font-semibold text-status-danger-fg">{{ signOutLabel }}</span>
       </button>
     </div>
 

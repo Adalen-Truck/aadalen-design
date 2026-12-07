@@ -13,6 +13,9 @@ import Message from "openvue/message";
     <Message severity="success">
       Kari Nordby har allerede en bruker, og knyttes til kunden.
     </Message>
+    <Message severity="warn">
+      Maskinen har ikke vært på service på 14 måneder. Bestill årskontroll.
+    </Message>
     <Message
       severity="error"
       size="small"
