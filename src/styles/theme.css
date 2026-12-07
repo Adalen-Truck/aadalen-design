@@ -413,13 +413,16 @@ header.sticky h1 {
 }
 
 /* Confirm dialogs slide up as a bottom sheet on mobile instead of a centered
-   desktop popup. */
+   desktop popup: OpenVue's own ConfirmDialog (`.p-confirmdialog`) and the
+   kit's (`.aadalen-confirm-dialog`, a plain Dialog, whose 28rem width is an
+   inline style, hence the !important). */
 @media (max-width: 760px) {
-  .p-confirmdialog.p-dialog {
+  .p-confirmdialog.p-dialog,
+  .aadalen-confirm-dialog.p-dialog {
     position: fixed;
     inset: auto 0 0 0;
     margin: 0;
-    width: 100%;
+    width: 100% !important;
     max-width: none;
     max-height: none;
     border-radius: 1.25rem 1.25rem 0 0;

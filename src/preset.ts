@@ -1,6 +1,20 @@
 import Aura from "@openvue/themes/aura";
 import { definePreset } from "@openvue/themes";
 
+/** A Message severity in one of theme.css's status pairs (pale ground, dark text, the mark for the edge). */
+function statusMessage (status: "info" | "ok" | "warn" | "danger") {
+    const fg = `var(--color-status-${status}-fg)`;
+    return {
+        background: `var(--color-status-${status}-bg)`,
+        borderColor: `color-mix(in oklab, ${fg} 25%, transparent)`,
+        color: fg,
+        shadow: "none",
+        closeButton: { hoverBackground: `color-mix(in oklab, ${fg} 10%, transparent)`, focusRing: { color: fg, shadow: "none" } },
+        outlined: { color: fg, borderColor: fg },
+        simple: { color: fg },
+    };
+}
+
 const LisaPreset = definePreset(Aura, {
     semantic: {
         primary: {
@@ -242,27 +256,56 @@ const LisaPreset = definePreset(Aura, {
                     borderColor: "var(--color-border)",
                 },
             },
-            // Text variants — used for inline actions in cards (e.g. "Se detaljer").
-            text: {
-                primary: {
-                    color: "var(--color-accent-strong)",
-                    hoverBackground: "var(--color-accent-soft)",
-                    activeBackground: "var(--color-accent-soft)",
-                },
-                secondary: {
-                    color: "var(--color-accent-strong)",
-                    hoverBackground: "var(--color-accent-soft)",
-                    activeBackground: "var(--color-accent-soft)",
-                },
-            },
-            // Link variant — "Track order" style minimal CTA.
-            link: {
-                color: "var(--color-accent-strong)",
-                hoverColor: "var(--color-accent-ink)",
-                activeColor: "var(--color-accent-ink)",
-            },
             colorScheme: {
                 light: {
+                    // The danger button: the dulled status red, never Aura's
+                    // bright {red.500} (red is the logo's). White on
+                    // status-danger-fg is 7.6:1.
+                    root: {
+                        danger: {
+                            background: "var(--color-status-danger-fg)",
+                            hoverBackground: "color-mix(in oklab, var(--color-status-danger-fg) 88%, black)",
+                            activeBackground: "color-mix(in oklab, var(--color-status-danger-fg) 78%, black)",
+                            borderColor: "var(--color-status-danger-fg)",
+                            hoverBorderColor: "color-mix(in oklab, var(--color-status-danger-fg) 88%, black)",
+                            activeBorderColor: "color-mix(in oklab, var(--color-status-danger-fg) 78%, black)",
+                            color: "var(--color-paper)",
+                            hoverColor: "var(--color-paper)",
+                            activeColor: "var(--color-paper)",
+                            focusRing: {
+                                color: "var(--color-status-danger-bg)",
+                                shadow: "0 0 0 3px var(--color-status-danger-bg)",
+                            },
+                        },
+                    },
+                    // Text variants — inline actions ("Se detaljer", a dialog's
+                    // "Avbryt"). Here, not at `root`: Aura declares them under
+                    // colorScheme.light, and a root-level value was silently
+                    // discarded, which left secondary text buttons Aura's muted
+                    // grey and their hover the canvas (0.9.1).
+                    text: {
+                        primary: {
+                            color: "var(--color-accent-strong)",
+                            hoverBackground: "var(--color-accent-soft)",
+                            activeBackground: "var(--color-accent-soft)",
+                        },
+                        secondary: {
+                            color: "var(--color-accent-strong)",
+                            hoverBackground: "var(--color-accent-soft)",
+                            activeBackground: "var(--color-accent-soft)",
+                        },
+                        danger: {
+                            color: "var(--color-status-danger-fg)",
+                            hoverBackground: "var(--color-status-danger-bg)",
+                            activeBackground: "var(--color-status-danger-bg)",
+                        },
+                    },
+                    // Link variant — "Track order" style minimal CTA. Same trap as text.
+                    link: {
+                        color: "var(--color-accent-strong)",
+                        hoverColor: "var(--color-accent-ink)",
+                        activeColor: "var(--color-accent-ink)",
+                    },
                     outlined: {
                         // Outlined buttons sit ON paper cards, so Aura's
                         // surface-50 hover is a ~4% lightness step — invisible on a
@@ -281,6 +324,45 @@ const LisaPreset = definePreset(Aura, {
                             hoverBackground: "var(--color-sunken)",
                             activeBackground: "color-mix(in oklab, var(--color-sunken) 70%, var(--color-border))",
                         },
+                        danger: {
+                            color: "var(--color-status-danger-fg)",
+                            borderColor: "color-mix(in oklab, var(--color-status-danger-fg) 30%, var(--color-border))",
+                            hoverBackground: "var(--color-status-danger-bg)",
+                            activeBackground: "var(--color-status-danger-bg)",
+                        },
+                    },
+                },
+            },
+        },
+
+        // ─── Message ───────────────────────────────────────────────────
+        // A form's or a dialog's message, in the kit's status pairs like Tag
+        // and Callout, not Aura's yellow, cyan and lime and its own reds
+        // (0.9.1). Under colorScheme.light, where Aura declares them.
+        message: {
+            colorScheme: {
+                light: {
+                    info: statusMessage("info"),
+                    success: statusMessage("ok"),
+                    warn: statusMessage("warn"),
+                    error: statusMessage("danger"),
+                },
+            },
+        },
+
+        // ─── ToggleSwitch ──────────────────────────────────────────────
+        // Aura's off track is {surface.300}, which the preset maps to a border
+        // grey: about 1.1:1 on white, so an off switch all but vanished. A
+        // control needs 3:1; the muted text grey mixed toward paper gives 3.2:1
+        // (0.9.1). The on track is the accent, as Aura's {primary.color}.
+        toggleswitch: {
+            colorScheme: {
+                light: {
+                    root: {
+                        background: "color-mix(in oklab, var(--color-text-3) 75%, var(--color-paper))",
+                        hoverBackground: "color-mix(in oklab, var(--color-text-3) 90%, var(--color-paper))",
+                        checkedBackground: "var(--color-accent)",
+                        checkedHoverBackground: "var(--color-accent-strong)",
                     },
                 },
             },
