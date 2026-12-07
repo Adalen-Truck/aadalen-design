@@ -16,6 +16,8 @@ export type UiLabels = {
     activeFilters: string
     apply: string
     breadcrumb: string
+    /** ConfirmDialog's way out, beside the action. */
+    cancel: string
     clear: string
     /** The quiet empty state's way out when only the search narrows the list. */
     clearSearch: string
@@ -74,6 +76,7 @@ export const DEFAULT_UI_LABELS: UiLabels = {
     activeFilters: "Active filters",
     apply: "Apply",
     breadcrumb: "Breadcrumb",
+    cancel: "Cancel",
     clear: "Clear",
     clearSearch: "Clear search",
     close: "Close",

@@ -401,3 +401,20 @@ const LisaPreset = definePreset(Aura, {
 });
 
 export default LisaPreset;
+
+/**
+ * OpenVue's theme options, passed with the preset:
+ * `app.use(OpenVue, { theme: { preset: LisaPreset, options: lisaThemeOptions } })`.
+ *
+ * - **Light only.** The preset has no dark palette that fits the kit's surfaces. Without a
+ *   `darkModeSelector`, OpenVue follows the system's dark mode and every field, checkbox and
+ *   divider turns dark on a light page (TryggJobb's sign-in, 2026-12-07). The selector names a
+ *   class no app sets.
+ * - **One cascade layer**, `openvue`, between Tailwind's base and its utilities: a component
+ *   keeps its own look over the base styles, and a utility class on it still applies. The app's
+ *   stylesheet declares the order first: `@layer theme, base, openvue, components, utilities;`.
+ */
+export const lisaThemeOptions = {
+    darkModeSelector: ".aadalen-dark",
+    cssLayer: { name: "openvue", order: "theme, base, openvue" }
+} as const;

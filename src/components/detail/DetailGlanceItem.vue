@@ -1,22 +1,41 @@
 <script setup lang="ts">
+import { GLANCE_ICON_CLASS, type DetailGlanceTone } from "./glance-tone";
+
 /**
  * One fact in a DetailGlance: a sentence-case label, the value in the display
  * face at 17px, and an optional muted sub-line (`sub` slot). A value that is an
  * absence ("Not scheduled") passes `muted`.
+ *
+ * A page's key figures («12 Planlagt», «3 Forsinket») are the same strip under
+ * the page title, with an `icon` before each label coloured by its `tone`
+ * (0.9.0; the portal's competence strip, TryggJobb's and Utleiepark's key
+ * figures). They report and never filter: the list's filter chips select.
  */
 withDefaults(defineProps<{
     label: string
-    value?: string
+    value?: string | number
     muted?: boolean
+    /** An icon class before the label: «pi pi-calendar». */
+    icon?: string
+    /** The icon's colour; the figure stays in the text colour. */
+    tone?: DetailGlanceTone
 }>(), {
     value: undefined,
-    muted: false
+    muted: false,
+    icon: undefined,
+    tone: "neutral"
 });
 </script>
 
 <template>
   <div>
     <dt class="mb-[5px] flex items-center gap-1.5 text-[12.5px] text-text-3">
+      <i
+        v-if="icon"
+        aria-hidden="true"
+        class="shrink-0 text-[11px]"
+        :class="[icon, GLANCE_ICON_CLASS[tone]]"
+      />
       <slot name="label">
         {{ label }}
       </slot>
@@ -26,7 +45,7 @@ withDefaults(defineProps<{
       <span
         class="block truncate font-display text-[17px] font-semibold tabular-nums"
         :class="muted ? 'text-text-3' : 'text-text'"
-        :title="value"
+        :title="value === undefined ? undefined : String(value)"
       >
         <slot>{{ value }}</slot>
       </span>

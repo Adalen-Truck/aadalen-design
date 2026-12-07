@@ -157,6 +157,7 @@ function trapFocus (event: KeyboardEvent) {
     }
     const first = focusables[0];
     const last = focusables[focusables.length - 1];
+    if (!first || !last) return;
     const active = document.activeElement as HTMLElement;
     if (event.shiftKey && (active === first || active === root)) {
         event.preventDefault();
@@ -198,7 +199,7 @@ function onHandlePointerMove (event: PointerEvent) {
     dragOffset.value = Math.max(0, delta);
     samples.push({ y: event.clientY, t: event.timeStamp });
     const cutoff = event.timeStamp - VELOCITY_WINDOW_MS;
-    while (samples.length > 2 && samples[0].t < cutoff) samples.shift();
+    while (samples.length > 2 && (samples[0]?.t ?? cutoff) < cutoff) samples.shift();
 }
 
 function releaseVelocity (): number {

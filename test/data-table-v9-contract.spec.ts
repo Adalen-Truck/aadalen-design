@@ -54,12 +54,20 @@ function buildTable () {
     });
 }
 
+/** The value at an index the test has just built, or a failure that says which one is missing. */
+function at<T> (items: readonly T[], index: number, what: string): T {
+    const item = items[index];
+    if (item === undefined) throw new Error(`${what}[${index}] is missing`);
+    return item;
+}
+
 /** Every `<root>.a.b.method(` chain in the SFC, for the given root. */
 function scrapeCalls (root: string): string[] {
     const calls = new Set<string>();
     const pattern = new RegExp(`\\b${root}((?:\\.\\w+)+)\\(`, "g");
     for (const match of dataTableSfc.matchAll(pattern)) {
-        calls.add(match[1].slice(1));
+        const chain = match[1];
+        if (chain) calls.add(chain.slice(1));
     }
     return [...calls];
 }
@@ -75,9 +83,9 @@ function resolvePath (target: unknown, path: string): unknown {
 
 describe("DataTable template ↔ TanStack v9 instance contract", () => {
     const table = buildTable();
-    const row = table.getRowModel().rows[0];
-    const cell = row.getAllCells()[1];
-    const header = table.getHeaderGroups()[0].headers[1];
+    const row = at(table.getRowModel().rows, 0, "rows");
+    const cell = at(row.getAllCells(), 1, "cells");
+    const header = at(at(table.getHeaderGroups(), 0, "header groups").headers, 1, "headers");
     const roots = { table, row, cell, header };
 
     for (const [root, instance] of Object.entries(roots)) {
@@ -95,20 +103,21 @@ describe("DataTable template ↔ TanStack v9 instance contract", () => {
 
     it("renders the exact path the template walks: header groups → rows → cells → values", () => {
         expect(table.getHeaderGroups()).toHaveLength(1);
-        expect(table.getHeaderGroups()[0].headers).toHaveLength(3);
+        expect(at(table.getHeaderGroups(), 0, "header groups").headers).toHaveLength(3);
 
         const rows = table.getRowModel().rows;
         expect(rows).toHaveLength(2);
 
-        const cells = rows[0].getAllCells();
+        const cells = at(rows, 0, "rows").getAllCells();
         expect(cells).toHaveLength(3);
-        expect(cells[1].getValue()).toBe("Alice");
-        expect(cells[2].getValue()).toBe(34);
+        const name = at(cells, 1, "cells");
+        expect(name.getValue()).toBe("Alice");
+        expect(at(cells, 2, "cells").getValue()).toBe(34);
 
         // FlexRender's inputs: a context for every cell/header, and a default
         // `cell` renderer resolved on accessor columns.
-        expect(cells[1].getContext().row.original).toEqual(data[0]);
-        expect(typeof cells[1].column.columnDef.cell).toBe("function");
+        expect(name.getContext().row.original).toEqual(data[0]);
+        expect(typeof name.column.columnDef.cell).toBe("function");
         expect(header.getContext().header.id).toBe(header.id);
     });
 });

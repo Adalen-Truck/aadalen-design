@@ -3,6 +3,62 @@
 Each version says what changed and what an app must do to take it.
 See *Releasing* in the README for what a major, minor or patch means.
 
+## 0.9.0 — 2026-12-07
+
+Fixes TryggJobb found by adopting the kit, and three of its parts made shared.
+
+**Fixes**
+
+- **Light only, said out loud.** `@aadalen/ui/preset` exports
+  `lisaThemeOptions` (`darkModeSelector: ".aadalen-dark"`, the `openvue`
+  cascade layer). The README's example passed the preset alone, so OpenVue
+  followed the system's dark mode and the kit's fields, checkboxes and
+  dividers turned black on a light page (TryggJobb's sign-in, on a Windows in
+  dark mode).
+- **Sidebar section headings are readable.** On the ink sidebar they were
+  white at 40 %, 3.8:1 at 11px, under WCAG AA's 4.5:1; now white at 60 %, 7.0:1.
+- **The phone's tab dock fits six.** Past four tabs the buttons lose their own
+  side padding (the active pill keeps its padding). TryggJobb's six nb labels
+  needed 362px of a 334px dock at 360px, and now need 294px.
+- **The source checks under `noUncheckedIndexedAccess`**, which the kit's own
+  tsconfig now turns on: an app with that option no longer sees seven errors
+  in `BottomSheet`, `DataTable`, `SidebarMenu` and `data-table-filters`.
+
+**New**
+
+- **`FormField`**: a label, the control, a hint and the error, wired for
+  assistive technology. The slot hands the control `describedBy`, `invalid`
+  and `labelId`, the last for OpenVue's Select, which `<label for>` cannot
+  name. `formFieldIds` and `formFieldDescribedBy` are the logic.
+- **`ConfirmDialog`**: the question before something hard to take back. The
+  action's own name is on its button, red with `danger`, and Cancel is beside
+  it. The page runs the action on `@confirm` with `loading`, closes the dialog
+  on success, and hands a failure back as `error`, which shows in the dialog.
+- **Key figures on `DetailGlanceItem`**: `icon` and `tone` (a
+  `DetailStatusTone` or `"accent"`) put a coloured icon before the label, and
+  `value` takes a number. A page's key figures are a `DetailGlance` under the
+  title, the strip the portal's competence page draws, never a row of boxed
+  tiles, and they never double as filters.
+- **`UI_LABELS.cancel`** ("Cancel" until the app translates it).
+
+**To take it**
+
+- Every app: pass the options:
+  `app.use(OpenVue, { theme: { preset, options: lisaThemeOptions } })`. The
+  portal (`.my-app-dark`) and Utleiepark (`.utleie-mork`) are already light
+  only and may keep their own selector. Add `cancel` to the app's `UI_LABELS`.
+- TryggJobb:
+  - delete its own `FormField` and `BekreftDialog` and take the kit's
+    (`tittel`/`bekreft`/`farlig`/`laster`/`feil` become
+    `header`/`confirmLabel`/`danger`/`loading`/`error`, and `v-model:synlig`
+    becomes `v-model:visible`);
+  - replace `Nokkeltall` with `DetailGlance` and `DetailGlanceItem`'s `icon`
+    and `tone`;
+  - delete the two patches in `style.css` (the tab dock, the sidebar heading);
+  - stop `scripts/typecheck-client.mjs` filtering the kit's errors.
+- Utleiepark: `KpiKort` may move to `DetailGlance` the same way. Its link
+  and button cards are a choice the strip does not make.
+
 ## 0.8.0 — 2026-12-07
 
 Each app recognisable at a glance, all of them one family: the same Å

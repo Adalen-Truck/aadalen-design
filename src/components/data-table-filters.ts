@@ -132,7 +132,9 @@ export function filterSummary (values: FilterValues | undefined, filter: DataTab
     const selected = Array.isArray(value) ? value : value ? [value] : [];
     if (selected.length === 0) return filter.label;
     if (selected.length > 1) return `${filter.label} (${selected.length})`;
-    const label = optionLabel(filter, selected[0]);
+    const [only] = selected;
+    if (only === undefined) return filter.label;
+    const label = optionLabel(filter, only);
     // Options can arrive after the value (loaded from the API): say which
     // filter is set rather than show an id.
     return label === undefined ? filter.label : `${filter.label}: ${label}`;

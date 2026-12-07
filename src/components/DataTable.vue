@@ -355,8 +355,11 @@ function statusDotColor (row: TData): string {
 /** Group label for the row at `index`, or undefined when it continues the previous group. */
 function groupLabelAt (rows: Array<{ original: TData }>, index: number): string | undefined {
     if (!props.rowGroupLabel) return undefined;
-    const label = props.rowGroupLabel(rows[index].original);
-    if (index > 0 && props.rowGroupLabel(rows[index - 1].original) === label) return undefined;
+    const row = rows[index];
+    if (!row) return undefined;
+    const label = props.rowGroupLabel(row.original);
+    const previous = rows[index - 1];
+    if (previous && props.rowGroupLabel(previous.original) === label) return undefined;
     return label;
 }
 

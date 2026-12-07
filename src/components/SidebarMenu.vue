@@ -133,7 +133,7 @@ const sections = computed<MenuSection[]>(() => {
         if (item.separator) {
             result.push({ heading: item, items: [] });
         } else {
-            result[result.length - 1].items.push(item);
+            result.at(-1)?.items.push(item);
         }
     }
     return result.filter(section => section.items.length > 0);
@@ -210,7 +210,7 @@ const uiLabels = useUiLabels();
           :id="headingId(section.heading)"
           class="mb-1 px-3 text-[11px] font-semibold uppercase tracking-[0.14em]"
           :class="props.mode === 'white' ? 'text-text-3'
-            : props.mode === 'ink' ? 'text-white/40'
+            : props.mode === 'ink' ? 'text-white/60'
               : 'text-text-3'"
         >
           {{ section.heading.label }}

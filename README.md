@@ -63,10 +63,12 @@ installs nothing it does not use.
 
 ```ts
 // main.ts
-import LisaPreset from "@aadalen/ui/preset";
+import LisaPreset, { lisaThemeOptions } from "@aadalen/ui/preset";
 import { UI_LABELS } from "@aadalen/ui";
 
-app.use(OpenVue, { theme: { preset: LisaPreset } });
+// The options are not optional: without them OpenVue follows the system's
+// dark mode and the kit's fields turn black on a light page (src/preset.ts).
+app.use(OpenVue, { theme: { preset: LisaPreset, options: lisaThemeOptions } });
 app.provide(UI_LABELS, labels); // the kit's accessible names, in the app's language
 ```
 
