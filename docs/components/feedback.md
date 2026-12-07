@@ -1,6 +1,6 @@
 ---
 title: Feedback
-description: How a page tells the reader something — a callout, an empty state, a notification, the loader — and which one fits.
+description: How a screen tells the reader something — a message on the page, an empty list, a quick confirmation, the start-up screen.
 ---
 
 <script setup>
@@ -10,109 +10,149 @@ import Notifications from "./demos/Notifications.vue";
 import Loader from "./demos/Loader.vue";
 </script>
 
-## Which one
-
-| The page has to say… | Use |
+| The screen has to say… | Use |
 | --- | --- |
-| Something the reader should see on this page, and that stays: an answer that has arrived, what a mode is for, a step they must take | `Callout` |
-| That a list or a section has nothing in it, or could not be loaded | `EmptyState` |
-| That something they just did worked (or failed), and then get out of the way | a notification (`notify…`) |
-| That the app itself is starting | `AppLoader` |
-| That one field is wrong | the field's own error (`FormField`, see [Forms](./forms.html)), never a callout |
+| Something to see and act on, that stays on the page | [Callout](#callout) |
+| That a list is empty, or could not be loaded | [Empty state](#empty-state) |
+| That what you just did worked, then get out of the way | [Notification](#notifications) |
+| That the app is starting | [App loader](#app-loader) |
+| That one field in a form is wrong | the field's own message, see [Forms](./forms.html) |
 
 ## Callout
 
-The one tinted box the flat layout allows outside a list. `tone` picks the
-status pair: `info` (the default) informs, `ok` is good news, `warn` is
-something the reader must do, `danger` something that failed, and `neutral`
-a quiet hint. `title` is one short bold line, the body one or two sentences,
-and `#action` holds at most one or two small controls.
-
-<Demo title="The five tones" surface="paper">
+<Demo surface="paper">
   <CalloutTones />
 </Demo>
 
-::: details Source
+A tinted box for something the reader should see on this page: an answer
+that has arrived, a step they must take, something that failed.
+
+**When to use**
+- News about this record: «Budet ditt er akseptert».
+- A step only the reader can take: «Signer leieavtalen».
+
+**Rules**
+- Pick the colour by meaning: blue informs, green is good news, yellow asks
+  the reader to act, red says something failed, grey is a quiet hint.
+- One short bold line, then one or two sentences.
+- At most one small button or link inside.
+- One callout at a time, never inside a card.
+
+::: danger Don't
+Use a callout for an empty list or a wrong field. Those have their own
+parts, below and on [Forms](./forms.html).
+:::
+
+::: details For developers
+
+```ts
+import { Callout } from "@aadalen/ui";
+```
+
+| Prop | What it does |
+| --- | --- |
+| `tone` | `info` (default), `ok`, `warn`, `danger`, `neutral` |
+| `title` | The bold line |
+| `icon` | A PrimeIcons class instead of the tone's own, or `false` for none |
+
+The default slot is the body; `#action` holds the button or link. A callout
+that appears because of something the reader did is announced: pass
+`role="status"`.
 
 <<< ./demos/CalloutTones.vue
 
 :::
 
-::: tip Do
-Announce a callout that appears because of something the reader did:
-`role="status"` goes to its root.
-:::
-
-::: danger Don't
-Nest a callout in a card, stack several, use one for a form error or for an
-empty list, or box a section with it.
-:::
-
 ## Empty state
 
-Two variants for two situations. **Default**, for a list that is really
-empty or failed to load: an icon, a title that names the state ("Ingen
-maskiner ennå"), one sentence that says what will appear here and how, and
-at most one action, the first step. **Quiet**, for "nothing matches these
-filters": one muted line and a way out, because it happens all the time while
-typing and must not look like the end of the road.
-
-`framed` puts the default variant on the list's own card surface, in the slot
-the list would fill. Leave it off inside a card or a detail section.
-
-<Demo title="Empty, failed, and nothing matches">
+<Demo>
   <EmptyStates />
 </Demo>
 
-::: details Source
+What a list shows when it has nothing to show. Two kinds: a full one when
+the list is really empty or failed to load, and a quiet one-liner when the
+reader's search or filters match nothing.
+
+**When to use**
+- Nothing exists yet: «Ingen maskiner ennå».
+- The list failed to load: «Noe gikk galt», with «Prøv igjen».
+- A search or filter matches nothing: the quiet line, with a way out.
+
+**Rules**
+- The title names the state; the sentence says what will appear and how.
+- At most one button: the first step, or «Prøv igjen».
+- "Nothing matches" is always the quiet kind: it happens all the time while
+  typing and must not look like a dead end.
+
+::: details For developers
+
+```ts
+import { EmptyState } from "@aadalen/ui";
+```
+
+| Prop | What it does |
+| --- | --- |
+| `title`, `description`, `icon` | The text and the icon well (description and icon are ignored when quiet) |
+| `tone` | `neutral` (default) or `error` |
+| `variant` | `default` or `quiet` |
+| `framed` | On the list cards' surface, in the slot the list would fill. Off inside a card |
+| `action-label`, `action-icon`, `@action` | The standard button; the `#action` slot replaces it |
 
 <<< ./demos/EmptyStates.vue
 
 :::
 
-::: tip Do
-Make the action a primary button when it is the first step, and a secondary
-one when it is a retry.
-:::
-
 ## Notifications
 
-A notification confirms what the reader just did and leaves by itself:
-4.5 seconds for a success, 7 for a warning or an error. It sits bottom-right
-on a desktop, clear of a dialog's buttons, and bottom-centre on a phone, near
-the thumb. Call `notify()` from anywhere; the app mounts `NotificationsHost`
-once, in its layout.
-
-<Demo title="Press one">
+<Demo>
   <Notifications />
 </Demo>
 
-::: details Source
+A small message that confirms what the reader just did and leaves by
+itself, bottom-right on a computer and bottom-centre on a phone. Press the
+buttons above.
+
+**When to use**
+- Something saved, sent or removed.
+- An action that can be undone: offer «Angre» in the message instead of
+  asking "are you sure?" first.
+
+**Rules**
+- One short sentence.
+- Never anything the reader must act on: it disappears. That is a callout.
+
+::: details For developers
+
+```ts
+import { notify, notifySuccess, notifyError } from "@aadalen/ui";
+
+notifySuccess("Endringene er lagret.");
+notify({ message: "Maskinen er fjernet.", actionLabel: "Angre", onAction: undo });
+```
+
+The app mounts `NotificationsHost` once, in its layout. A success stays 4.5
+seconds, a warning or an error 7.
 
 <<< ./demos/Notifications.vue
 
 :::
 
-::: tip Do
-Offer `actionLabel` / `onAction` ("Angre") for an action that can be undone,
-instead of asking "are you sure?" first.
-:::
-
-::: danger Don't
-Put something the reader must act on in a notification: it disappears. That
-is a callout.
-:::
-
 ## App loader
 
-The logo, pulsing, over the whole screen while the app starts. It covers
-the viewport; here it is held inside the frame.
-
-<Demo title="Starting" flush>
+<Demo flush>
   <Loader />
 </Demo>
 
-::: details Source
+The logo, pulsing, over the whole screen while the app starts. It covers the
+screen; here it is held inside the frame.
+
+::: details For developers
+
+```ts
+import { AppLoader } from "@aadalen/ui";
+```
+
+`logo-src` is the app's own logo file; `label` an optional line under it.
 
 <<< ./demos/Loader.vue
 

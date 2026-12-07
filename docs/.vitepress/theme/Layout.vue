@@ -7,7 +7,8 @@ import { AppShellLayout, NotificationsHost, PageLayout, SidebarMenu } from "@aad
 
 import pkg from "../../../package.json";
 import logo from "../../../logo/aadalen-pille.svg";
-import { NAV } from "./nav";
+import { NAV, NAV_ROUTES } from "./nav";
+import SiteSearch from "./SiteSearch.vue";
 
 const { frontmatter, page } = useData();
 const vpRoute = usePage();
@@ -27,7 +28,7 @@ watch(() => vpRoute.path, path => { void follow(path); }, { immediate: true });
 
 // A kit link clicked (the sidebar, a crumb, a demo): a VitePress navigation.
 kitRouter.afterEach(to => {
-    if (to.path !== pagePath(vpRoute.path) && NAV.some(item => item.route === to.path)) void vpRouter.go(to.fullPath);
+    if (to.path !== pagePath(vpRoute.path) && NAV_ROUTES.includes(to.path)) void vpRouter.go(to.fullPath);
 });
 
 // VitePress's copy buttons belong to its default theme: the site wires its own.
@@ -64,6 +65,9 @@ onMounted(() => {
           :class="mode === 'ink' ? 'text-white/85' : 'text-text'"
         >Design</span>
       </a>
+    </template>
+    <template #start-actions>
+      <SiteSearch />
     </template>
     <template #end-actions>
       <span class="nav-chip text-text-2 tabular-nums">@aadalen/ui {{ pkg.version }}</span>

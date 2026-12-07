@@ -19,6 +19,8 @@ export default defineConfig({
     description: "Ådalen's design system: the profile, the tokens and the Vue kit, with every part shown working.",
     // oauth2-proxy serves the files as they are (the handbook's note): links end in .html.
     cleanUrls: false,
+    // The writers' guide for the site itself, not a page of it.
+    srcExclude: ["WRITING.md"],
     lastUpdated: false,
     head: headTags("design", { openGraph: false }),
     markdown: {

@@ -15,6 +15,7 @@ Dokploy (project *Internal*, app «Design») builds the `Dockerfile` from `main`
 on every push, so **a push to `main` publishes the site**; it does not reach
 any app, which still take the kit by tag. The site shows `main`.
 
+- **The site is written for marketing people and developers** (`docs/WRITING.md`): the picture first, plain rules, code in a «For developers» fold.
 - **A kit change updates its page in the same PR.** A new component gets a
   section with a live demo (`docs/components/demos/*.vue`, shown with
   `<Demo>` and its source with `<<< `); a changed rule changes the page's

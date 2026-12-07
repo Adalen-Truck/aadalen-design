@@ -61,10 +61,11 @@
         "test": "vitest run",
         "test:coverage": "vitest run --coverage",
         "check": "pnpm lint && pnpm typecheck && pnpm test",
-        "docs:dev": "vitepress dev docs --port 5392",
-        "docs:build": "vitepress build docs",
+        "docs:dev": "node scripts/docs-downloads.mjs && vitepress dev docs --port 5392",
+        "docs:build": "node scripts/docs-downloads.mjs && vitepress build docs",
         "docs:preview": "vitepress preview docs --port 5392",
-        "docs:fonts": "node scripts/docs-fonts.mjs"
+        "docs:fonts": "node scripts/docs-fonts.mjs",
+        "docs:downloads": "node scripts/docs-downloads.mjs"
     },
     "peerDependencies": {
         "@openvue/themes": "^1.2.0",
