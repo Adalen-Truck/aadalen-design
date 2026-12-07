@@ -3,3 +3,9 @@ coverage/
 *.tsbuildinfo
 # The profile manual stays out of this public repo (see README).
 *.pdf
+# The design site's build, and the licensed Avenir files it is given at build
+# time (scripts/docs-fonts.mjs, Dockerfile): never committed, the repo is public.
+docs/.vitepress/cache/
+docs/.vitepress/dist/
+docs/public/fonts/
+docs/public/downloads/

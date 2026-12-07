@@ -1,0 +1,224 @@
+/* The site's stylesheet: an app's, as the README describes it, plus the
+   styles of the written pages (`.doc`). */
+@layer theme, base, openvue, components, utilities;
+
+/* Montserrat is the profile's other face (tokens.json `font`), free and
+   OFL: the site falls back to it when it has no Avenir files (below). */
+@import "@fontsource/montserrat/400.css";
+@import "@fontsource/montserrat/500.css";
+@import "@fontsource/montserrat/600.css";
+@import "@fontsource/montserrat/700.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
+
+@import "tailwindcss";
+@import "tailwindcss-primeui";
+@import "../../../src/styles/theme.css";
+
+@source "../../../src/**/*.{vue,ts}";
+@source "../../**/*.{md,vue,ts}";
+/* The logo red is used by no class on the site, yet its swatch reads the
+   variable: emit it. */
+@source inline("bg-brand-red");
+
+/* Avenir Next is licensed and this repository is public, so its files are
+   not in it. The deployed site copies them in at build time from the
+   portal's own image (Dockerfile); `pnpm docs:fonts` copies them from a
+   portal clone for local work. Without them these rules find nothing and
+   the stack below falls through to Montserrat. Metrics as the portal's. */
+@font-face {
+  font-family: "Aadalen Avenir";
+  font-style: normal;
+  font-weight: 100 500;
+  font-display: swap;
+  src: url("/fonts/AvenirNextLTPro-Regular.woff2") format("woff2");
+  ascent-override: 84%;
+  descent-override: 16%;
+}
+@font-face {
+  font-family: "Aadalen Avenir";
+  font-style: normal;
+  font-weight: 600 900;
+  font-display: swap;
+  src: url("/fonts/AvenirNextLTPro-Demi.woff2") format("woff2");
+  ascent-override: 84%;
+  descent-override: 16%;
+}
+
+@theme {
+  --font-sans: "Aadalen Avenir", Montserrat, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Aadalen Avenir", Montserrat, "Helvetica Neue", Arial, sans-serif;
+}
+
+html {
+  text-rendering: geometricPrecision;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── The written pages ──────────────────────────────────────────────── */
+
+@layer components {
+  .doc {
+    max-width: 72rem;
+    color: var(--color-text);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+  /* <Content /> wraps the markdown in two divs: the rhythm is between their children. */
+  .doc > div > div > * + * { margin-top: 1rem; }
+  .doc h2:not(.not-doc *) {
+    margin-top: 2.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--color-border);
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .doc h2:first-child:not(.not-doc *) { margin-top: 0; border-top: 0; padding-top: 0; }
+  .doc h3:not(.not-doc *) {
+    margin-top: 2rem;
+    font-size: 1.0625rem;
+    font-weight: 600;
+  }
+  .doc h2 + *:not(.not-doc *), .doc h3 + *:not(.not-doc *) { margin-top: 0.5rem; }
+  .doc .header-anchor:not(.not-doc *) { display: none; }
+  .doc p:not(.not-doc *), .doc ul:not(.not-doc *), .doc ol:not(.not-doc *) { max-width: 46rem; }
+  .doc ul:not(.not-doc *) { list-style: disc; padding-left: 1.25rem; }
+  .doc ol:not(.not-doc *) { list-style: decimal; padding-left: 1.25rem; }
+  .doc li + li:not(.not-doc *) { margin-top: 0.25rem; }
+  .doc strong:not(.not-doc *) { font-weight: 600; }
+  .doc a:not([class]):not(.not-doc *) {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    text-decoration-color: color-mix(in oklab, var(--color-accent) 35%, transparent);
+  }
+  .doc a:not([class]):hover:not(.not-doc *) { text-decoration-color: currentColor; }
+  .doc :not(pre) > code:not(.not-doc *) {
+    padding: 0.1em 0.35em;
+    border-radius: 5px;
+    background: var(--color-sunken);
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+  }
+  .doc table:not([class]):not(.not-doc *) {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+  }
+  .doc table:not([class]) th:not(.not-doc *) {
+    text-align: left;
+    font-weight: 600;
+    color: var(--color-text-2);
+    border-bottom: 1px solid var(--color-border-strong);
+    padding: 0.4rem 1rem 0.4rem 0;
+  }
+  .doc table:not([class]) td:not(.not-doc *) {
+    border-bottom: 1px solid var(--color-border);
+    padding: 0.45rem 1rem 0.45rem 0;
+    vertical-align: top;
+  }
+  .doc blockquote:not(.not-doc *) {
+    max-width: 46rem;
+    border-left: 3px solid var(--color-accent);
+    padding: 0.25rem 0 0.25rem 1rem;
+    color: var(--color-text-2);
+  }
+
+  /* Code: VitePress's markup (a div per block, a copy button, the language). */
+  .doc div[class*="language-"] {
+    position: relative;
+    max-width: 72rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background: var(--color-paper);
+  }
+  .doc div[class*="language-"] pre {
+    overflow-x: auto;
+    padding: 0.9rem 1.1rem;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    background: transparent !important;
+  }
+  .doc div[class*="language-"] > span.lang {
+    position: absolute;
+    top: 0.4rem;
+    right: 0.8rem;
+    font-size: 0.6875rem;
+    color: var(--color-text-3);
+    transition: opacity 120ms;
+  }
+  .doc div[class*="language-"] > button.copy {
+    position: absolute;
+    top: 0.45rem;
+    right: 0.5rem;
+    z-index: 1;
+    width: 2rem;
+    height: 2rem;
+    border-radius: var(--radius-control);
+    border: 1px solid var(--color-border);
+    background: var(--color-paper);
+    opacity: 0;
+    transition: opacity 120ms;
+  }
+  .doc div[class*="language-"] > button.copy::before {
+    content: "\e957";   /* pi-copy */
+    font-family: openicons;
+    font-size: 0.8rem;
+    color: var(--color-text-2);
+  }
+  .doc div[class*="language-"] > button.copy.copied::before { content: "\e909"; } /* pi-check */
+  .doc div[class*="language-"]:hover > button.copy,
+  .doc div[class*="language-"] > button.copy:focus-visible { opacity: 1; }
+  .doc div[class*="language-"]:hover > span.lang { opacity: 0; }
+
+  /* Do and don't: `::: tip Do` / `::: danger Don't` in the pages. */
+  .doc .custom-block {
+    max-width: 46rem;
+    border-radius: var(--radius-control);
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--color-border);
+    background: var(--color-paper);
+  }
+  .doc .custom-block-title { font-weight: 600; margin-bottom: 0.25rem; }
+  .doc .custom-block.tip { border-color: color-mix(in oklab, var(--color-status-ok-fg) 30%, var(--color-border)); background: var(--color-status-ok-bg); }
+  .doc .custom-block.danger { border-color: color-mix(in oklab, var(--color-status-danger-fg) 30%, var(--color-border)); background: var(--color-status-danger-bg); }
+  .doc .custom-block.warning { border-color: color-mix(in oklab, var(--color-status-warn-fg) 30%, var(--color-border)); background: var(--color-status-warn-bg); }
+  .doc .custom-block.info { background: var(--color-accent-soft); }
+  .doc .custom-block p { margin: 0; }
+
+  /* `::: details Source`: a demo's code, folded under it. */
+  .doc .custom-block.details {
+    max-width: 72rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+  /* Right under a demo, the fold reads as the demo's own; anywhere else it
+     keeps the page's rhythm. */
+  .doc figure.demo + .custom-block.details { margin-top: -0.5rem; }
+  .doc .custom-block.details > summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    cursor: pointer;
+    list-style: none;
+    padding: 0.25rem 0;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--color-accent);
+  }
+  .doc .custom-block.details > summary::-webkit-details-marker { display: none; }
+  .doc .custom-block.details > summary::before {
+    content: "\e932";  /* pi-angle-right */
+    font-family: openicons;
+    font-size: 0.75rem;
+    transition: transform 120ms;
+  }
+  .doc .custom-block.details[open] > summary::before { transform: rotate(90deg); }
+  .doc .custom-block.details > div[class*="language-"] { margin-top: 0.5rem; }
+  .doc .custom-block p + p { margin-top: 0.5rem; }
+}

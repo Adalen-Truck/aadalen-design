@@ -3,6 +3,14 @@
 Each version says what changed and what an app must do to take it.
 See *Releasing* in the README for what a major, minor or patch means.
 
+## Unreleased
+
+- **The design site** (`docs/`, design.aadalen.cloud): the profile, the
+  tokens and every component live, with the guidelines from the components'
+  own comments. No change for the apps.
+- **`profil/apps.json` gains `design`**, the site's own identity: the red Å
+  on white.
+
 ## 0.9.2 — 2026-12-07
 
 The rest of what the design site's demos found.

@@ -29,6 +29,6 @@ export default [
         }
     },
     {
-        ignores: ["**/dist/**", "**/coverage/**"]
+        ignores: ["**/dist/**", "**/coverage/**", "**/.vitepress/cache/**"]
     }
 ];

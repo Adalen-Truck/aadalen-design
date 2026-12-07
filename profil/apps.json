@@ -63,6 +63,19 @@
             "url": "https://film.aadalen.cloud",
             "ground": "lightGrey",
             "glyph": "graphite"
+        },
+        "design": {
+            "repo": "aadalen-design",
+            "name": "Ådalen design",
+            "shortName": "Design",
+            "fullName": "Ådalen design",
+            "description": "Ådalen's design system: the profile, the tokens and the Vue kit, with every part shown working.",
+            "lang": "en",
+            "audience": "internal",
+            "url": "https://design.aadalen.cloud",
+            "ground": "white",
+            "glyph": "red",
+            "groundNote": "The logo's own colours turned round: the red Å on white, for the site that shows the family's mark."
         }
     }
 }

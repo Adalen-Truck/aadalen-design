@@ -6,8 +6,24 @@ install it, and how a release is made.
 
 It started from `Dr-Wade/starter` and kept the tooling (lint config, Node and
 pnpm versions, the PR check, `atlas.json`), but it is a single source package:
-no API, database, worker, images or deploy. Stack and CI conventions are
-otherwise the handbook's (`~/repos/handbook`).
+no API, database or worker. Stack and CI conventions are otherwise the
+handbook's (`~/repos/handbook`).
+
+One thing deploys: **the design site** in `docs/` (VitePress, a theme of its
+own built from the kit's shell), at `design.aadalen.cloud` behind Entra.
+Dokploy (project *Internal*, app «Design») builds the `Dockerfile` from `main`
+on every push, so **a push to `main` publishes the site**; it does not reach
+any app, which still take the kit by tag. The site shows `main`.
+
+- **The site is written for marketing people and developers** (`docs/WRITING.md`): the picture first, plain rules, code in a «For developers» fold.
+- **A kit change updates its page in the same PR.** A new component gets a
+  section with a live demo (`docs/components/demos/*.vue`, shown with
+  `<Demo>` and its source with `<<< `); a changed rule changes the page's
+  Do / Don't. The demos import the kit as `@aadalen/ui`, as an app does.
+- **No font files in the repo, here either.** The site gets Avenir at build
+  time from the portal's web image (`FONTS_IMAGE`, a Dokploy build argument)
+  and falls back to Montserrat without it. Locally: `pnpm docs:fonts` copies
+  them from a portal clone into the ignored `docs/public/fonts/`.
 
 ## Who uses it
 
@@ -66,6 +82,8 @@ that the change affects.
 
 ```sh
 pnpm install
+pnpm docs:dev     # the design site at http://localhost:5392 (pnpm docs:fonts first for Avenir)
+pnpm docs:build   # what the deploy runs
 pnpm check        # lint + typecheck + tests, before every commit
 pnpm tokens       # regenerate profil/tokens.css after editing tokens.json
 ```
