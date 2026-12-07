@@ -1,0 +1,67 @@
+{
+    "$description": "Every Ådalen app's identity: its names, what it is for, and the ground its icon puts the Å symbol on. The source of icons/<id>/ (`pnpm icons`) and of the head that `aadalenHead()` writes (vite.js). One mark for the family, one ground per app, so a tab or a home screen tells the apps apart. `ground` and `glyph` are colour names in tokens.json; no two apps share a ground. Chosen 2026-12-07; the colour variants of the symbol are still to be confirmed with the manual's owner (tokens.json `open`).",
+    "symbol": "logo/aadalen-symbol.png",
+    "themeColor": "#FAFBFB",
+    "apps": {
+        "portal": {
+            "repo": "customer-portal",
+            "name": "Ådalen",
+            "shortName": "Ådalen",
+            "fullName": "Ådalen",
+            "description": "Maskinene dine hos Ådalen: ordre, service, dokumenter og avtaler.",
+            "lang": "nb",
+            "audience": "customer",
+            "url": "https://portal.aadalen.no",
+            "ground": "red",
+            "glyph": "white"
+        },
+        "utleie": {
+            "repo": "utleie",
+            "name": "Utleiepark",
+            "shortName": "Utleiepark",
+            "fullName": "Utleiepark · Ådalen Utleie",
+            "description": "Utleieparken til Ådalen Utleie: maskiner, av og på, forsikring og finansiering.",
+            "lang": "nb",
+            "audience": "internal",
+            "url": "https://utleie.aadalen.cloud",
+            "ground": "petrol",
+            "glyph": "white"
+        },
+        "trygg-jobb": {
+            "repo": "trygg-jobb",
+            "name": "TryggJobb",
+            "shortName": "TryggJobb",
+            "fullName": "TryggJobb · Ådalen",
+            "description": "Internkontroll i Ådalen: rutiner, sjekklister, avvik, tiltak og fravær.",
+            "lang": "nb",
+            "audience": "internal",
+            "url": "https://tryggjobb.aadalen.cloud",
+            "ground": "orange",
+            "glyph": "white"
+        },
+        "handbok": {
+            "repo": "handbok",
+            "name": "Håndbok",
+            "shortName": "Håndbok",
+            "fullName": "Ådalen håndbok",
+            "description": "Slik gjør vi det i Ådalen, rolle for rolle.",
+            "lang": "nb",
+            "audience": "internal",
+            "url": "https://handbok.aadalen.cloud",
+            "ground": "graphite",
+            "glyph": "white"
+        },
+        "film-studio": {
+            "repo": "film-studio",
+            "name": "Filmstudio",
+            "shortName": "Filmstudio",
+            "fullName": "Filmstudio · Ådalen",
+            "description": "Filmer til håndboken, laget fra en beskrivelse.",
+            "lang": "nb",
+            "audience": "internal",
+            "url": "https://film.aadalen.cloud",
+            "ground": "lightGrey",
+            "glyph": "graphite"
+        }
+    }
+}

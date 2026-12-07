@@ -91,3 +91,16 @@ export type { StatusBadgeMark, StatusBadgeSize } from "./components/detail/statu
 export type { DataTableFilter, DataTableFilterOption, DataTableActiveFilter } from "./components/data-table-filters";
 export { formatRangeFilter, isUnsetValue } from "./components/data-table-filters";
 export { visibleChips } from "./components/filter-chips-visibility";
+
+export {
+    DEV_TITLE_PREFIX,
+    TITLE_SEPARATOR,
+    formatDocumentTitle,
+    installDocumentTitle,
+    isDevHost,
+    routeMetaTitle,
+    untitledRoutes,
+    useDocumentTitle,
+    type DocumentTitleOptions,
+    type RouteTitle
+} from "./document-title";

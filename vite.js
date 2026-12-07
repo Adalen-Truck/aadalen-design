@@ -39,3 +39,17 @@ export const aadalenUiOptimizeDeps = {
     exclude: ["@aadalen/ui"],
     include: [...AADALEN_UI_IMPORTS]
 };
+
+// The app's head, icons and manifest from profil/apps.json (head.js).
+export {
+    AADALEN_APPS,
+    APP_ICON_FILES,
+    TITLE_SEPARATOR,
+    aadalenApp,
+    aadalenHead,
+    appFiles,
+    assertHeadUnowned,
+    headTags,
+    manifestJson,
+    transformAppHtml
+} from "./head.js";

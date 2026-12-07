@@ -6,6 +6,7 @@
 | --- | --- | --- |
 | `profil/` | The brand profile from *Ådalen profilmanual*: colours, typefaces, logo rules. `tokens.json` is the source; `tokens.css` is generated from it. | Every product: the Vue apps, TryggJobb, D365, the mail templates, anything else |
 | `logo/` | The original logo files. Never redraw or retype the logo. | Every product |
+| `profil/apps.json`, `icons/` | Each app's identity (names, description, audience, its icon's ground) and the icon set generated from it. | Every Ådalen web app |
 | `src/` | The Vue 3 component kit, the Tailwind 4 theme (`theme.css`) and the OpenVue preset. | The Vue apps: the customer portal, Utleiepark, the handbook |
 
 The package ships **source**: the consuming app owns its Vue, Tailwind and
@@ -31,7 +32,7 @@ in a build or on a laptop.
 
 ```jsonc
 // package.json
-"@aadalen/ui": "github:Adalen-Truck/aadalen-design#v0.7.0"
+"@aadalen/ui": "github:Adalen-Truck/aadalen-design#v0.8.0"
 ```
 
 The kit is built on [OpenVue](https://www.npmjs.com/package/openvue), the
@@ -89,10 +90,71 @@ optimizeDeps: aadalenUiOptimizeDeps
 `@aadalen/ui/profil/tokens.json` has the same values with the manual's rules
 for each, and `@aadalen/ui/logo/<file>` the logo files.
 
+## App identity: head, icons and tab titles
+
+Every Ådalen app carries the **Å symbol on its own ground**, with its own
+name, so a tab, a bookmark or a home screen tells the apps apart while they
+stay one family. `profil/apps.json` holds each app's entry:
+
+| App | `id` | Ground | In the tab |
+| --- | --- | --- | --- |
+| Customer portal | `portal` | red (the logo as it is) | «Ordre 40213 — Ådalen» |
+| Utleiepark | `utleie` | petrol | «Maskiner — Utleiepark» |
+| TryggJobb | `trygg-jobb` | orange | «Avvik — TryggJobb» |
+| The handbook | `handbok` | graphite | «Selge langtidsleie — Håndbok» |
+| Filmstudio | `film-studio` | light grey, graphite Å | «Filmer — Filmstudio» |
+
+`pnpm icons` writes `icons/<id>/` from it: the symbol recoloured pixel by
+pixel (never redrawn), as favicons, home-screen icons and a 1200 × 630 card
+for link previews. A new app is a new entry and a ground no other app has
+(the test refuses a repeat).
+
+**The head.** The app's `index.html` carries only its charset, viewport and
+the app's own extras; the plugin writes the rest and fails the build if
+`index.html` still has its own `<title>`, icon, manifest, theme colour or
+description.
+
+```ts
+// vite.config.ts
+import { aadalenHead } from "@aadalen/ui/vite";
+
+plugins: [vue(), aadalenHead("utleie")]
+```
+
+It sets `<html lang>` and `<title>`, the description, theme colour, icons,
+manifest link and home-screen name, `noindex` for an internal app and the Open
+Graph tags; and it serves and emits `icons/*`, `manifest.webmanifest` and, for
+an internal app without its own, `robots.txt`. VitePress (the handbook) has no
+`index.html`: it takes `headTags("handbok", { openGraph: false })` for its
+`head` and the plugin with `{ html: false }` for the files.
+
+**The tab title** is the page, then the app, the most specific part first
+because a narrow tab cuts from the right; outside production it starts with
+`[dev] `.
+
+```ts
+// router
+import { installDocumentTitle, routeMetaTitle } from "@aadalen/ui/title";
+
+installDocumentTitle(router, { appName: "Utleiepark" });           // meta.title
+installDocumentTitle(router, { appName: "TryggJobb",               // or another key, translated
+    title: routeMetaTitle("tittel", key => t(`nav.${key}`)) });
+
+// a record's page, once it has loaded
+useDocumentTitle(() => order.value && `Ordre ${order.value.number}`);
+
+// the app's router test: every page has a title
+expect(untitledRoutes(routes)).toEqual([]);
+```
+
+`@aadalen/ui/title` has no component imports, for an app that takes only
+this (Filmstudio, which keeps its own copy of the kit).
+
 ## Changing it
 
 `pnpm check` runs lint, typecheck and the tests. After editing
-`profil/tokens.json`, run `pnpm tokens` to regenerate `profil/tokens.css`.
+`profil/tokens.json`, run `pnpm tokens` to regenerate `profil/tokens.css`;
+after editing `profil/apps.json` or the symbol, `pnpm icons`.
 
 To try a change in an app before releasing it, link it from the app's
 package (`pnpm link ../../../aadalen-design` from `customer-portal/apps/web`, for

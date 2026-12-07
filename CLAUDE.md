@@ -16,7 +16,10 @@ otherwise the handbook's (`~/repos/handbook`).
 | `customer-portal` (`apps/web`) | the kit, `theme.css`, the preset | 0.1.0 |
 | `utleie` (`apps/web`) | the kit, `theme.css`, the preset, on OpenVue; denser than the portal through its own preset on top | 0.5.0 |
 | `handbok` | copies the portal's tokens into its VitePress theme by hand; to take `theme.css` or `profil/` | — |
-| `trygg-jobb`, `aadalen-d365`, `mail-templates` | to take `profil/` and `logo/` only | — |
+| `trygg-jobb` | the kit, `theme.css`, the preset | 0.5.0 |
+| `aadalen-d365`, `mail-templates` | to take `profil/` and `logo/` only | — |
+| `film-studio` | `@aadalen/ui/title` and the head (its kit is its own copy) | 0.8.0 |
+| every app in `profil/apps.json` | the head plugin (`aadalenHead`), the icons, the tab title | 0.8.0 |
 
 A change here reaches an app only when the app moves its pinned tag. Say in
 `CHANGELOG.md` what each app must do, and open the follow-up in each consumer
@@ -40,6 +43,12 @@ that the change affects.
 - **The logo is a file.** Use what is in `logo/`; never draw, trace or type
   it. Missing variants (symbol, colour variants, business-unit logos) come
   from the manual's owner, not from a redraw.
+- **One ground per app.** An app's icon is the Å symbol recoloured onto its
+  own ground (`profil/apps.json`, `pnpm icons`), never a new mark. The head,
+  icons, manifest and tab title come from that entry through `aadalenHead()`
+  and `installDocumentTitle()`; an app never writes them by hand. The symbol
+  is a raster (`logo/aadalen-symbol.png`) until the manual's owner supplies
+  the vector; then it replaces the PNG and the apps gain an SVG favicon.
 - **The manual PDF stays out of the repo** (`.gitignore` refuses `*.pdf`).
 - **No font files here either.** Avenir Next is licensed; this repo is public.
   The tokens name the family ("Aadalen Avenir"); each app serves the files.
