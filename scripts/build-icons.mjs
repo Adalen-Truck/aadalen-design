@@ -55,7 +55,9 @@ export function loadApps () {
     return JSON.parse(readFileSync(appsPath, "utf8"));
 }
 
+/** A colour name in tokens.json, or a hex given as is. */
 export function colourHex (tokens, name) {
+    if (/^#[0-9A-F]{6}$/i.test(name)) return name.toUpperCase();
     const colour = tokens.color[name];
     if (!colour) throw new Error(`apps.json: "${name}" is not a colour in tokens.json`);
     return colour.hex;

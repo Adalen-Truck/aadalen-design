@@ -99,7 +99,7 @@ stay one family. `profil/apps.json` holds each app's entry:
 | App | `id` | Ground | In the tab |
 | --- | --- | --- | --- |
 | Customer portal | `portal` | red (the logo as it is) | «Ordre 40213 — Ådalen» |
-| Utleiepark | `utleie` | petrol | «Maskiner — Utleiepark» |
+| Utleiepark | `utleie` | petrol, the portal's (#12505F) | «Maskiner — Utleiepark» |
 | TryggJobb | `trygg-jobb` | orange | «Avvik — TryggJobb» |
 | The handbook | `handbok` | graphite | «Selge langtidsleie — Håndbok» |
 | Filmstudio | `film-studio` | light grey, graphite Å | «Filmer — Filmstudio» |

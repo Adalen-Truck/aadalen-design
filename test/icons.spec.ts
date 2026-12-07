@@ -3,10 +3,10 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 // @ts-expect-error -- a plain .mjs script, untyped on purpose.
-import { ICON_FILES, icoFromPngs, loadApps, staleIcons, tokensPath } from "../scripts/build-icons.mjs";
+import { ICON_FILES, colourHex, icoFromPngs, loadApps, staleIcons, tokensPath } from "../scripts/build-icons.mjs";
 import { APP_ICON_FILES } from "../vite.js";
 
-interface App { name: string; shortName: string; ground: string; glyph: string; audience: string; lang: string; url: string }
+interface App { name: string; shortName: string; ground: string; groundNote?: string; glyph: string; audience: string; lang: string; url: string }
 
 const registry = loadApps() as { apps: Record<string, App> };
 const tokens = JSON.parse(readFileSync(tokensPath, "utf8"));
@@ -14,15 +14,20 @@ const apps = Object.entries(registry.apps);
 
 describe("profil/apps.json", () => {
     it("gives every app its own ground, so no two icons look alike", () => {
-        const grounds = apps.map(([, app]) => app.ground);
+        const grounds = apps.map(([, app]) => colourHex(tokens, app.ground));
         expect(new Set(grounds).size).toBe(grounds.length);
     });
 
-    it("takes grounds and glyphs from the brand profile's colours", () => {
+    it("takes grounds and glyphs from the brand profile's colours, or a hex it explains", () => {
         for (const [, app] of apps) {
-            expect(tokens.color).toHaveProperty(app.ground);
+            if (app.ground.startsWith("#")) {
+                expect(app.ground).toMatch(/^#[0-9A-F]{6}$/);
+                expect(app.groundNote).toBeTruthy();
+            } else {
+                expect(tokens.color).toHaveProperty(app.ground);
+            }
             expect(tokens.color).toHaveProperty(app.glyph);
-            expect(app.glyph).not.toBe(app.ground);
+            expect(colourHex(tokens, app.glyph)).not.toBe(colourHex(tokens, app.ground));
         }
     });
 

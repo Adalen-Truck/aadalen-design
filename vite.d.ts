@@ -23,8 +23,9 @@ export interface AadalenApp {
     audience: "customer" | "internal"
     /** Production origin, for absolute og:image URLs. */
     url: string
-    /** Colour names in profil/tokens.json. */
+    /** A colour name in profil/tokens.json, or a hex explained in `groundNote`. */
     ground: string
+    groundNote?: string
     glyph: string
 }
 

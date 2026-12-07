@@ -1,5 +1,5 @@
 {
-    "$description": "Every Ådalen app's identity: its names, what it is for, and the ground its icon puts the Å symbol on. The source of icons/<id>/ (`pnpm icons`) and of the head that `aadalenHead()` writes (vite.js). One mark for the family, one ground per app, so a tab or a home screen tells the apps apart. `ground` and `glyph` are colour names in tokens.json; no two apps share a ground. Chosen 2026-12-07; the colour variants of the symbol are still to be confirmed with the manual's owner (tokens.json `open`).",
+    "$description": "Every Ådalen app's identity: its names, what it is for, and the ground its icon puts the Å symbol on. The source of icons/<id>/ (`pnpm icons`) and of the head that `aadalenHead()` writes (vite.js). One mark for the family, one ground per app, so a tab or a home screen tells the apps apart. `ground` and `glyph` are colour names in tokens.json, or a hex where the apps' own colour differs from the manual's (say why in `groundNote`); no two apps share a ground. Chosen 2026-12-07; the colour variants of the symbol are still to be confirmed with the manual's owner (tokens.json `open`).",
     "symbol": "logo/aadalen-symbol.png",
     "themeColor": "#FAFBFB",
     "apps": {
@@ -24,7 +24,8 @@
             "lang": "nb",
             "audience": "internal",
             "url": "https://utleie.aadalen.cloud",
-            "ground": "petrol",
+            "ground": "#12505F",
+            "groundNote": "The portal's petrol, the kit's --color-accent (its buttons; oklch(0.4006 0.0647 218.07)), not the manual's #152B2E, which is near black at icon size.",
             "glyph": "white"
         },
         "trygg-jobb": {
