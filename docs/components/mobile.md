@@ -28,6 +28,8 @@ below. The computer's layout is untouched.
 | The app's main sections, one tap away | [Tab dock](#tab-dock) |
 | Every other page, the account, «Logg ut» | [More](#more) |
 | A list's title, search and filters, kept in view | [List bar](#list-bar) |
+| A list's "add one" action, under the thumb | [Primary action](#primary-action) |
+| A page's other actions, out of the way | [More actions](#more-actions) |
 | A record's or a form's buttons, under the thumb | [Action bar](#action-bar) |
 | A small task without leaving the page | [Bottom sheet](#bottom-sheet) |
 | One or several values from a short list | [Option picker](#option-picker) |
@@ -203,6 +205,9 @@ the top as the list scrolls. The search is an icon that opens into a field.
   you seldom place it yourself.
 
 **Rules**
+- The bar holds the title, the search icon and «⋯» for the page's other
+  actions; it stays one row high. The page's "add one" action floats at the
+  bottom instead ([Primary action](#primary-action)).
 - Filters sit under the title and stay in view, so a filtered list never
   looks like a short one.
 - No line under the title to say what the page is. It is only for the
@@ -230,6 +235,68 @@ import { MobileListHeader } from "@aadalen/ui";
 
 :::
 
+## Primary action
+
+A list's "add one" action on a phone, floating above the tabs with its
+label: «+ Legg til maskin», «+ Ny kontakt». It folds to its «+» while the
+list scrolls down, so it covers less of the rows, and opens again when the
+reader scrolls back up.
+
+**When to use**
+- A list page whose main action makes a new one of the things listed.
+
+**Rules**
+- One per page. A page whose actions only lead elsewhere («Gå til
+  nettbutikk») has none: its actions go under [«⋯»](#more-actions).
+- Never on a record or a form: their actions are in the
+  [action bar](#action-bar).
+- It hides while the keyboard is open.
+
+::: details For developers
+
+```ts
+import { MobilePrimaryAction } from "@aadalen/ui";
+```
+
+| Prop | What it does |
+| --- | --- |
+| `label` | The action, «Legg til maskin»; also its name while folded |
+| `icon` | `pi pi-plus` unless the page says otherwise |
+| `loading`, `disabled`, `@click` | As on a button |
+
+Place it last in the page. It renders only at 760px and less, and holds its
+own height at the end of the content, so the last row scrolls clear of it.
+The desktop keeps the action in the page header.
+
+:::
+
+## More actions
+
+A round «⋯» that opens a page's other actions as a menu: in the list bar
+beside the search, or in a record's nav bar.
+
+**Rules**
+- The page's main action is never in it: on a list that is the
+  [primary action](#primary-action), on a record the action bar.
+- Beside it, at most one icon, for an action used so often a menu would cost
+  too much (the machine page's camera).
+
+::: details For developers
+
+```ts
+import { MoreActions, type MoreActionsItem } from "@aadalen/ui";
+```
+
+| Prop | What it does |
+| --- | --- |
+| `items` | `{ label, icon, command \| url }`; an empty list renders nothing |
+| `label` | The button's name; the app's «Flere valg» by default |
+
+Put it in `#mobile-actions` (a list bar) or `#mobile-nav` (a record's nav
+bar).
+
+:::
+
 ## Action bar
 
 <Demo title="A form page: Bestill service">
@@ -241,8 +308,8 @@ import { MobileListHeader } from "@aadalen/ui";
   </MobileStillBeside>
 </Demo>
 
-A page's own buttons, fixed to the bottom of the phone in place of the
-tabs. On a computer the buttons stay in the page: narrow the window to
+A page's own buttons, floating at the bottom of the phone like the tabs,
+in their place. On a computer the buttons stay in the page: narrow the window to
 760 px to see the real bar.
 
 **When to use**

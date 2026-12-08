@@ -278,7 +278,9 @@
   --bottom-bar-fill: color-mix(in oklab, var(--color-paper) 90%, transparent);
   --bottom-bar-blur: blur(14px) saturate(180%);
   --bottom-bar-border: var(--color-border);
-  --bottom-bar-shadow: var(--shadow-glass);
+  /* All round since 0.11.0: the dock and the action bar float clear of the
+     bottom edge, so the shadow falls on every side, deepest below. */
+  --bottom-bar-shadow: 0 1px 2px rgba(20, 30, 40, 0.06), 0 10px 28px -10px rgba(20, 30, 40, 0.3);
 
   /* Clearance for fixed bottom chrome that must sit ABOVE the floating
      BottomTabBar on mobile: the tab bar is fixed at bottom 12px + safe-area and
@@ -287,11 +289,13 @@
      while the dock shows; keep in sync with BottomTabBar geometry. */
   --tab-bar-clearance: calc(88px + env(safe-area-inset-bottom));
 
-  /* The height of a page's action bar (MobileActionBar): 12px + a 48px button
-     + 12px + its 1px top border, plus the safe area. MobileActionBar reserves
-     it in the page flow itself, so content clears the bar with no page
-     padding; keep in sync with MobileActionBar's geometry. */
-  --action-bar-clearance: calc(73px + env(safe-area-inset-bottom));
+  /* The height of a page's action bar (MobileActionBar), which floats like
+     the dock since 0.11.0: 12px above the safe area, then its 1px border,
+     10px, a 48px button, 10px and 1px, so its top edge is 82px up; 88px
+     leaves the same 6px as the dock. MobileActionBar reserves it in the page
+     flow itself, so content clears the bar with no page padding; keep in sync
+     with MobileActionBar's geometry. */
+  --action-bar-clearance: calc(88px + env(safe-area-inset-bottom));
 
   /* The background of a flat detail page (DetailPageLayout): the canvas, like
      every other page — settled 2026-09-30 against paper (the handoff's), which
@@ -814,6 +818,21 @@ body {
     backdrop-filter: var(--bottom-bar-blur);
     border-color: var(--bottom-bar-border);
     box-shadow: var(--bottom-bar-shadow);
+  }
+  /* Solid where the frost cannot work (0.11.0): a browser without
+     backdrop-filter would show the text under a 90% fill unblurred, and a
+     reader who asked the system for less transparency gets none. */
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .bottom-bar-surface {
+      background: var(--color-paper);
+    }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .bottom-bar-surface {
+      background: var(--color-paper);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
   }
 }
 
