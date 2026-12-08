@@ -3,6 +3,58 @@
 Each version says what changed and what an app must do to take it.
 See *Releasing* in the README for what a major, minor or patch means.
 
+## 0.15.0 — 2026-12-08
+
+**Loading states**: placeholders for every shape a page loads into, and a
+small busy note, from Utleiepark's audit (its spreadsheets, key figures,
+dialogs, charts and activity feed had nothing to show while they loaded).
+A new site page, *Loading states*, says which to use when.
+
+- **`TableSkeleton`**: grey rows and columns in a table's place during its
+  first load. A column count or each column's width, a row count, the header
+  on or off, `comfortable` (DataTable's cells) or `compact` density (OpenVue's
+  `size="small"` cells, read from its padding tokens, so an app preset that
+  tightens them applies), DataTable's status mark, the card frame on or off.
+- **Skeleton rows in an OpenVue DataTable**: `skeletonRows(n)` as the table's
+  `:value` and a **`SkeletonLine`** in the body slot (`isSkeletonRow(data)`).
+  The table keeps its own header, filter row and row height, so nothing moves
+  when the rows arrive; this, not a TableSkeleton beside the table, is the
+  way for an OpenVue table. `SkeletonLine` is one line of the surrounding
+  text tall, at any size: a 13px cell, a label, a 22px key figure.
+- **`DetailGlance loading`**: the key figures keep their labels and icons, a
+  bar stands in for each figure (and its sub-line). For an app's own tile, a
+  `SkeletonLine` where the figure goes.
+- **`FieldGridSkeleton`**: label and value pairs in 1–4 columns, as read-only
+  facts or form fields, for a dialog's body.
+- **`ChartSkeleton`**: a block of the chart's height, with a title line and
+  legend keys. **`TextSkeleton`**: lines of varying width, or a feed of
+  entries with an avatar or icon before each.
+- **`BusyNote`**: a small spinner and a line of text in a polite live region
+  («Sjekker …», «Laster opp 2 av 5 …»), for work that runs while the page
+  stays usable.
+- **`SkeletonRegion`**: one «Laster» for placeholders a page puts together.
+  Every skeleton is announced once (`aria-busy` and one visually hidden
+  label, `UI_LABELS.loading`), never once per bar, and is quiet inside a
+  busy region.
+
+**Fixes**
+- **DataTable's table skeleton is busy**: it had no `aria-busy`; only the
+  card skeleton did. It is a `TableSkeleton` now, announced like the cards.
+- **Skeletons stand still for less motion.** OpenVue's shimmer swept across
+  every skeleton whatever the reader asked; under `prefers-reduced-motion:
+  reduce` it no longer moves (ListRowSkeleton and DetailPageLayout's too).
+  The busy note's spinner turns only without that preference.
+
+**To take it**: bump the tag. Nothing else: it is additive, and no word is
+added to `UI_LABELS` (the skeletons say the existing `loading`). Pages adopt
+the parts where they load:
+- **utleie**: the OpenVue tables take skeleton rows (and drop their
+  `:loading` mask and the «Henter …» row), `KpiKort` a `SkeletonLine`, the
+  dialogs `FieldGridSkeleton`, the reports `ChartSkeleton`, the activity feed
+  `TextSkeleton`, its checks and uploads `BusyNote`.
+- **customer-portal**, **trygg-jobb**: nothing to change; the same parts
+  where a page loads into its own shape.
+
 ## 0.14.1 — 2026-12-08
 
 **Fix and one prop**, from TryggJobb, whose tables had to keep their own row

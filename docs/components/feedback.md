@@ -16,6 +16,7 @@ import Loader from "./demos/Loader.vue";
 | That a list is empty, or could not be loaded | [Empty state](#empty-state) |
 | That what you just did worked, then get out of the way | [Notification](#notifications) |
 | That the app is starting | [App loader](#app-loader) |
+| That data is on its way, or work is under way | [Loading states](./loading.html) |
 | That one field in a form is wrong | the field's own message, see [Forms](./forms.html) |
 
 ## Callout

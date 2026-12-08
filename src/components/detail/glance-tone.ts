@@ -1,4 +1,4 @@
-import type { InjectionKey } from "vue";
+import type { ComputedRef, InjectionKey } from "vue";
 import type { DetailStatusTone } from "../../types/detail";
 
 /** A key figure's tone: a status, or the accent for one that only counts. */
@@ -23,6 +23,8 @@ export type DetailGlanceVariant = "strip" | "cards";
 export const DETAIL_GLANCE_VARIANT: InjectionKey<DetailGlanceVariant> = Symbol("DetailGlanceVariant");
 /** An item outside a DetailGlance draws as the strip's. */
 export const DETAIL_GLANCE_CARD_FALLBACK: DetailGlanceVariant = "strip";
+/** The glance's figures are loading (DetailGlance `loading`): each item draws a bar for its figure. */
+export const DETAIL_GLANCE_LOADING: InjectionKey<ComputedRef<boolean>> = Symbol("DetailGlanceLoading");
 
 /**
  * The square behind a key-figure card's icon (`variant="cards"`), as TryggJobb's
