@@ -1,6 +1,9 @@
 export { default as AppLoader } from "./components/AppLoader.vue";
 export { default as PageLayout } from "./components/PageLayout.vue";
 export { default as DetailPageLayout } from "./components/DetailPageLayout.vue";
+export { default as RecordDrawer } from "./components/RecordDrawer.vue";
+export { default as ListRecordView } from "./components/ListRecordView.vue";
+export { onBeforeRecordLeave, useInRecordDrawer, type RecordLeaveGuard } from "./components/record-frame";
 export { default as TopbarCrumbs } from "./components/TopbarCrumbs.vue";
 export { default as DetailSection } from "./components/detail/DetailSection.vue";
 export { default as DetailGlance } from "./components/detail/DetailGlance.vue";
@@ -69,6 +72,8 @@ export { default as ListToolbar } from "./components/ListToolbar.vue";
 export { default as ListPager } from "./components/ListPager.vue";
 export { default as CompactSearch } from "./components/CompactSearch.vue";
 export { default as OptionPickerSheet } from "./components/OptionPickerSheet.vue";
+export { default as RichSelect } from "./components/RichSelect.vue";
+export type { RichSelectOption } from "./types/rich-select";
 
 export {
     NotificationsHost,

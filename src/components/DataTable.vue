@@ -149,6 +149,12 @@ type Props = {
      * Nordmann»). Defaults to the first column's text.
      */
     rowLabel?: (row: TData) => string
+    /**
+     * The row whose record is open (by `rowKey`, by default the row's `id`):
+     * marked as the current one, for a list whose records open over it
+     * (ListRecordView's `recordId`).
+     */
+    activeRowKey?: string | number
     search?: string
     searchPlaceholder?: string
     searchKeys?: (keyof TData)[]
@@ -581,6 +587,11 @@ function onRowEvent (event: MouseEvent, row: TData): void {
     handleRowClick(row);
 }
 
+/** The row whose record is open (`activeRowKey`). */
+function isActiveRow (row: TData, index: number): boolean {
+    return props.activeRowKey !== undefined && String(getRowKey(row, index)) === String(props.activeRowKey);
+}
+
 function getRowKey (row: TData, index: number): string | number {
     if (props.rowKey) {
         return props.rowKey(row);
@@ -987,6 +998,7 @@ function getRowKey (row: TData, index: number): string | number {
                     </td>
                   </tr>
                   <tr
+                    :aria-current="isActiveRow(row.original, rowIndex) || undefined"
                     class="dt-row bg-paper"
                     :class="isClickable ? 'cursor-pointer' : undefined"
                     @auxclick="onRowEvent($event, row.original)"
