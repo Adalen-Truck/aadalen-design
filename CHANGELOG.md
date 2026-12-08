@@ -3,6 +3,84 @@
 Each version says what changed and what an app must do to take it.
 See *Releasing* in the README for what a major, minor or patch means.
 
+## 0.14.0 — 2026-12-08
+
+The kit's audit, every finding fixed: accessibility first, then the type
+scale, the breakpoints, the cascade and the tests.
+
+**Accessibility**
+- **Focus is visible on every button.** A primary button's focus ring was
+  accent-soft (1.15:1 on paper) and a danger button's danger-bg (1.17:1);
+  both are the solid outline now (8.98:1, and the danger text colour).
+- **An empty field's edge holds 3:1.** `border-strong` is #8c9094 (3.2:1 on
+  paper), was #b4b8bc (2.0:1).
+- **DataTable's clickable rows stay table rows.** `<tr role="button">` hid the
+  cells and their headings from a screen reader and the links inside them from
+  the keyboard. A click on the row still opens it; its last cell has a real
+  button named «Open <row>» for the keyboard. New: `row-label`, and
+  `UI_LABELS.openRow`.
+- **DataTable's status mark can be named**: `statusAccessor` may return
+  `{ tone, label }`; the label is read out and shown as a tooltip.
+- **FilterChips is a radio group**: `role="radio"` chips with `aria-checked`,
+  one Tab stop, arrow keys, Home and End. **MoreActions** reports
+  `aria-expanded` and the menu it controls.
+- **BottomSheet**: named by its title whether the prop or the `#title` slot
+  draws it; a sheet reopened during its exit no longer unmounts while open.
+- **Reduced motion**: BottomSheet and SelectionActionBar fade instead of
+  sliding, like every other animation in the kit.
+- **What readers use comes back**: pull-to-refresh, a link's long-press menu,
+  and copying a page title or a breadcrumb.
+- **Light only, declared**: `color-scheme: light`, and the head says
+  `only light`, so a browser's automatic dark theme leaves the page alone.
+  The dormant dark palette is gone.
+
+**Type**
+- **No px text sizes.** Three held steps join the scale, `text-micro` (11px),
+  `text-meta` (13px) and `text-lead` (17px), and every px size in the
+  components moved to its nearest step. Icons and two marks in fixed tiles keep
+  px. Small shifts: 13.5px chips and crumbs are 13px, 14.5px is 14px, 16 and
+  16.5px titles are 17px, a record's title is `text-h1`.
+- **Two weights**, Regular and Demi, the two Avenir Next files. The kit's
+  `font-medium` is `font-normal` and `font-bold` `font-semibold`, which is
+  what was drawn; display and h1 are 600. The active phone tab is Demi and
+  the idle ones Regular (they looked alike).
+
+**Layout**
+- **Density follows the pointer**: the denser computer sizes need
+  `(min-width: 1024px) and (pointer: fine)`, so an iPad in landscape keeps a
+  tablet's. The 44px hit area applies on `(any-pointer: coarse)`, touch
+  laptops included.
+- **Named breakpoints**: `md` is 761px, where `mobile:` ends (Tailwind's 768px
+  left a band); `max-detail:` (1080px), `max-crumbs:` (1100px) and
+  `max-glance:` (1180px) replace the components' own widths.
+
+**Cascade and tokens**
+- **The kit's component rules are in `@layer components`**: above OpenVue,
+  below utilities. A utility class on a kit surface now wins without `!`.
+- New tokens `bg-scrim`, `shadow-sheet`, `shadow-float`; `--glass-fill` and
+  `--glass-blur` are gone (unused). The sidebar loses a `v-ripple` that did
+  nothing.
+
+**Tests**: `test/components/` mounts BottomSheet, DataTable, FilterChips and
+MoreActions (Vue Test Utils, happy-dom); guards for focus rings, non-text
+contrast, px text, weights and breakpoints.
+
+**To take it**: bump the tag, then:
+- **Tests that find a filter chip as a button** find it as a radio:
+  `getByRole("radio", { name })` and `toBeChecked()` / `aria-checked`.
+  TryggJobb: `e2e/avvik.spec.ts:209`, `e2e/oversikt.spec.ts:93` (check what
+  the chip is). customer-portal: `SyncTabChips.vue:22` queries
+  `[aria-pressed='true']` inside a FilterChips row: make it
+  `[aria-checked='true']`.
+- **Tests that focus or press a table row** use its open button:
+  `getByRole("button", { name: "Åpne …" })`. Add `openRow` to the app's
+  `UI_LABELS` (`name => \`Åpne ${name}\``).
+- **An app's own CSS** that restyled a kit surface now wins over the kit
+  (the kit's rules are layered); an app's `!` written against the kit can go.
+- An app's `md:` moves from 768 to 761px; its own `font-medium`/`font-bold`
+  draw as before but are worth moving to the two weights.
+- TryggJobb's axe gates pass with this version (160 passed, 2 skipped).
+
 ## 0.13.0 — 2026-12-08
 
 Reading text holds its size on a computer, and the root follows the reader's
