@@ -232,10 +232,9 @@ const LisaPreset = definePreset(Aura, {
                     color: "var(--color-paper)",
                     hoverColor: "var(--color-paper)",
                     activeColor: "var(--color-paper)",
-                    focusRing: {
-                        color: "var(--color-accent-soft)",
-                        shadow: "0 0 0 3px var(--color-accent-soft)",
-                    },
+                    // No focusRing here: Aura's own is {primary.color}, the
+                    // solid accent outline the root focusRing describes (8.98:1
+                    // on paper). An accent-soft ring was 1.15:1, invisible.
                 },
             },
             // Ghost / outlined buttons — quiet petrol-on-paper.
@@ -272,9 +271,11 @@ const LisaPreset = definePreset(Aura, {
                             color: "var(--color-paper)",
                             hoverColor: "var(--color-paper)",
                             activeColor: "var(--color-paper)",
+                            // The outline in the danger text colour: the pale
+                            // danger-bg ring was 1.17:1 on paper, invisible.
                             focusRing: {
-                                color: "var(--color-status-danger-bg)",
-                                shadow: "0 0 0 3px var(--color-status-danger-bg)",
+                                color: "var(--color-status-danger-fg)",
+                                shadow: "none",
                             },
                         },
                     },
