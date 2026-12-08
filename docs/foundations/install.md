@@ -202,8 +202,10 @@ later config replaces an earlier one's options.
 An app that auto-imports OpenVue components (`unplugin-vue-components` with
 the OpenVue resolver) or registers them globally has no import statement to
 check: the template check still catches the replaced ones (`<Toast>`,
-`<ConfirmDialog>`, `<Card>`), but not a part on no list. Import the parts in
-each file instead.
+`<Card>`), but not a part on no list; OpenVue's `<ConfirmDialog>` shares its
+tag with the kit's, so only its import is caught. Import the parts in each
+file, or limit the resolver to the kit's list (`OPENVUE_PRIMITIVES` names
+them), as the portal does.
 
 ## What to import from where
 

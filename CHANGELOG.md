@@ -3,6 +3,23 @@
 Each version says what changed and what an app must do to take it.
 See *Releasing* in the README for what a major, minor or patch means.
 
+## 0.17.1 — 2026-12-08
+
+**Fixes**, from moving the four apps onto 0.16.0. (Built as 0.16.1; 0.17.0 landed first.)
+- **The import check no longer bans `<ConfirmDialog>` in templates.** The
+  kit's ConfirmDialog has the same tag as OpenVue's, so every use of the
+  kit's failed lint (29 in TryggJobb). OpenVue's is still caught by its import
+  (`openvue/confirmdialog`). A test keeps the template list clear of the
+  kit's own tags.
+- **DetailGlance's `fit` strip is written phone first**: rows under one
+  another by default, the strip from `sm`. It was a row turned into a column
+  below `sm`, which the portal's responsive gate rightly flags as
+  desktop-first. Nothing moves: measured at 390, 800 and 1400px, with three
+  and four figures, the layout is the same to the pixel.
+
+**To take it**: bump the tag. An app that left `ConfirmDialog` out of the
+template check (TryggJobb), or let DetailGlance past its responsive gate by
+name (the portal), drops that exception.
 ## 0.17.0 — 2026-12-08
 
 Two parts from comparing TryggJobb's new screens with its old ones (Edward,
