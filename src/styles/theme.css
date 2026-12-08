@@ -338,8 +338,11 @@ body {
 
 /* ─── Desktop density ───────────────────────────────────────────────────────
    A computer from 1024px wide is a desk tool: the root is an eighth smaller
-   there, so everything the kit and OpenVue size in rem (spacing, controls,
-   headings) is denser together, while colours and shapes stay. Settled
+   there. "A computer" is the width AND a mouse or trackpad as the main pointer
+   (0.14.0): an iPad in landscape is 1180px wide but driven by a finger, and
+   keeps a tablet's sizes. The same pair gates every density rule below.
+   Everything the kit and OpenVue size in rem (spacing, controls, headings)
+   is denser together, while colours and shapes stay. Settled
    2026-12-08 when TryggJobb met the portal in the middle (TryggJobb #87). A
    phone and a tablet keep the browser's size: touch targets, and reading at
    arm's length.
@@ -355,7 +358,7 @@ body {
 :root {
   --type-hold: 1;
 }
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (pointer: fine) {
   html {
     font-size: 87.5%;
   }
@@ -435,7 +438,7 @@ button,
   --control-font-size: 0.9375rem;   /* 15px */
   --toolbar-control-height: var(--control-height);
 }
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (pointer: fine) {
   :root {
     --control-font-size: calc(0.875rem * var(--type-hold));  /* 14px */
     --toolbar-control-height: 2.25rem;
@@ -965,7 +968,9 @@ body {
    30px sheet close button, 34px filter pills, a 24px photo-remove badge — and
    growing them for real would bloat the design; this grows only the touchable
    box, centred on the control.
-   Only on coarse pointers, so mouse hit areas and hover targets are unchanged.
+   On any device with a touch screen (`any-pointer: coarse`), so a touch laptop,
+   whose main pointer is its trackpad, gets it too; the box is invisible, so a
+   mouse on such a laptop loses nothing.
    The pseudo-element needs a positioned ancestor: pair it with `relative` at
    the call site (an already-`absolute` control is its own containing block and
    needs nothing), and it must not be clipped — no `truncate` /
@@ -982,7 +987,7 @@ body {
    layer) whatever the specificity. OpenVue's ripple is off in this app, so
    nothing needs the clipping.
    test/browser/tap-target.spec.ts measures the result. */
-@media (pointer: coarse) {
+@media (any-pointer: coarse) {
   .tap-target::after,
   .p-button:is(.tap-target, .p-button-sm, .p-button-icon-only)::after {
     content: "";
