@@ -91,6 +91,11 @@ pnpm tokens       # regenerate profil/tokens.css after editing tokens.json
 ## Tests
 
 `test/` holds the pure logic's specs (filters, table state, list-row fold,
-search, composables) and the profile's. The components themselves are
-exercised by the portal's DOM and browser suites (`customer-portal/test/dom`,
-`test/browser`), which run against the version the portal pins.
+search, composables) and the profile's, and the guards on `theme.css` and the
+preset: the type scale and its floor (`type-scale.spec.ts`), weights,
+breakpoints, non-text contrast (`contrast.spec.ts`) and focus rings
+(`preset.spec.ts`). `test/components/` mounts the interactive components with
+Vue Test Utils in happy-dom, with OpenVue and the preset (`mount.ts`): a
+component whose keyboard, focus, ARIA or timing can break gets a spec there.
+The portal's DOM and browser suites (`customer-portal/test/dom`,
+`test/browser`) still exercise the rest, against the version the portal pins.

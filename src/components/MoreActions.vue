@@ -30,6 +30,12 @@ const menu = useTemplateRef<InstanceType<typeof Menu>>("menu");
 /** The button says whether its menu is open, and which menu it opens. */
 const menuId = useId();
 const expanded = ref(false);
+
+/** Opens or closes the menu; its show and hide events keep `expanded` true to it. */
+function toggle (event: Event): void {
+    expanded.value = !expanded.value;
+    menu.value?.toggle(event);
+}
 </script>
 
 <template>
@@ -42,7 +48,7 @@ const expanded = ref(false);
       class="tap-press tap-target relative flex size-10 shrink-0 items-center justify-center rounded-full border border-border bg-paper text-text-2 transition-colors hover:border-accent hover:text-accent"
       data-more-actions
       type="button"
-      @click="menu?.toggle($event)"
+      @click="toggle"
     >
       <i
         aria-hidden="true"
