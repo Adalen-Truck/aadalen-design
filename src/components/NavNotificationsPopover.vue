@@ -116,7 +116,7 @@ const uiLabels = useUiLabels();
 
         <div
           v-else
-          class="mt-3 grid max-h-96 gap-2 overflow-y-auto"
+          class="mt-3 grid max-h-96 gap-2 overflow-y-auto overscroll-contain"
         >
           <button
             v-for="notification in notifications"

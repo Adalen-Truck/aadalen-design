@@ -301,7 +301,7 @@ const uiLabels = useUiLabels();
 
         <!-- Body -->
         <div
-          class="hide-scrollbar min-h-0 flex-1 overflow-y-auto px-4"
+          class="hide-scrollbar min-h-0 flex-1 overflow-y-auto overscroll-contain px-4"
           :style="{ paddingBottom: 'calc(34px + env(safe-area-inset-bottom))' }"
         >
           <slot />

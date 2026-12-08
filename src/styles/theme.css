@@ -371,20 +371,21 @@ textarea {
 }
 
 /* ─── Native-app feel guards ────────────────────────────────────────────────
-   Suppress the WebView/browser behaviours that read as "webpage": the grey tap
-   flash, rubber-band overscroll + accidental pull-to-refresh, long-press link
-   callouts, double-tap-zoom delay on controls, text inflation on rotate, and
-   selectable UI chrome. Content text (paragraphs, inputs, dl values) stays
-   selectable. */
+   Suppress the WebView/browser behaviours that read as "webpage" on controls:
+   the grey tap flash, the double-tap-zoom delay, text inflation on rotate,
+   the long-press callout on a button, and selecting a button's label by
+   accident.
+
+   What a reader uses stays (0.14.0): pull-to-refresh and the page's overscroll
+   (the apps run in a mobile browser, not only installed), a link's long-press
+   menu (open in a new tab, copy the link), and copying the page's title or a
+   breadcrumb (often an order or serial number). A sheet or a popover that
+   scrolls stops its own scroll from reaching the page with
+   `overscroll-contain`, on that element only. */
 html {
   -webkit-tap-highlight-color: transparent;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-}
-
-html,
-body {
-  overscroll-behavior: none;
 }
 
 a,
@@ -393,14 +394,18 @@ button,
 label,
 summary {
   touch-action: manipulation;
+}
+
+button,
+[role="button"],
+label,
+summary {
   -webkit-touch-callout: none;
 }
 
 button,
 [role="button"],
-nav,
-.p-button,
-header.sticky h1 {
+.p-button {
   -webkit-user-select: none;
   user-select: none;
 }
@@ -410,8 +415,9 @@ header.sticky h1 {
    their text on a 1.5rem line (the height is the line plus the padding). That
    is 2.5rem: 40px on a tablet, 35px on a computer from 1024px (Desktop
    density, above). The text is `--control-font-size`: 15px on a tablet, 14px
-   on a computer (13px before 0.13.0, when it shrank with the root). A phone keeps the larger touch sizes it had: 46px fields,
-   42px buttons. The preset reads these variables.
+   on a computer (13px before 0.13.0, when it shrank with the root). A phone
+   keeps the larger touch sizes it had: 46px fields, 42px buttons. The preset
+   reads these variables.
 
    A list's toolbar (ListToolbar, and DataTable's row above its list) is denser
    than a form on a computer, as TryggJobb's lists are: its chips, search,
