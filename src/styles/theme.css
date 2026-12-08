@@ -191,6 +191,25 @@
   --radius-control: 10px;
   --radius-sheet: 26px;
 
+  /* ── Breakpoints ───────────────────────────────────────────────────────────
+     The widths at which a layout changes, named, in one place (0.14.0). Media
+     queries read rem at the browser's size, not the page's root, so these are
+     the px written beside them on every device.
+       md      — no longer a phone: the first width `mobile:` (≤760px) does not
+                 cover, so `md:` and `mobile:` meet with no gap. Tailwind's own
+                 768px left 761–767px with the computer's shell and the phone's
+                 paddings (a split-screen window lands there).
+       detail  — a record page keeps its side column (DetailPageLayout).
+       crumbs  — the top bar has room for the whole breadcrumb trail.
+       glance  — a strip of four key figures stays one row (DetailGlance).
+     `sm` (640px) and `lg` (1024px, the computer) are Tailwind's. A component
+     that needs a width in script uses the same value (useIsMobile,
+     DetailPageLayout); test/breakpoints.spec.ts holds the two together. */
+  --breakpoint-md: 47.5625rem;  /* 761px */
+  --breakpoint-detail: 67.5rem; /* 1080px */
+  --breakpoint-crumbs: 68.75rem; /* 1100px */
+  --breakpoint-glance: 73.75rem; /* 1180px */
+
   /* ── Type scale ────────────────────────────────────────────────────────────
      Generates `text-display`, `text-h1`…`text-h4`, `text-body`, `text-caption`.
      Display & headings pair with `font-display`, body/caption with

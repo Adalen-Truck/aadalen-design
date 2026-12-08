@@ -41,7 +41,7 @@ const currentCrumb = computed(() => props.crumbs.at(-1));
 /** The folded trail's one link: the nearest ancestor that has a page. */
 const parentCrumb = computed(() => [...crumbTrail.value].reverse().find(crumb => crumb.to));
 /** Below 1100px the trail folds to "‹ Parent" — only when there is a parent to link. */
-const foldClass = computed(() => parentCrumb.value?.to ? "max-[1100px]:hidden" : "");
+const foldClass = computed(() => parentCrumb.value?.to ? "max-crumbs:hidden" : "");
 </script>
 
 <template>
@@ -59,7 +59,7 @@ const foldClass = computed(() => parentCrumb.value?.to ? "max-[1100px]:hidden" :
       <ol class="flex min-w-0 items-center gap-2 whitespace-nowrap text-[13.5px] text-text-3">
         <li
           v-if="parentCrumb?.to"
-          class="hidden max-[1100px]:flex"
+          class="hidden max-crumbs:flex"
         >
           <RouterLink
             class="hover:text-text"
