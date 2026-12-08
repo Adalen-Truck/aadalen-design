@@ -3,6 +3,27 @@
 Each version says what changed and what an app must do to take it.
 See *Releasing* in the README for what a major, minor or patch means.
 
+## 0.15.0 — 2026-12-08
+
+**RichSelect**, a dropdown of rich choices, from TryggJobb's company picker.
+- **`RichSelect`**: each option a leading mark (a logo, or initials in a dark
+  tile), a title, a muted second line and a tick on the chosen one; a
+  `#header` above the list («Dine bedrifter») and a `#footer` action below a
+  divider («Administrer alle bedrifter», styled with `rich-select-action`).
+  `v-model` holds the chosen `value`; options are `RichSelectOption`s, may be
+  `disabled`, and carry extra fields to the `#option` slot. The trigger is a
+  button with `aria-haspopup="listbox"`; the list takes the arrows, Home, End,
+  typeahead, Enter and Space, and Esc gives focus back to the trigger; Tab
+  reaches the footer's action. A press outside closes it. No search field:
+  past about fifteen options, use the Select with its filter.
+- **On a phone it opens an `OptionPickerSheet`**, which now takes rich
+  options (`description`, `image`, `initials`, `disabled`) and the `#title`,
+  `#header`, `#option` and `#footer` slots. A plain picker is unchanged; its
+  tick is hidden from screen readers, which hear `aria-pressed`.
+
+**To take it**: bump the tag. A top-bar picker built on OpenVue's Select with
+`#value` and `#option` templates can become a `RichSelect`.
+
 ## 0.14.1 — 2026-12-08
 
 **Fix and one prop**, from TryggJobb, whose tables had to keep their own row

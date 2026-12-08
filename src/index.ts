@@ -53,6 +53,8 @@ export { default as ListToolbar } from "./components/ListToolbar.vue";
 export { default as ListPager } from "./components/ListPager.vue";
 export { default as CompactSearch } from "./components/CompactSearch.vue";
 export { default as OptionPickerSheet } from "./components/OptionPickerSheet.vue";
+export { default as RichSelect } from "./components/RichSelect.vue";
+export type { RichSelectOption } from "./types/rich-select";
 
 export {
     NotificationsHost,
