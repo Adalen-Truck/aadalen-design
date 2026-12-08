@@ -60,6 +60,19 @@ provide(DETAIL_GLANCE_VARIANT, props.variant);
 provide(DETAIL_GLANCE_LOADING, computed(() => props.loading));
 
 const { announce, statusLabel } = useSkeletonRegion(() => props.loadingLabel);
+
+/**
+ * The strip: figures side by side, sharing the width; with four or more, a
+ * 2 × 2 grid below the glance breakpoint.
+ */
+const GLANCE_STRIP_CLASS = "[&>*]:flex-1 [&>*]:basis-0 [&>*]:py-[18px] [&>*]:pr-5 [&>*+*]:border-l [&>*+*]:pl-5 [&:has(>:nth-child(4))]:max-glance:grid [&:has(>:nth-child(4))]:max-glance:grid-cols-2 [&:has(>:nth-child(4))]:max-glance:[&>*:nth-child(odd)]:border-l-0 [&:has(>:nth-child(4))]:max-glance:[&>*:nth-child(odd)]:pl-0 [&:has(>:nth-child(4))]:max-glance:[&>*:nth-child(n+3)]:border-t";
+
+/**
+ * `fit`, written phone first: label/value rows, one under the other (no phone
+ * fits a name and a figure side by side); from `sm`, the strip again, items
+ * sized to their content, and the 2 × 2 grid up to the glance breakpoint.
+ */
+const GLANCE_FIT_CLASS = "flex-col [&>*]:flex-auto [&>*]:flex [&>*]:items-baseline [&>*]:justify-between [&>*]:gap-4 [&>*]:py-2.5 [&>*+*]:border-t [&_dt]:mb-0 [&_dd]:text-right sm:flex-row sm:[&>*]:block sm:[&>*]:py-[18px] sm:[&>*]:pr-5 sm:[&>*+*]:border-t-0 sm:[&>*+*]:border-l sm:[&>*+*]:pl-5 sm:[&_dt]:mb-[5px] sm:[&_dd]:text-left [&:has(>:nth-child(4))]:sm:max-glance:grid [&:has(>:nth-child(4))]:sm:max-glance:grid-cols-2 [&:has(>:nth-child(4))]:sm:max-glance:[&>*:nth-child(odd)]:border-l-0 [&:has(>:nth-child(4))]:sm:max-glance:[&>*:nth-child(odd)]:pl-0 [&:has(>:nth-child(4))]:sm:max-glance:[&>*:nth-child(n+3)]:border-t";
 </script>
 
 <template>
@@ -79,13 +92,8 @@ const { announce, statusLabel } = useSkeletonRegion(() => props.loadingLabel);
     v-else
     v-bind="$attrs"
     :aria-busy="loading || undefined"
-    class="mt-5 flex border-b [.aadalen-page-stack>&]:mt-0 border-border [&>*]:min-w-0 [&>*]:py-[18px] [&>*]:pr-5 [&>*+*]:border-l [&>*+*]:border-border-2 [&>*+*]:pl-5 [&:has(>:nth-child(4))]:max-glance:grid [&:has(>:nth-child(4))]:max-glance:grid-cols-2 [&:has(>:nth-child(4))]:max-glance:[&>*:nth-child(odd)]:border-l-0 [&:has(>:nth-child(4))]:max-glance:[&>*:nth-child(odd)]:pl-0 [&:has(>:nth-child(4))]:max-glance:[&>*:nth-child(n+3)]:border-t"
-    :class="[
-      ruleTop ? 'border-t' : '',
-      fit
-        ? '[&>*]:flex-auto max-sm:flex! max-sm:flex-col max-sm:[&>*]:flex max-sm:[&>*]:items-baseline max-sm:[&>*]:justify-between max-sm:[&>*]:gap-4 max-sm:[&>*]:py-2.5 max-sm:[&>*]:pr-0 max-sm:[&>*+*]:border-l-0 max-sm:[&>*+*]:border-t max-sm:[&>*+*]:pl-0 max-sm:[&_dt]:mb-0 max-sm:[&_dd]:text-right'
-        : '[&>*]:flex-1 [&>*]:basis-0'
-    ]"
+    class="mt-5 flex border-b [.aadalen-page-stack>&]:mt-0 border-border [&>*]:min-w-0 [&>*+*]:border-border-2"
+    :class="[ruleTop ? 'border-t' : '', fit ? GLANCE_FIT_CLASS : GLANCE_STRIP_CLASS]"
   >
     <slot />
   </dl>

@@ -67,7 +67,14 @@ describe("primitives.js", () => {
 
     it("gives the lint rule every replaced module, and the tag of each that draws one", () => {
         expect(Object.keys(OPENVUE_IMPORT_RULE.replaced).sort()).toEqual(OPENVUE_REPLACED.map(entry => entry.module).sort());
-        expect(OPENVUE_IMPORT_RULE.components).toEqual({ Toast: expect.any(String), ConfirmDialog: expect.any(String), Card: expect.any(String) });
+        expect(OPENVUE_IMPORT_RULE.components).toEqual({ Toast: expect.any(String), Card: expect.any(String) });
+    });
+
+    it("never bans a tag the kit draws itself", () => {
+        // The template check matches tags by name: OpenVue's ConfirmDialog and
+        // the kit's share one, and every app draws the kit's.
+        const kitExports = [...read("src/index.ts").matchAll(/\b(?:default as )?([A-Z][A-Za-z]+)\b/g)].map(match => match[1]);
+        expect(Object.keys(OPENVUE_IMPORT_RULE.components).filter(tag => kitExports.includes(tag))).toEqual([]);
     });
 });
 
