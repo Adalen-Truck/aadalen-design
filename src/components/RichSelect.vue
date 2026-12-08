@@ -24,6 +24,10 @@ import type { RichSelectOption } from "../types/rich-select";
  * quicker. A longer list is a different control (OpenVue's Select with its
  * filter, or an AutoComplete).
  *
+ * An option is named by its title and described by its second line, so a
+ * screen reader says «Ådalen Truck AS» and then the detail; with `#option`
+ * it is named by what the slot draws.
+ *
  * Attributes (`class`, `data-*`) go on the trigger.
  */
 defineOptions({ inheritAttrs: false });
@@ -432,7 +436,9 @@ const byValue = (value: string): T => props.options.find(option => option.value 
             v-for="(option, index) in options"
             :id="optionId(index)"
             :key="option.value"
+            :aria-describedby="!slots.option && option.description ? `${optionId(index)}-description` : undefined"
             :aria-disabled="option.disabled || undefined"
+            :aria-labelledby="slots.option ? undefined : `${optionId(index)}-title`"
             :aria-selected="index === selectedIndex"
             class="rich-select-option"
             :data-active="index === active || undefined"
@@ -453,9 +459,13 @@ const byValue = (value: string): T => props.options.find(option => option.value 
                 :initials="option.initials"
               />
               <span class="flex min-w-0 flex-1 flex-col">
-                <span class="truncate font-semibold text-text">{{ option.label }}</span>
+                <span
+                  :id="`${optionId(index)}-title`"
+                  class="truncate font-semibold text-text"
+                >{{ option.label }}</span>
                 <span
                   v-if="option.description"
+                  :id="`${optionId(index)}-description`"
                   class="truncate text-xs text-text-3"
                 >{{ option.description }}</span>
               </span>

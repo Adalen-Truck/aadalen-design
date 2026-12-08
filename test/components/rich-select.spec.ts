@@ -260,6 +260,9 @@ describe("RichSelect", () => {
             expect(first!.querySelector("[aria-hidden=true]")?.textContent).toBe("A.");
             expect(chosen!.querySelector("img")?.getAttribute("src")).toBe("/truck.png");
             expect(chosen!.querySelector(".pi-check")?.classList).not.toContain("invisible");
+            // Named by the title alone, described by the second line.
+            expect(document.getElementById(chosen!.getAttribute("aria-labelledby")!)?.textContent).toBe("Ådalen Truck AS");
+            expect(document.getElementById(chosen!.getAttribute("aria-describedby")!)?.textContent).toBe("Org: 988509795 · 19 ansatte");
             expect(first!.querySelector(".pi-check")?.classList).toContain("invisible");
         });
     });
@@ -287,7 +290,8 @@ describe("RichSelect", () => {
             expect(title?.textContent).toContain("Dine bedrifter");
             const rows = [...sheet()!.querySelectorAll<HTMLButtonElement>("button[aria-pressed]")];
             expect(rows.map(row => row.getAttribute("aria-pressed"))).toEqual(["false", "true", "false", "false"]);
-            expect(rows[1]!.textContent).toContain("Org: 988509795 · 19 ansatte");
+            expect(document.getElementById(rows[1]!.getAttribute("aria-labelledby")!)?.textContent).toBe("Ådalen Truck AS");
+            expect(document.getElementById(rows[1]!.getAttribute("aria-describedby")!)?.textContent).toBe("Org: 988509795 · 19 ansatte");
             expect(rows[2]!.disabled).toBe(true);
             expect(sheet()!.textContent).toContain("Administrer alle bedrifter");
         });

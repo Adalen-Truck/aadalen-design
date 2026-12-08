@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, watch } from "vue";
+import { computed, ref, useId, useSlots, watch } from "vue";
 import Button from "openvue/button";
 
 import BottomSheet from "./BottomSheet.vue";
@@ -73,6 +73,14 @@ function toArray (value: string | string[]): string[] {
 const isChecked = (value: string) => draft.value.includes(value);
 const isRich = (option: Option) => Boolean(option.description || option.image || option.initials);
 
+// A rich row is named by its title and described by its second line, as RichSelect's
+// options are; a row the `#option` slot draws is named by what it draws.
+const rowId = useId();
+const slotted = useSlots();
+const titleId = (index: number) => `${rowId}-${index}-title`;
+const descriptionId = (index: number) => `${rowId}-${index}-description`;
+const named = (option: Option) => isRich(option) && !slotted.option;
+
 function close () {
     emit("update:modelValue", false);
 }
@@ -124,10 +132,12 @@ const showButtons = computed(() => props.multi || showClearOnly.value);
     <slot name="header" />
     <ul class="flex flex-col py-1">
       <li
-        v-for="option in options"
+        v-for="(option, index) in options"
         :key="option.value"
       >
         <button
+          :aria-describedby="named(option) && option.description ? descriptionId(index) : undefined"
+          :aria-labelledby="named(option) ? titleId(index) : undefined"
           :aria-pressed="isChecked(option.value)"
           class="tap-press flex w-full items-center justify-between gap-3 rounded-control px-3 text-left text-body disabled:opacity-50"
           :class="[
@@ -152,9 +162,13 @@ const showButtons = computed(() => props.multi || showClearOnly.value);
                 :initials="option.initials"
               />
               <span class="flex min-w-0 flex-col">
-                <span class="truncate font-semibold text-text">{{ option.label }}</span>
+                <span
+                  :id="titleId(index)"
+                  class="truncate font-semibold text-text"
+                >{{ option.label }}</span>
                 <span
                   v-if="option.description"
+                  :id="descriptionId(index)"
                   class="truncate text-meta text-text-3"
                 >{{ option.description }}</span>
               </span>
