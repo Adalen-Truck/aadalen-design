@@ -31,6 +31,9 @@ export const NB_UI_LABELS: UiLabels = {
     notificationsEmpty: "Du er à jour",
     markAllRead: "Merk alle som lest",
     openMenu: "Åpne meny",
+    openRow: name => `Åpne ${name}`,
+    moreActions: "Flere handlinger",
+    backTo: page => `Tilbake til ${page}`,
     pageContext: (page, totalPages, total) =>
         total === undefined ? `Side ${page} av ${totalPages}` : `Side ${page} av ${totalPages} (${total} totalt)`,
     previousPage: "Forrige side",

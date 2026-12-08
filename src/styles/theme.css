@@ -745,6 +745,14 @@ body {
   .p-drawer-leave-active {
     animation: none !important;
   }
+
+  /* A skeleton's shimmer is a sweep across the bar, over and over for as long
+     as the page loads: for anyone who asked for less motion the grey bars
+     stand still (0.15.0). OpenVue's own rule animates them whatever the
+     reader asked; this layer is above OpenVue's. */
+  .p-skeleton::after {
+    animation: none;
+  }
 }
 
 /* ─── Sidebar: the active item ───────────────────────────────────────────────

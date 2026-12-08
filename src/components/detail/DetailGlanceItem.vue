@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { inject } from "vue";
-import { DETAIL_GLANCE_CARD_FALLBACK, DETAIL_GLANCE_VARIANT, GLANCE_ICON_CLASS, GLANCE_TILE_CLASS, type DetailGlanceTone } from "./glance-tone";
+import { computed, inject } from "vue";
+import SkeletonLine from "../loading/SkeletonLine.vue";
+import { DETAIL_GLANCE_CARD_FALLBACK, DETAIL_GLANCE_LOADING, DETAIL_GLANCE_VARIANT, GLANCE_ICON_CLASS, GLANCE_TILE_CLASS, type DetailGlanceTone } from "./glance-tone";
 
 /**
  * One fact in a DetailGlance: a sentence-case label, the value in the display
@@ -28,6 +29,9 @@ withDefaults(defineProps<{
 });
 
 const variant = inject(DETAIL_GLANCE_VARIANT, DETAIL_GLANCE_CARD_FALLBACK);
+// DetailGlance `loading`: the label stays, a bar of the figure's size stands in for it.
+const glanceLoading = inject(DETAIL_GLANCE_LOADING, undefined);
+const loading = computed(() => glanceLoading?.value ?? false);
 </script>
 
 <template>
@@ -63,16 +67,27 @@ const variant = inject(DETAIL_GLANCE_VARIANT, DETAIL_GLANCE_CARD_FALLBACK);
       <span
         class="block truncate font-display text-[1.375rem] leading-tight font-semibold tabular-nums"
         :class="muted ? 'text-text-3' : 'text-text'"
-        :title="value === undefined ? undefined : String(value)"
+        :title="loading || value === undefined ? undefined : String(value)"
       >
-        <slot>{{ value }}</slot>
+        <SkeletonLine
+          v-if="loading"
+          width="3.5rem"
+        />
+        <slot v-else>{{ value }}</slot>
       </span>
     </dd>
     <dd
       v-if="$slots.sub"
       class="order-3 mt-0.5 truncate text-caption text-text-3"
     >
-      <slot name="sub" />
+      <SkeletonLine
+        v-if="loading"
+        width="6rem"
+      />
+      <slot
+        v-else
+        name="sub"
+      />
     </dd>
   </div>
   <div v-else>
@@ -92,14 +107,24 @@ const variant = inject(DETAIL_GLANCE_VARIANT, DETAIL_GLANCE_CARD_FALLBACK);
       <span
         class="block truncate font-display text-lead font-semibold tabular-nums"
         :class="muted ? 'text-text-3' : 'text-text'"
-        :title="value === undefined ? undefined : String(value)"
+        :title="loading || value === undefined ? undefined : String(value)"
       >
-        <slot>{{ value }}</slot>
+        <SkeletonLine
+          v-if="loading"
+          width="4.5rem"
+        />
+        <slot v-else>{{ value }}</slot>
       </span>
       <span
         v-if="$slots.sub"
         class="mt-[3px] block truncate text-meta text-text-3"
-      ><slot name="sub" /></span>
+      ><SkeletonLine
+        v-if="loading"
+        width="6rem"
+      /><slot
+        v-else
+        name="sub"
+      /></span>
     </dd>
   </div>
 </template>

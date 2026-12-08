@@ -33,6 +33,7 @@ export const NAV: SidebarMenuItem[] = [
             { label: "Record pages", route: "/components/detail.html" },
             { label: "Forms and dialogs", route: "/components/forms.html" },
             { label: "Feedback", route: "/components/feedback.html" },
+            { label: "Loading states", route: "/components/loading.html" },
             { label: "Phone", route: "/components/mobile.html" }
         ]
     },

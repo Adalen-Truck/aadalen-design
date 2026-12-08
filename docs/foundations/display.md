@@ -114,7 +114,8 @@ checklist, the rows of an import.
 
 **Rules**
 - Only when the end is known. While waiting for something that cannot be
-  counted, say what is happening instead.
+  counted, say what is happening instead, with a
+  [BusyNote](../components/loading.html#busynote).
 - The count is written beside the bar: «14 av 20 punkter».
 - The bar is petrol, on the grey of an empty bar.
 
@@ -150,7 +151,9 @@ Grey shapes where something is about to appear, the first time a page loads.
   arrives.
 - Only for the first load. A page that is already showing something keeps
   it while it updates.
-- The kit's lists and tables draw their own loading rows.
+- A table, key figures, a field grid, a chart or text has its ready-made
+  shape on [Loading states](../components/loading.html). This is for
+  anything else.
 
 ::: details For developers
 

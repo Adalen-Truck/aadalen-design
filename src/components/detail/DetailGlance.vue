@@ -18,9 +18,16 @@
  * for strips that mix short figures with a name that must not be cut off. Below
  * 640px such a strip becomes label/value rows, since no phone fits a name and
  * two figures side by side — four items too, over the 2×2 fold.
+ *
+ * `loading` (0.15.0): the figures are on their way. Each item keeps its label
+ * and icon, and a grey bar stands in for its figure, one line of the figure's
+ * size, so nothing moves when the numbers arrive. The strip is announced once
+ * (`aria-busy`, one visually hidden «Laster»), and stays quiet inside a
+ * SkeletonRegion. Only for the first load: a refetch keeps the old figures.
  */
-import { provide } from "vue";
-import { DETAIL_GLANCE_VARIANT, type DetailGlanceVariant } from "./glance-tone";
+import { computed, provide } from "vue";
+import { useSkeletonRegion } from "../loading/skeleton";
+import { DETAIL_GLANCE_LOADING, DETAIL_GLANCE_VARIANT, type DetailGlanceVariant } from "./glance-tone";
 
 const props = withDefaults(defineProps<{
     /** A rule above the strip; off when the title block already draws one. */
@@ -33,25 +40,45 @@ const props = withDefaults(defineProps<{
      * do not apply.
      */
     variant?: DetailGlanceVariant
+    /** The figures are loading: a bar in place of each figure, announced once. */
+    loading?: boolean
+    /** What the status label says while loading; `UI_LABELS.loading` («Laster») by default. */
+    loadingLabel?: string
 }>(), {
     ruleTop: true,
     fit: false,
-    variant: "strip"
+    variant: "strip",
+    loading: false,
+    loadingLabel: undefined
 });
+
+// The status label is a sibling of the <dl>, which may only hold its groups.
+defineOptions({ inheritAttrs: false });
 
 // Read once: a glance does not change its kind while it is shown.
 provide(DETAIL_GLANCE_VARIANT, props.variant);
+provide(DETAIL_GLANCE_LOADING, computed(() => props.loading));
+
+const { announce, statusLabel } = useSkeletonRegion(() => props.loadingLabel);
 </script>
 
 <template>
+  <span
+    v-if="loading && announce"
+    class="sr-only"
+  >{{ statusLabel }}</span>
   <dl
     v-if="variant === 'cards'"
+    v-bind="$attrs"
+    :aria-busy="loading || undefined"
     class="mt-5 grid grid-cols-2 gap-3 [.aadalen-page-stack>&]:mt-0 lg:flex lg:[&>*]:flex-1 lg:[&>*]:basis-0"
   >
     <slot />
   </dl>
   <dl
     v-else
+    v-bind="$attrs"
+    :aria-busy="loading || undefined"
     class="mt-5 flex border-b [.aadalen-page-stack>&]:mt-0 border-border [&>*]:min-w-0 [&>*]:py-[18px] [&>*]:pr-5 [&>*+*]:border-l [&>*+*]:border-border-2 [&>*+*]:pl-5 [&:has(>:nth-child(4))]:max-glance:grid [&:has(>:nth-child(4))]:max-glance:grid-cols-2 [&:has(>:nth-child(4))]:max-glance:[&>*:nth-child(odd)]:border-l-0 [&:has(>:nth-child(4))]:max-glance:[&>*:nth-child(odd)]:pl-0 [&:has(>:nth-child(4))]:max-glance:[&>*:nth-child(n+3)]:border-t"
     :class="[
       ruleTop ? 'border-t' : '',
