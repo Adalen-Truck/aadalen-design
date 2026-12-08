@@ -69,6 +69,12 @@ describe("RichSelect", () => {
             expect(button.querySelector("img")?.getAttribute("src")).toBe("/truck.png");
         });
 
+        it("keeps an option's initials out of its text, so the name holds all it shows", () => {
+            mountSelect({ modelValue: "l" });
+            expect(trigger().textContent?.trim()).toBe("Lisø Eiendom AS");
+            expect(trigger().querySelector("[data-initials]")?.getAttribute("data-initials")).toBe("Lø");
+        });
+
         it("shows the placeholder while nothing is chosen", () => {
             mountSelect({ modelValue: null });
             expect(trigger().textContent).toContain("Bedrift");
@@ -259,7 +265,7 @@ describe("RichSelect", () => {
             await open();
             const [first, chosen] = options();
             expect(first!.textContent).toContain("Org: 9 · 0 ansatte");
-            expect(first!.querySelector("[aria-hidden=true]")?.textContent).toBe("A.");
+            expect(first!.querySelector("[aria-hidden=true]")?.getAttribute("data-initials")).toBe("A.");
             expect(chosen!.querySelector("img")?.getAttribute("src")).toBe("/truck.png");
             expect(chosen!.querySelector(".pi-check")?.classList).not.toContain("invisible");
             // Named by the title alone, described by the second line.

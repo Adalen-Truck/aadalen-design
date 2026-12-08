@@ -1015,6 +1015,11 @@ body {
   opacity: 0.6;
   cursor: not-allowed;
 }
+/* An option's initials are drawn from an attribute, so they are no part of the
+   trigger's text, whose name must contain what it shows (WCAG 2.5.3). */
+.rich-select-initials::before {
+  content: attr(data-initials);
+}
 .rich-select-panel {
   position: fixed;
   z-index: 1200;

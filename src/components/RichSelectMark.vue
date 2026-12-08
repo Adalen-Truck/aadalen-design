@@ -24,10 +24,13 @@ withDefaults(defineProps<{
     :class="size === 'sm' ? 'size-6' : 'size-7'"
     :src="image"
   >
+  <!-- The letters are drawn, not written (CSS content), so they are no part of the
+       trigger's text: its visible text stays the title its name contains (WCAG 2.5.3). -->
   <span
     v-else-if="initials"
     aria-hidden="true"
-    class="flex shrink-0 items-center justify-center rounded-md bg-ink text-micro font-semibold text-paper"
+    class="flex shrink-0 items-center justify-center rounded-md bg-ink text-micro font-semibold text-paper rich-select-initials"
     :class="size === 'sm' ? 'size-6' : 'size-7'"
-  >{{ initials }}</span>
+    :data-initials="initials"
+  />
 </template>
