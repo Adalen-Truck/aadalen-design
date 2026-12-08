@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 /* eslint-disable vue/one-component-per-file -- the record views and routes the specs mount */
+import { enableAutoUnmount } from "@vue/test-utils";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { defineComponent, h, nextTick, ref } from "vue";
 import { createMemoryHistory, createRouter, RouterView, type Router } from "vue-router";
@@ -10,6 +11,9 @@ import PageLayout from "../../src/components/PageLayout.vue";
 import RecordDrawer from "../../src/components/RecordDrawer.vue";
 import { onBeforeRecordLeave } from "../../src/components/record-frame";
 import { mountKit, stubMatchMedia } from "./mount";
+
+// A drawer left mounted would keep listening to the document's keys.
+enableAutoUnmount(afterEach);
 
 const dialog = (): HTMLElement | null => document.querySelector("[role=dialog]");
 const button = (attr: string): HTMLElement => document.querySelector<HTMLElement>(`[${attr}]`)!;
@@ -83,6 +87,32 @@ describe("RecordDrawer", () => {
         press("Escape");
         await settle();
         expect(drawer.emitted("update:open")).toEqual([[false]]);
+    });
+
+    it("still closes on Esc, and takes Tab back, when the focused control went away", async () => {
+        const drawer = mountKit(RecordDrawer, { props: { open: true, title: "Avvik" }, slots: { default: () => h("button", { "data-gone": "" }, "Rediger") } });
+        await frame();
+        button("data-gone").focus();
+        button("data-gone").remove();
+        (document.activeElement as HTMLElement | null)?.blur();
+        expect(document.activeElement).toBe(document.body);
+        document.body.dispatchEvent(new KeyboardEvent("keydown", { key: "Tab", bubbles: true, cancelable: true }));
+        expect(document.activeElement).toBe(button("data-record-drawer-previous"));
+        (document.activeElement as HTMLElement).blur();
+        document.body.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }));
+        await settle();
+        expect(drawer.emitted("update:open")).toEqual([[false]]);
+    });
+
+    it("leaves a key in another layer over it to that layer", async () => {
+        const drawer = mountKit(RecordDrawer, { props: { open: true, title: "Avvik" } });
+        await frame();
+        const confirm = document.createElement("button");
+        document.body.append(confirm);
+        confirm.focus();
+        confirm.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }));
+        await settle();
+        expect(drawer.emitted("update:open")).toBeUndefined();
     });
 
     it("gives focus back to what had it, or to the row it is told", async () => {

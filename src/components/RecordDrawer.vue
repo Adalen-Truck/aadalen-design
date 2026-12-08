@@ -196,6 +196,12 @@ function onClose (): void {
     }, exitMs.value);
 }
 
+watch(mounted, value => {
+    if (typeof document === "undefined") return;
+    if (value) document.addEventListener("keydown", onKeydown);
+    else document.removeEventListener("keydown", onKeydown);
+}, { immediate: true });
+
 watch(() => props.open, value => {
     if (value) void onOpen();
     else onClose();
@@ -204,6 +210,7 @@ onMounted(() => {
     if (props.open) void onOpen();
 });
 onBeforeUnmount(() => {
+    document.removeEventListener("keydown", onKeydown);
     if (closeTimer !== undefined) window.clearTimeout(closeTimer);
     unlockScroll();
 });
@@ -224,7 +231,16 @@ watch(titleText, text => {
 // ── Keyboard ───────────────────────────────────────────────────────────────
 const FOCUSABLE = "a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex='-1'])";
 
+/**
+ * On the document, not the panel: a control that disappears under the keyboard
+ * («Rediger» once the form is open, «Avbryt» once it closes) leaves focus on
+ * the body, and Esc and Tab must still work then. A key in another layer over
+ * the drawer (a confirm dialog of the record's own) is that layer's.
+ */
 function onKeydown (event: KeyboardEvent): void {
+    const target = event.target;
+    const lost = target === document.body || target === document.documentElement;
+    if (!lost && !(target instanceof Node && panel.value?.contains(target))) return;
     if (event.key === "Escape") {
         // A control inside that used Esc itself (a select's list, a menu) keeps it.
         if (event.defaultPrevented) return;
@@ -249,7 +265,10 @@ function trapFocus (event: KeyboardEvent): void {
         return;
     }
     const active = document.activeElement;
-    if (event.shiftKey && (active === first || active === root)) {
+    if (active === document.body || active === document.documentElement) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+    } else if (event.shiftKey && (active === first || active === root)) {
         event.preventDefault();
         last.focus();
     } else if (!event.shiftKey && active === last) {
@@ -290,7 +309,6 @@ const stepClass = "size-9! rounded-control! text-text-2!";
         role="dialog"
         :style="panelStyle"
         tabindex="-1"
-        @keydown="onKeydown"
       >
         <div
           class="flex min-h-14 shrink-0 items-center gap-1 border-b bg-(--detail-surface) px-3 transition-[border-color] duration-200 motion-reduce:transition-none"
