@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, ref, watch } from "vue";
+import { computed, nextTick, onBeforeUnmount, ref, useId, useSlots, watch } from "vue";
+import { useMediaQuery } from "../composables/useIsMobile";
 import { useUiLabels } from "../labels";
 
 const props = withDefaults(defineProps<{
@@ -37,6 +38,15 @@ const emit = defineEmits<{
 }>();
 
 const panel = ref<HTMLElement | null>(null);
+const slots = useSlots();
+/** The dialog is named by its title, whether the prop or the #title slot drew it. */
+const titleId = useId();
+const titled = computed(() => Boolean(props.title || slots.title));
+
+// With reduced motion the sheet fades in place instead of sliding up.
+const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
+/** How long the exit takes, so the sheet unmounts once it is out of sight. */
+const exitMs = computed(() => (reducedMotion.value ? 160 : 360));
 // `mounted` keeps the teleported DOM in the tree for the exit transition; the
 // `entered` flag drives the slide/fade so it animates on the frame after mount.
 const mounted = ref(props.modelValue);
@@ -53,12 +63,29 @@ let scrollLockY = 0;
 // `dragging` is a plain let; `draggingRef` is its reactive mirror for templates.
 const draggingRef = ref(false);
 
-const panelStyle = computed(() => ({
-    maxHeight: props.maxHeight,
-    transform: entered.value
-        ? `translateY(${dragOffset.value}px)`
-        : "translateY(101%)"
-}));
+const panelStyle = computed(() => {
+    const following = `translateY(${dragOffset.value}px)`;
+    if (reducedMotion.value) {
+        return {
+            maxHeight: props.maxHeight,
+            transform: following,
+            opacity: entered.value ? 1 : 0,
+            transition: draggingRef.value ? "none" : "opacity 160ms ease, transform 160ms ease"
+        };
+    }
+    return {
+        maxHeight: props.maxHeight,
+        transform: entered.value ? following : "translateY(101%)",
+        transition: draggingRef.value
+            ? "none"
+            : settling.value
+                ? "transform 240ms var(--ease-out)"
+                : "transform 360ms var(--ease-drawer)"
+    };
+});
+
+/** The pending unmount after a close: a sheet reopened before it fires keeps its DOM. */
+let closeTimer: number | undefined;
 
 // Whether this sheet took the page's scroll lock. A sheet opened over another
 // (a picker from a form sheet) finds the page already locked: locking again
@@ -93,6 +120,17 @@ function focusInitial () {
 }
 
 async function onOpen () {
+    // Reopened within the exit: cancel the unmount the close scheduled, or it
+    // would tear the open sheet down, unlock the page and emit `close`.
+    if (closeTimer !== undefined) {
+        window.clearTimeout(closeTimer);
+        closeTimer = undefined;
+        if (mounted.value) {
+            entered.value = true;
+            emit("open");
+            return;
+        }
+    }
     settling.value = false;
     lastFocused = (document.activeElement as HTMLElement) ?? null;
     mounted.value = true;
@@ -109,13 +147,14 @@ async function onOpen () {
 function onClose () {
     entered.value = false;
     // Wait out the exit transition before unmounting + restoring focus.
-    window.setTimeout(() => {
+    closeTimer = window.setTimeout(() => {
+        closeTimer = undefined;
         mounted.value = false;
         dragOffset.value = 0;
         unlockBodyScroll();
         lastFocused?.focus?.();
         emit("close");
-    }, 360);
+    }, exitMs.value);
 }
 
 watch(() => props.modelValue, value => {
@@ -225,6 +264,7 @@ function onHandlePointerUp () {
 }
 
 onBeforeUnmount(() => {
+    if (closeTimer !== undefined) window.clearTimeout(closeTimer);
     if (mounted.value) unlockBodyScroll();
 });
 
@@ -241,7 +281,7 @@ const uiLabels = useUiLabels();
     >
       <!-- Scrim -->
       <div
-        class="absolute inset-0 bg-[rgba(20,28,36,0.42)] transition-opacity duration-[280ms] ease-out"
+        class="absolute inset-0 bg-scrim transition-opacity duration-[280ms] ease-out motion-reduce:duration-150"
         :class="entered ? 'opacity-100' : 'opacity-0'"
         @click="onScrimClick"
       />
@@ -249,15 +289,11 @@ const uiLabels = useUiLabels();
       <!-- Panel -->
       <div
         ref="panel"
-        :aria-label="title"
+        :aria-labelledby="titled ? titleId : undefined"
         aria-modal="true"
-        class="absolute inset-x-0 bottom-0 flex flex-col rounded-t-sheet bg-paper shadow-[0_-10px_40px_rgba(20,28,36,0.22)] outline-none"
+        class="absolute inset-x-0 bottom-0 flex flex-col rounded-t-sheet bg-paper shadow-sheet outline-none"
         role="dialog"
-        :style="[panelStyle, { transition: draggingRef
-          ? 'none'
-          : settling
-            ? 'transform 240ms var(--ease-out)'
-            : 'transform 360ms var(--ease-drawer)' }]"
+        :style="panelStyle"
         tabindex="-1"
       >
         <!-- Grab handle -->
@@ -280,11 +316,16 @@ const uiLabels = useUiLabels();
           v-if="title || $slots.title"
           class="flex shrink-0 items-center justify-between gap-3 px-4 pb-2"
         >
-          <slot name="title">
-            <h2 class="font-display text-h3 text-text">
-              {{ title }}
-            </h2>
-          </slot>
+          <div
+            :id="titleId"
+            class="min-w-0"
+          >
+            <slot name="title">
+              <h2 class="font-display text-h3 text-text">
+                {{ title }}
+              </h2>
+            </slot>
+          </div>
           <!-- Deliberately bare: dismissing is not the reason anyone opened the
                sheet, and the grab handle and scrim already close it. No fill,
                no border — the glyph darkens on hover and `tap-target` gives it
@@ -295,7 +336,10 @@ const uiLabels = useUiLabels();
             type="button"
             @click="requestClose"
           >
-            <i class="pi pi-times text-sm" />
+            <i
+              aria-hidden="true"
+              class="pi pi-times text-sm"
+            />
           </button>
         </div>
 

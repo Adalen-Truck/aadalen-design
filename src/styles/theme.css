@@ -141,6 +141,9 @@
   /* Brand red — LOGO ONLY. Never buttons / links / accents. */
   --color-brand-red: oklch(0.5982 0.2265 28.99);      /* #e8261d */
 
+  /* The scrim behind a bottom sheet or a dialog: the ink, 42%. `bg-scrim`. */
+  --color-scrim: rgba(20, 28, 36, 0.42);
+
   /* Status colors — exposed as `status-ok-fg`, `status-ok-bg`, etc.
      Used by OpenVue Tag severity overrides + the occasional ad-hoc badge.
      Each pair shares a hue; -fg is the dark foreground, -bg the pale tint.
@@ -241,10 +244,13 @@
   /* ── Shadows ──────────────────────────────────────────────────────────────
      `shadow-card`  — quiet content surfaces.
      `shadow-hero`  — raised / featured surfaces and detail-page heroes.
-     `shadow-glass` — floating chrome (sticky bars, popovers) over content. */
+     `shadow-glass` — floating chrome (sticky bars, popovers) over content.
+     `shadow-sheet` — a bottom sheet over the page. */
   --shadow-card: 0 1px 2px rgba(20, 30, 40, 0.05);
   --shadow-hero: 0 2px 4px rgba(20, 30, 40, 0.06), 0 18px 48px -20px rgba(20, 30, 40, 0.28);
   --shadow-glass: 0 -1px 0 rgba(20, 30, 40, 0.04), 0 -10px 30px -16px rgba(20, 30, 40, 0.22);
+  /* `shadow-sheet` — a bottom sheet over the page, casting upward. */
+  --shadow-sheet: 0 -10px 40px rgba(20, 28, 36, 0.22);
 
   /* ── Motion ───────────────────────────────────────────────────────────────
      Three curves. Declared here so Tailwind emits `ease-out`, `ease-in-out`
