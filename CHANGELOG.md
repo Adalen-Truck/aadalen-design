@@ -11,6 +11,9 @@ links because of these.
   button, a checkbox or a field inside a row with `on-row-click` opened the
   row as well; now it is only that control's. A click that ends a text
   selection opens nothing, so a reader can copy from a row.
+  An element marked `data-row-control` counts as a control too: wrap a
+  selection checkbox in one that fills its cell, so a click beside the box
+  doesn't open the row.
 - **`row-to`**: where a row leads, for a row that opens a page. Its open
   control is then a real link («Åpne …»), so ctrl-, cmd- and middle-click
   open the record in a new tab, and a click anywhere else on the row

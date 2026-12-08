@@ -66,7 +66,7 @@ import { DataTable, createDataTableColumnHelper, type DataTableColumnDef } from 
 | `rows` (or `use-live-query`) | The rows, in reading order |
 | `columns` | TanStack column definitions, built with `createDataTableColumnHelper<Row>()` |
 | `on-row-click` | Opens a row: a click anywhere on it, or its open button (the last cell) from the keyboard. The row stays a table row, so a screen reader reads its cells under their headings |
-| `row-to` | Where a row leads, for a row that opens a page: the open control is then a real link (ctrl-, cmd- and middle-click open a new tab) and a click elsewhere on the row navigates there. A click on the row's own links, buttons, checkboxes or fields is theirs, never the row's, and a click that ends a text selection opens nothing |
+| `row-to` | Where a row leads, for a row that opens a page: the open control is then a real link (ctrl-, cmd- and middle-click open a new tab) and a click elsewhere on the row navigates there. A click on the row's own links, buttons, checkboxes or fields is theirs, never the row's, and a click that ends a text selection opens nothing. To give a control the whole cell (a selection checkbox, so a click beside it doesn't open the row), wrap it in an element with `data-row-control` that fills the cell |
 | `row-label` | What a row is called, for its open button's name («Åpne Ola Nordmann»); the first column's text when omitted |
 | `search-keys`, `search-placeholder`, `hide-search` | The search: word by word over those fields (all fields when omitted) |
 | `count-label` | «7 maskiner», before the search box |
