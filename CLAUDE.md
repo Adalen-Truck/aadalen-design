@@ -47,6 +47,13 @@ that the change affects.
   domain types. Words the kit says itself go through `UI_LABELS`
   (`src/labels.ts`); everything else comes in as props or slots. What only
   one app needs stays in that app.
+- **Three layers: the look, the parts, the patterns** (README, *What goes
+  where*). Wrap an OpenVue part only to add behaviour or a rule, never to
+  restyle or rename it. `primitives.js` is the list of OpenVue parts apps
+  import themselves: an app that starts using one adds it there in the same
+  unit of work as its section on the site (`test/primitives.spec.ts` fails
+  otherwise), or the kit replaces it. Apps check their imports against it
+  with `@drwade/eslint-config/primitives`.
 - **Design tokens, never palette scales.** Components use the semantic tokens
   from `src/styles/theme.css` (`text-text-3`, `bg-accent-soft`,
   `bg-status-ok-bg` …). Lint rejects raw Tailwind palette classes in script

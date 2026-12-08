@@ -14,6 +14,15 @@ import ControlsMessages from "./demos/ControlsMessages.vue";
 import ControlsTabs from "./demos/ControlsTabs.vue";
 import ControlsPopover from "./demos/ControlsPopover.vue";
 import ControlsDialog from "./demos/ControlsDialog.vue";
+import ControlsButtonGroup from "./demos/ControlsButtonGroup.vue";
+import ControlsPassword from "./demos/ControlsPassword.vue";
+import ControlsIconField from "./demos/ControlsIconField.vue";
+import ControlsAutoComplete from "./demos/ControlsAutoComplete.vue";
+import ControlsListbox from "./demos/ControlsListbox.vue";
+import ControlsSelectButton from "./demos/ControlsSelectButton.vue";
+import ControlsBadges from "./demos/ControlsBadges.vue";
+import ControlsMenu from "./demos/ControlsMenu.vue";
+import ControlsDrawer from "./demos/ControlsDrawer.vue";
 </script>
 
 The everyday parts of every app: buttons, text fields, pickers, tags. They
@@ -46,6 +55,12 @@ The kit does not wrap these parts. An app imports them from OpenVue
 Ådalen's look. OpenVue is the MIT fork of PrimeVue 4.5.5, so the
 [PrimeVue 4 documentation](https://v4.primevue.org/) is the full API of
 everything on this page.
+
+This page and [Tables, photos and progress](./display.html) are the whole
+list: an OpenVue component that is on neither is not used yet, and
+`primitives.js` in the kit says which ones are replaced by a kit component
+instead. The import check that enforces it is step 8 of
+[Getting started](./install.html#_8-turn-on-the-import-check).
 
 ```ts
 import { LisaPreset, lisaThemeOptions } from "@aadalen/ui/preset";
@@ -117,6 +132,39 @@ A text button is petrol, `secondary` too; only `danger` turns it red.
 
 :::
 
+## ButtonGroup
+
+<Demo surface="paper">
+  <ControlsButtonGroup />
+</Demo>
+
+A few buttons that each do something different with the same thing, side by
+side as one block.
+
+**When to use**
+- Several actions on one document or record: «Skriv ut», «Last ned PDF»,
+  «Send på e-post».
+
+**Rules**
+- Each button does something. To pick one of a few options, use
+  [SelectButton](#selectbutton).
+- Every button in a group has the same look, grey or outlined.
+- At most four. More go behind a [Menu](#menu).
+
+::: details For developers
+
+```ts
+import ButtonGroup from "openvue/buttongroup";
+```
+
+Wrap the `Button`s, and give the group `role="group"` and an `aria-label`
+that says what its buttons act on.
+[PrimeVue: Button, group](https://v4.primevue.org/button/#group).
+
+<<< ./demos/ControlsButtonGroup.vue
+
+:::
+
 ## Text and number fields
 
 <Demo surface="paper">
@@ -157,6 +205,70 @@ import Textarea from "openvue/textarea";
 
 :::
 
+## Password
+
+<Demo surface="paper">
+  <ControlsPassword />
+</Demo>
+
+A field for a password, with an eye to show what was typed.
+
+**Rules**
+- On a sign-in form, no strength meter: the password already exists.
+- When a password is chosen, the rules for it are written under the field
+  before anyone types, not only after a wrong try.
+- Never stop the browser or a password manager from filling it in.
+
+::: details For developers
+
+```ts
+import Password from "openvue/password";
+```
+
+| Prop | What it does |
+| --- | --- |
+| `toggle-mask` | The eye that shows the password |
+| `:feedback="false"` | No strength meter: always on sign-in |
+| `input-id` | The field's id, for its `<label for>` |
+| `autocomplete` | `current-password` to sign in, `new-password` to choose one |
+
+[PrimeVue: Password](https://v4.primevue.org/password/).
+
+<<< ./demos/ControlsPassword.vue
+
+:::
+
+## IconField
+
+<Demo surface="paper">
+  <ControlsIconField />
+</Demo>
+
+A text field with an icon inside it, such as the magnifying glass of a
+search.
+
+**Rules**
+- The icon says what the field is for; it is never the only thing that
+  says it. The field still has its label.
+- The search above a list is the [List toolbar](../components/filters.html#list-toolbar)'s;
+  use this for a search of its own, in a dialog or a form.
+
+::: details For developers
+
+```ts
+import IconField from "openvue/iconfield";
+import InputIcon from "openvue/inputicon";
+```
+
+`IconField` wraps an `InputText` (or another field); `InputIcon` before the
+field puts the icon on the left, after it on the right. The icon is a
+PrimeIcons class on `InputIcon`.
+[PrimeVue: IconField](https://v4.primevue.org/iconfield/).
+
+<<< ./demos/ControlsIconField.vue
+
+:::
+
 ## Select and DatePicker
 
 <Demo surface="paper">
@@ -194,6 +306,117 @@ the field's id as `input-id`.
 [DatePicker](https://v4.primevue.org/datepicker/).
 
 <<< ./demos/ControlsChoices.vue
+
+:::
+
+## AutoComplete
+
+<Demo surface="paper">
+  <ControlsAutoComplete />
+</Demo>
+
+A field that suggests as the reader types: a customer, a machine, a part
+out of thousands.
+
+**When to use**
+- Picking one out of more than can be scrolled through, usually found on the
+  server: «Kunde», «Varenummer».
+
+**Rules**
+- Under about ten options, use a Select.
+- A suggestion shows enough to tell two alike apart: the customer's town,
+  the machine's serial number.
+- Something chosen from the list is a choice, not free text: if nothing
+  matches, the field says so.
+
+::: details For developers
+
+```ts
+import AutoComplete from "openvue/autocomplete";
+```
+
+| Prop | What it does |
+| --- | --- |
+| `:suggestions` and `@complete` | The list to show, and the event that asks for it (`event.query`) |
+| `option-label` | The field of an object that is shown once chosen |
+| `:delay` | Waits this long after the last key before asking; 300 for the server |
+| `fluid`, `input-id` | Full width; the field's id for its label |
+| `#option` | One suggestion: the name, and a second line that tells it apart |
+
+[PrimeVue: AutoComplete](https://v4.primevue.org/autocomplete/).
+
+<<< ./demos/ControlsAutoComplete.vue
+
+:::
+
+## Listbox
+
+<Demo surface="paper">
+  <ControlsListbox />
+</Demo>
+
+A list that is always open, with its own search, to pick one in a dialog.
+
+**When to use**
+- Inside a dialog that exists to pick one thing: «Flytt til maskin».
+
+**Rules**
+- On a page or in a form, a Select or an AutoComplete takes less room.
+- The chosen one is pale petrol, like a chosen option in a Select.
+- Show a few rows and let the list scroll; never the whole register.
+
+::: details For developers
+
+```ts
+import Listbox from "openvue/listbox";
+```
+
+| Prop | What it does |
+| --- | --- |
+| `:options`, `option-label`, `option-value` | As on `Select` |
+| `filter` | The search above the list |
+| `list-style` | Its height: `max-height: 14rem` |
+| `aria-labelledby` | Its name, from the label above it |
+
+[PrimeVue: Listbox](https://v4.primevue.org/listbox/).
+
+<<< ./demos/ControlsListbox.vue
+
+:::
+
+## SelectButton
+
+<Demo surface="paper">
+  <ControlsSelectButton />
+</Demo>
+
+Two to four options side by side, one of them chosen: a choice in a form
+that the reader sees whole.
+
+**When to use**
+- A short choice that matters to the form: «Kan vente», «Denne uka»,
+  «Står stille»; «Signer her» or «Send til kunden».
+
+**Rules**
+- To filter a list, use [Filter chips](../components/filters.html#filter-chips).
+- Two to four short options. More go in a Select.
+- One is always chosen: the form starts with the usual one.
+
+::: details For developers
+
+```ts
+import SelectButton from "openvue/selectbutton";
+```
+
+| Prop | What it does |
+| --- | --- |
+| `:options`, `option-label`, `option-value` | As on `Select` |
+| `:allow-empty="false"` | Pressing the chosen option does not clear it: always |
+| `aria-labelledby` or `aria-label` | Its name: the group has no `<label>` |
+
+[PrimeVue: SelectButton](https://v4.primevue.org/selectbutton/).
+
+<<< ./demos/ControlsSelectButton.vue
 
 :::
 
@@ -266,6 +489,41 @@ import Tag from "openvue/tag";
 [PrimeVue: Tag](https://v4.primevue.org/tag/).
 
 <<< ./demos/ControlsTags.vue
+
+:::
+
+## Badge
+
+<Demo surface="paper">
+  <ControlsBadges />
+</Demo>
+
+A small round count beside a label, or on an icon: how many are waiting.
+
+**Rules**
+- A badge is a number. A word is a [Tag](#tag).
+- Grey for a plain count; the muted red only for what is overdue or needs
+  someone now.
+- No badge for zero.
+
+::: details For developers
+
+```ts
+import Badge from "openvue/badge";
+import OverlayBadge from "openvue/overlaybadge";
+```
+
+| Prop | What it does |
+| --- | --- |
+| `value` | The number |
+| `severity` | `secondary` for a count; `danger` for overdue |
+
+`OverlayBadge` wraps an icon button and sets the badge on its corner. The
+button's `aria-label` says the number too («Varsler, 4 nye»): the badge is
+not read out on its own.
+[PrimeVue: Badge](https://v4.primevue.org/badge/).
+
+<<< ./demos/ControlsBadges.vue
 
 :::
 
@@ -363,6 +621,42 @@ click so it sits by the button. Give the button `aria-haspopup="dialog"`.
 
 :::
 
+## Menu
+
+<Demo surface="paper">
+  <ControlsMenu />
+</Demo>
+
+A short list of actions that opens from a button. Press «Mer».
+
+**When to use**
+- The less used actions on a record or a row, behind one button.
+
+**Rules**
+- Each item is an action, named for what it does.
+- On a phone, a record's extra actions are the round
+  [More actions](../components/mobile.html#more-actions) button instead.
+
+::: details For developers
+
+```ts
+import Menu from "openvue/menu";
+import type { MenuItem } from "openvue/menuitem";
+```
+
+| Prop | What it does |
+| --- | --- |
+| `:model` | The items: `{ label, icon, command }` |
+| `popup` | Opens from a button, with `menu.value?.toggle($event)` |
+| `id` | For the button's `aria-controls` |
+
+Give the button `aria-haspopup="true"` and `aria-controls` with the menu's id.
+[PrimeVue: Menu](https://v4.primevue.org/menu/).
+
+<<< ./demos/ControlsMenu.vue
+
+:::
+
 ## Dialog
 
 <Demo>
@@ -396,5 +690,45 @@ The actions go in `#footer`.
 [PrimeVue: Dialog](https://v4.primevue.org/dialog/).
 
 <<< ./demos/ControlsDialog.vue
+
+:::
+
+## Drawer
+
+<Demo>
+  <ControlsDrawer />
+</Demo>
+
+A panel that slides in from the right edge with the details of one thing,
+over the page the reader stays on. Press the button.
+
+**When to use**
+- Looking at one item of a list or a calendar without leaving it: a service
+  job, a product.
+
+**Rules**
+- From the right, and as wide as it needs to be, up to half the screen.
+  On a phone it fills the screen.
+- A drawer shows; a short task, such as a form, is a [Dialog](#dialog).
+- A choice at the bottom of a phone's screen is a
+  [Bottom sheet](../components/mobile.html#bottom-sheet).
+
+::: details For developers
+
+```ts
+import Drawer from "openvue/drawer";
+```
+
+| Prop | What it does |
+| --- | --- |
+| `v-model:visible` | Open or closed |
+| `position` | `right`; `full` for a reader that fills the screen |
+| `header` | The title |
+| `block-scroll` | The page behind does not scroll: always |
+| `class` | The width: `w-full md:w-[28rem]` |
+
+[PrimeVue: Drawer](https://v4.primevue.org/drawer/).
+
+<<< ./demos/ControlsDrawer.vue
 
 :::

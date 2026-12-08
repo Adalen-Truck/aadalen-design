@@ -85,6 +85,8 @@ export {
     notifyInfo
 } from "./notifications";
 
+export { ConfirmHost, clearConfirms, confirmAction, type ConfirmRequest } from "./confirm";
+
 export { useIsMobile, useMediaQuery } from "./composables/useIsMobile";
 export { useKeyboardOpen } from "./composables/useKeyboardOpen";
 export { useDetailChrome } from "./composables/useDetailChrome";

@@ -8,6 +8,7 @@ import FormFieldAnatomy from "./demos/FormFieldAnatomy.vue";
 import FormServiceOrder from "./demos/FormServiceOrder.vue";
 import FormDialog from "./demos/FormDialog.vue";
 import FormConfirm from "./demos/FormConfirm.vue";
+import FormConfirmAction from "./demos/FormConfirmAction.vue";
 </script>
 
 | The form has to… | Use |
@@ -218,5 +219,58 @@ The default slot is the body. The page owns the action: on `@confirm` it sets
 back as `error`. Below 760px wide it is a bottom sheet (`theme.css`).
 
 <<< ./demos/FormConfirm.vue
+
+:::
+
+## Asking from code
+
+<Demo>
+  <FormConfirmAction />
+</Demo>
+
+The same question, asked from a button's code instead of drawn on the page.
+It looks and behaves exactly like the ConfirmDialog above. Press the button:
+the first delete fails, and the dialog stays open with the reason.
+
+**When to use**
+- The question is all the dialog holds: a heading, a sentence, the action.
+- With a list, a field or anything else in the body, draw the ConfirmDialog
+  on the page instead.
+
+**Rules**
+- The same as for ConfirmDialog: the heading asks, the button names the
+  action, red only for destroying something.
+
+::: details For developers
+
+```ts
+import { confirmAction } from "@aadalen/ui";
+
+const deleted = await confirmAction({
+    header: "Slett serviceordre 40213?",
+    message: "Ordren og timene som er ført på den slettes. Det kan ikke angres.",
+    confirmLabel: "Slett",
+    danger: true,
+    action: () => deleteOrder.mutateAsync(id)
+});
+```
+
+The app mounts `ConfirmHost` once, beside `NotificationsHost`. It shows one
+question at a time, in order.
+
+| Option | What it does |
+| --- | --- |
+| `header`, `message` | The question, and what will happen |
+| `confirmLabel`, `cancelLabel`, `danger` | As on ConfirmDialog |
+| `action` | Runs on the button: it spins while the promise runs, the dialog closes when it resolves, and a rejection shows in the dialog, which stays open |
+
+It resolves `true` once confirmed (and the action has worked), `false` when
+cancelled. `ConfirmHost`'s `describe-error` turns a failure into the
+sentence shown, in the app's words; by default it shows the error's message.
+`clearConfirms()` answers every waiting question `false`, for signing out
+and for tests. It replaces OpenVue's `useConfirm()`, which an app no longer
+imports.
+
+<<< ./demos/FormConfirmAction.vue
 
 :::

@@ -21,6 +21,7 @@ export const NAV: SidebarMenuItem[] = [
     { label: "All components", route: "/components/index.html", icon: "pi pi-objects-column" },
     { label: "Tokens", route: "/foundations/tokens.html", icon: "pi pi-sliders-h" },
     { label: "Buttons and fields", route: "/foundations/controls.html", icon: "pi pi-check-square" },
+    { label: "Tables, photos and progress", route: "/foundations/display.html", icon: "pi pi-images" },
     {
         label: "Components",
         icon: "pi pi-box",
