@@ -393,6 +393,26 @@ header.sticky h1 {
     padding-block: calc((var(--toolbar-control-height) - 1.5rem - 2px) / 2);
   }
 }
+
+/* A page's actions are one size everywhere (0.10.0): the header of a list or
+   flow page (PageLayout) and the side column or title row of a record page
+   (DetailPageLayout) draw every button at the form size, `--control-height`,
+   whatever `size` the page gave it. The portal's pages passed `small` on some
+   and not on others, so «Ny kontakt» and «Ny bruker» were 31 and 35px. Above a
+   phone only: there the actions are icons in the nav bar. Specific enough
+   (two attributes' worth) to beat an app's own per-theme button sizes. */
+@media (min-width: 761px) {
+  [data-page-actions] .p-button.p-button:not(.p-button-icon-only, .p-button-link) {
+    padding-block: var(--button-padding-y);
+    font-size: 0.9375rem;
+  }
+  [data-page-actions] .p-button.p-button:not(.p-button-icon-only, .p-button-link, .p-button-text) {
+    padding-inline: 1rem;
+  }
+  [data-page-actions] .p-button.p-button:not(.p-button-icon-only, .p-button-link) .p-button-label {
+    line-height: 1.5rem;
+  }
+}
 @media (max-width: 760px) {
   :root {
     --control-padding-y: 0.625rem;  /* 46px */

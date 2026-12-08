@@ -339,6 +339,7 @@ defineExpose({ focusSearch });
         <div
           v-if="$slots.actions"
           class="flex flex-wrap gap-2"
+          data-page-actions
         >
           <slot name="actions" />
         </div>

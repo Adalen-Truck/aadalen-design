@@ -89,7 +89,7 @@ export type { SidebarMenuItem } from "./types/sidebar-menu";
 export type { DataTableViewMode } from "./types/data-table";
 export type { TabItem } from "./types/bottom-tab";
 export type { DetailCrumb, DetailStatusTone, DetailTrackerStep } from "./types/detail";
-export { GLANCE_ICON_CLASS, type DetailGlanceTone } from "./components/detail/glance-tone";
+export { GLANCE_ICON_CLASS, type DetailGlanceTone, type DetailGlanceVariant } from "./components/detail/glance-tone";
 export type { ListRowFigureWidth } from "./components/list/list-row";
 export type { StatusBadgeMark, StatusBadgeSize } from "./components/detail/status-badge";
 export type { DataTableFilter, DataTableFilterOption, DataTableActiveFilter } from "./components/data-table-filters";

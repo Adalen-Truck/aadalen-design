@@ -1,3 +1,4 @@
+import type { InjectionKey } from "vue";
 import type { DetailStatusTone } from "../../types/detail";
 
 /** A key figure's tone: a status, or the accent for one that only counts. */
@@ -15,4 +16,24 @@ export const GLANCE_ICON_CLASS: Record<DetailGlanceTone, string> = {
     danger: "text-status-danger-fg",
     info: "text-status-info-fg",
     neutral: "text-text-3"
+};
+
+/** How a DetailGlance draws its items: a hairline strip, or one card each. */
+export type DetailGlanceVariant = "strip" | "cards";
+export const DETAIL_GLANCE_VARIANT: InjectionKey<DetailGlanceVariant> = Symbol("DetailGlanceVariant");
+/** An item outside a DetailGlance draws as the strip's. */
+export const DETAIL_GLANCE_CARD_FALLBACK: DetailGlanceVariant = "strip";
+
+/**
+ * A key-figure card's surface (`variant="cards"`), as TryggJobb's summary
+ * cards: a figure with a status tone is tinted and its label and figure take
+ * the tone's text colour; a neutral or accent one is a plain card.
+ */
+export const GLANCE_CARD_CLASS: Record<DetailGlanceTone, string> = {
+    accent: "bg-paper border-border",
+    ok: "bg-status-ok-bg border-status-ok-bg text-status-ok-fg",
+    warn: "bg-status-warn-bg border-status-warn-bg text-status-warn-fg",
+    danger: "bg-status-danger-bg border-status-danger-bg text-status-danger-fg",
+    info: "bg-status-info-bg border-status-info-bg text-status-info-fg",
+    neutral: "bg-paper border-border"
 };
