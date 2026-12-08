@@ -143,8 +143,7 @@ const LisaPreset = definePreset(Aura, {
                 // The light end of the neutral ramp is bridged to the ÅDALEN surface
                 // tokens so generic component backgrounds/borders/hovers re-theme from
                 // theme.css: 0 = raised content, 50 = page, 100 = sunken well, 200 =
-                // border. The darker steps (400+) stay the neutral ramp — they drive
-                // dark-mode text/inverse, which this app's light shell doesn't surface.
+                // border. The darker steps (400+) stay the neutral ramp.
                 // Field edges. Aura's light scheme sets them to {surface.300}, which
                 // the bridge below makes --color-border-2: the LIGHTEST border token,
                 // about 1.1:1 against the field's own white fill, so every input,
@@ -167,38 +166,6 @@ const LisaPreset = definePreset(Aura, {
                     500: "var(--color-text-3)",
                     600: "var(--color-text-2)",
                     700: "var(--color-text)",
-                    800: "hsl(28, 3%, 16%)",
-                    900: "hsl(28, 3%, 10%)",
-                    950: "hsl(28, 3%, 5%)"
-                },
-            },
-            dark: {
-                // Dark mode is dormant (the app runs the light shell); these bridge
-                // to the accent tokens so nothing references the raw primary scale.
-                // accent-soft is the lightest accent — the most legible on a dark bg —
-                // and accent-ink the darkest, for text sitting on the accent fill.
-                primary: {
-                    color: "var(--color-accent-soft)",
-                    inverseColor: "var(--color-accent-ink)",
-                    hoverColor: "var(--color-accent-soft)",
-                    activeColor: "var(--color-accent-soft)",
-                },
-                highlight: {
-                    background: "rgba(89, 148, 166, 0.18)",
-                    focusBackground: "rgba(89, 148, 166, 0.28)",
-                    color: "rgba(255,255,255,.87)",
-                    focusColor: "rgba(255,255,255,.87)",
-                },
-                surface: {
-                    0: "#ffffff",
-                    50: "hsl(28, 3%, 97%)",
-                    100: "hsl(28, 3%, 93%)",
-                    200: "hsl(28, 3%, 87%)",
-                    300: "hsl(28, 3%, 79%)",
-                    400: "hsl(28, 3%, 63%)",
-                    500: "hsl(28, 3%, 47%)",
-                    600: "hsl(28, 3%, 35%)",
-                    700: "hsl(28, 3%, 25%)",
                     800: "hsl(28, 3%, 16%)",
                     900: "hsl(28, 3%, 10%)",
                     950: "hsl(28, 3%, 5%)"
@@ -491,10 +458,12 @@ export default LisaPreset;
  * OpenVue's theme options, passed with the preset:
  * `app.use(OpenVue, { theme: { preset: LisaPreset, options: lisaThemeOptions } })`.
  *
- * - **Light only.** The preset has no dark palette that fits the kit's surfaces. Without a
- *   `darkModeSelector`, OpenVue follows the system's dark mode and every field, checkbox and
- *   divider turns dark on a light page (TryggJobb's sign-in, 2026-12-07). The selector names a
- *   class no app sets.
+ * - **Light only.** The kit has no dark palette (0.14.0 removed a dormant one that mapped the
+ *   lightest surface to white). Without a `darkModeSelector`, OpenVue follows the system's dark
+ *   mode and every field, checkbox and divider turns dark on a light page (TryggJobb's sign-in,
+ *   2026-12-07). The selector names a class no app sets. theme.css declares
+ *   `color-scheme: light` and the head `only light`, so the browser draws its own controls and
+ *   scrollbars light and does not darken the page on its own (Chrome's auto dark theme).
  * - **One cascade layer**, `openvue`, between Tailwind's base and its utilities: a component
  *   keeps its own look over the base styles, and a utility class on it still applies. The app's
  *   stylesheet declares the order first: `@layer theme, base, openvue, components, utilities;`.

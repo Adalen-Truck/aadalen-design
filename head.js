@@ -106,6 +106,9 @@ export function headTags (id, { base = "/", themeColors = {}, openGraph = true, 
     const light = themeColors.light ?? registry.themeColor;
     const tags = [
         ["meta", { name: "description", content: app.description }],
+        // Light only unless the app has a dark scheme of its own: without it a
+        // browser's automatic dark theme recolours the page.
+        ["meta", { name: "color-scheme", content: themeColors.dark ? "light dark" : "only light" }],
         ...(themeColors.dark
             ? [
                 ["meta", { name: "theme-color", content: light, media: "(prefers-color-scheme: light)" }],

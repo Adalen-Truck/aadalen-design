@@ -360,6 +360,13 @@
 }
 
 /* ─── Base ──────────────────────────────────────────────────────────────── */
+/* The apps are light only (no dark palette yet): the browser's own controls,
+   scrollbars and autofill are drawn light too. The head adds
+   `<meta name="color-scheme" content="only light">` so a browser's automatic
+   dark theme (Chrome on Android, Samsung Internet) leaves the page alone. */
+:root {
+  color-scheme: light;
+}
 html,
 body {
   background-color: var(--color-canvas);
