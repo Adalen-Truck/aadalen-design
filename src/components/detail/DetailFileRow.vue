@@ -76,7 +76,7 @@ watch(() => props.thumbnail, () => {
         v-else
         aria-hidden="true"
         class="grid h-9 w-8 place-items-center rounded-control border border-border bg-paper text-[9px] font-semibold tracking-[0.04em]"
-        :class="isImage ? 'text-accent' : 'text-status-danger-mark'"
+        :class="isImage ? 'text-accent' : 'text-status-danger-fg'"
       >{{ label }}</span>
       <!-- With an action, the text stops short of it: the action sits over the
            row (below), and a long name would otherwise run underneath. -->

@@ -274,10 +274,13 @@
      `shadow-card`  — quiet content surfaces.
      `shadow-hero`  — raised / featured surfaces and detail-page heroes.
      `shadow-glass` — floating chrome (sticky bars, popovers) over content.
+     `shadow-float` — a button floating over the page.
      `shadow-sheet` — a bottom sheet over the page. */
   --shadow-card: 0 1px 2px rgba(20, 30, 40, 0.05);
   --shadow-hero: 0 2px 4px rgba(20, 30, 40, 0.06), 0 18px 48px -20px rgba(20, 30, 40, 0.28);
   --shadow-glass: 0 -1px 0 rgba(20, 30, 40, 0.04), 0 -10px 30px -16px rgba(20, 30, 40, 0.22);
+  /* `shadow-float` — a button floating over the page (MobilePrimaryAction). */
+  --shadow-float: 0 6px 16px rgb(10 30 40 / 0.28);
   /* `shadow-sheet` — a bottom sheet over the page, casting upward. */
   --shadow-sheet: 0 -10px 40px rgba(20, 28, 36, 0.22);
 
@@ -315,9 +318,6 @@
   --gradient-accent: linear-gradient(180deg, color-mix(in oklab, var(--color-accent) 6%, var(--color-paper)), var(--color-paper));
   /* Radial accent glow used inside hero surfaces (was inline on the mobile hero). */
   --glow-accent: radial-gradient(circle, color-mix(in oklab, var(--color-accent) 60%, transparent), transparent 70%);
-  /* Frosted-glass fill + blur for floating chrome (was inline on BottomTabBar). */
-  --glass-fill: rgba(255, 255, 255, 0.75);
-  --glass-blur: blur(14px) saturate(180%);
 
   /* ── Bottom chrome: one surface ────────────────────────────────────────
      The three things fixed to the bottom of a phone screen — the tab dock
@@ -650,8 +650,8 @@ body {
 
 /* ─── Surface tiers ─────────────────────────────────────────────────────────
    An intentional, shared vocabulary of card surfaces so heavy card usage stays
-   coherent instead of monotonous. Consumed via the <SurfaceCard> component
-   (@aadalen/ui) or applied directly as utility classes.
+   coherent instead of monotonous. Applied as classes; the kit has no card
+   component of its own (OpenVue's Card takes surface-quiet).
 
    surface-quiet  — default content card. Quiet border + soft shadow.
    surface-raised — featured/primary card. Top-light sheen + deeper shadow.

@@ -295,7 +295,6 @@ const uiLabels = useUiLabels();
                     :key="child.label"
                   >
                     <RouterLink
-                      v-ripple
                       class="relative flex items-center gap-3 rounded-control pl-3 pr-3 py-2 text-sm font-normal transition"
                       :class="linkClass(child)"
                       :to="linkTo(child)"
@@ -324,7 +323,6 @@ const uiLabels = useUiLabels();
             </template>
             <RouterLink
               v-else-if="item.route"
-              v-ripple
               class="relative flex items-center gap-3 rounded-control pl-3 pr-3 py-2 text-sm font-normal transition"
               :class="linkClass(item)"
               :to="linkTo(item)"
@@ -349,7 +347,6 @@ const uiLabels = useUiLabels();
             </RouterLink>
             <a
               v-else
-              v-ripple
               class="flex items-center gap-3 rounded-control px-3 py-2 text-sm font-normal transition"
               :class="props.mode === 'white'
                 ? 'text-text-2 hover:bg-accent-soft hover:text-accent-ink'

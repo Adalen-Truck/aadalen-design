@@ -119,6 +119,8 @@ Three shadows, one per height.
 | `shadow-card` | Quiet content surfaces |
 | `shadow-hero` | Raised or featured surfaces, a record page's hero |
 | `shadow-glass` | Floating chrome over content; casts upward |
+| `shadow-float` | A button floating over the page, the phone's «add one» |
+| `shadow-sheet` | A bottom sheet over the page; casts upward |
 
 The three bars fixed to a phone's bottom edge share one surface:
 `--bottom-bar-fill`, `--bottom-bar-blur`, `--bottom-bar-border` and
