@@ -130,8 +130,11 @@
                        field on a paper card is an empty box whose ONLY affordance
                        is its outline, so it needs more edge than a static divider.
        border        — card outlines and section dividers.
-       border-2      — internal hairlines (table rows), deliberately near-invisible. */
-  --color-border-strong: oklch(0.78 0.008 250);
+       border-2      — internal hairlines (table rows), deliberately near-invisible.
+     border-strong holds WCAG 1.4.11's 3:1 for a control's edge: 3.2:1 on paper,
+     3.1:1 on canvas (test/contrast.spec.ts). It was 0.78 (#b4b8bc, 2.0:1), and
+     an empty field all but vanished on a white card. */
+  --color-border-strong: oklch(0.65 0.008 250);       /* #8c9094 */
   --color-border: oklch(0.915 0.004 250);
   --color-border-2: oklch(0.95 0.003 180);
 
