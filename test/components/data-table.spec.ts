@@ -1,5 +1,7 @@
 // @vitest-environment happy-dom
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { h } from "vue";
+import { createMemoryHistory, createRouter } from "vue-router";
 
 import DataTable from "../../src/components/DataTable.vue";
 import { createDataTableColumnHelper, type DataTableColumnDef } from "../../src/components/data-table-columns";
@@ -34,6 +36,41 @@ describe("DataTable rows", () => {
         expect(onRowClick).toHaveBeenCalledWith(rows[0]);
         await row.find("td").trigger("click");
         expect(onRowClick).toHaveBeenCalledTimes(2);
+    });
+
+    it("a click on a row's own button or link is that control's, not the row's", async () => {
+        const onRowClick = vi.fn();
+        const withButton = [
+            helper.accessor("name", { header: "Navn" }),
+            helper.display({ id: "act", header: "Handling", cell: () => h("button", { type: "button", class: "egen" }, "Rediger") })
+        ] as unknown as DataTableColumnDef<Row>[];
+        const table = mountKit(DataTable<Row>, { props: { rows, columns: withButton, onRowClick, rowKey: (row: Row) => row.id, hideSearch: true } });
+        await table.find("tbody tr.dt-row button.egen").trigger("click");
+        expect(onRowClick).not.toHaveBeenCalled();
+        await table.find("tbody tr.dt-row td").trigger("click");
+        expect(onRowClick).toHaveBeenCalledTimes(1);
+    });
+
+    it("with rowTo the open control is a real link, a row click navigates, and ctrl-click opens a new tab", async () => {
+        const router = createRouter({ history: createMemoryHistory(), routes: [{ path: "/", component: { render: () => null } }, { path: "/p/:id", component: { render: () => null } }] });
+        await router.push("/");
+        const open = vi.spyOn(window, "open").mockImplementation(() => null);
+        const table = mountKit(DataTable<Row>, {
+            props: { rows, columns, rowTo: (row: Row) => `/p/${row.id}`, rowKey: (row: Row) => row.id, hideSearch: true },
+            global: { plugins: [router] }
+        });
+        const link = table.find("tbody tr.dt-row a[data-row-open]");
+        expect(link.attributes("href")).toBe("/p/1");
+        expect(link.attributes("aria-label")).toBe("Open Ola Nordmann");
+
+        await table.find("tbody tr.dt-row td").trigger("click", { ctrlKey: true });
+        expect(open).toHaveBeenCalledWith("/p/1", "_blank", "noopener");
+        expect(router.currentRoute.value.path).toBe("/");
+
+        await table.find("tbody tr.dt-row td").trigger("click");
+        await new Promise(resolve => setTimeout(resolve));
+        expect(router.currentRoute.value.path).toBe("/p/1");
+        open.mockRestore();
     });
 
     it("a row that opens nothing has no open button", () => {

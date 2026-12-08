@@ -3,6 +3,23 @@
 Each version says what changed and what an app must do to take it.
 See *Releasing* in the README for what a major, minor or patch means.
 
+## 0.14.1 — 2026-12-08
+
+**Fix and one prop**, from TryggJobb, whose tables had to keep their own row
+links because of these.
+- **A clickable row leaves its own controls alone.** A click on a link, a
+  button, a checkbox or a field inside a row with `on-row-click` opened the
+  row as well; now it is only that control's. A click that ends a text
+  selection opens nothing, so a reader can copy from a row.
+- **`row-to`**: where a row leads, for a row that opens a page. Its open
+  control is then a real link («Åpne …»), so ctrl-, cmd- and middle-click
+  open the record in a new tab, and a click anywhere else on the row
+  navigates there.
+
+**To take it**: bump the tag. A row whose own button used `@click.stop` to
+avoid opening the row can drop it. A table of rows that are pages can use
+`row-to` instead of `on-row-click` + `router.push`.
+
 ## 0.14.0 — 2026-12-08
 
 The kit's audit, every finding fixed: accessibility first, then the type
