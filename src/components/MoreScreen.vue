@@ -128,10 +128,10 @@ function signOut () {
         class="flex size-12 items-center justify-center rounded-full bg-gradient-to-br from-accent to-accent-ink text-base font-semibold text-white"
       >{{ userInitial }}</span>
       <div class="min-w-0 flex-1">
-        <div class="truncate font-display text-[16px] font-semibold text-text">
+        <div class="truncate font-display text-lead font-semibold text-text">
           {{ userLabel }}
         </div>
-        <div class="truncate text-[13px] text-text-3">
+        <div class="truncate text-meta text-text-3">
           {{ userEmail }}
         </div>
       </div>
@@ -156,7 +156,7 @@ function signOut () {
     >
       <p
         v-if="group.label"
-        class="mb-2 px-1 text-[11.5px] font-bold uppercase tracking-wide text-text-3"
+        class="mb-2 px-1 text-micro font-semibold uppercase tracking-wide text-text-3"
       >
         {{ group.label }}
       </p>
@@ -174,7 +174,7 @@ function signOut () {
               :class="item.icon"
             />
           </span>
-          <span class="flex-1 text-[15.5px] font-semibold text-text">{{ item.label }}</span>
+          <span class="flex-1 text-h4 font-semibold text-text">{{ item.label }}</span>
           <i
             aria-hidden="true"
             class="pi pi-chevron-right text-sm text-text-3"
@@ -203,7 +203,7 @@ function signOut () {
             class="pi pi-sign-out"
           />
         </span>
-        <span class="flex-1 text-[15.5px] font-semibold text-status-danger-fg">{{ signOutLabel }}</span>
+        <span class="flex-1 text-h4 font-semibold text-status-danger-fg">{{ signOutLabel }}</span>
       </button>
     </div>
 

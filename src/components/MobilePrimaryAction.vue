@@ -68,8 +68,8 @@ onBeforeUnmount(() => window.removeEventListener("scroll", onScroll));
       <Button
         v-if="!keyboardOpen"
         :aria-label="label"
-        class="fixed right-4 bottom-[calc(var(--tab-bar-clearance)+8px)] z-40 h-13! gap-2.5! rounded-full! px-5! text-base! font-semibold shadow-[0_6px_16px_rgb(10_30_40/0.28)] transition-[padding,gap] duration-200 ease-out motion-reduce:transition-none"
-        :class="folded ? 'w-13! px-0! gap-0!' : ''"
+        class="fixed right-4 bottom-[calc(var(--tab-bar-clearance)+8px)] z-40 h-13 rounded-full text-base font-semibold shadow-float transition-[padding,gap] duration-200 ease-out motion-reduce:transition-none"
+        :class="folded ? 'w-13 gap-0 px-0' : 'gap-2.5 px-5'"
         data-mobile-primary-action
         :disabled="disabled"
         :loading="loading"

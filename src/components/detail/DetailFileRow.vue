@@ -75,8 +75,8 @@ watch(() => props.thumbnail, () => {
       <span
         v-else
         aria-hidden="true"
-        class="grid h-9 w-8 place-items-center rounded-control border border-border bg-paper text-[9px] font-bold tracking-[0.04em]"
-        :class="isImage ? 'text-accent' : 'text-status-danger-mark'"
+        class="grid h-9 w-8 place-items-center rounded-control border border-border bg-paper text-[9px] font-semibold tracking-[0.04em]"
+        :class="isImage ? 'text-accent' : 'text-status-danger-fg'"
       >{{ label }}</span>
       <!-- With an action, the text stops short of it: the action sits over the
            row (below), and a long name would otherwise run underneath. -->
@@ -84,10 +84,10 @@ watch(() => props.thumbnail, () => {
         class="min-w-0"
         :class="$slots.action ? 'pr-9 mobile:pr-0' : ''"
       >
-        <span class="block truncate text-sm font-medium text-text">{{ name }}</span>
+        <span class="block truncate text-sm font-normal text-text">{{ name }}</span>
         <span
           v-if="meta"
-          class="mt-px block truncate text-[12.5px] text-text-3"
+          class="mt-px block truncate text-caption text-text-3"
         >{{ meta }}</span>
       </span>
       <span

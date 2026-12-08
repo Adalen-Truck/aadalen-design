@@ -210,7 +210,7 @@ const uiLabels = useUiLabels();
         <h2
           v-if="section.heading"
           :id="headingId(section.heading)"
-          class="mb-1 px-3 text-[11px] font-semibold uppercase tracking-[0.14em]"
+          class="mb-1 px-3 text-micro font-semibold uppercase tracking-[0.14em]"
           :class="props.mode === 'white' ? 'text-text-3' : 'text-white/60'"
         >
           {{ section.heading.label }}
@@ -227,7 +227,7 @@ const uiLabels = useUiLabels();
               <button
                 :aria-controls="groupId(item)"
                 :aria-expanded="isGroupOpen(item)"
-                class="flex w-full items-center gap-3 rounded-control pl-3 pr-3 py-2 text-sm font-medium transition"
+                class="flex w-full items-center gap-3 rounded-control pl-3 pr-3 py-2 text-sm font-normal transition"
                 :class="[
                   props.mode === 'white'
                     ? 'text-text-2 hover:bg-accent-soft hover:text-accent-ink'
@@ -263,7 +263,7 @@ const uiLabels = useUiLabels();
                 />
                 <span
                   aria-hidden="true"
-                  class="pi pi-chevron-down text-[12px] motion-safe:transition-transform"
+                  class="pi pi-chevron-down text-xs motion-safe:transition-transform"
                   :class="[
                     isGroupOpen(item) ? '' : '-rotate-90',
                     props.mode === 'white' ? 'text-text-3' : 'text-white/50',
@@ -295,8 +295,7 @@ const uiLabels = useUiLabels();
                     :key="child.label"
                   >
                     <RouterLink
-                      v-ripple
-                      class="relative flex items-center gap-3 rounded-control pl-3 pr-3 py-2 text-sm font-medium transition"
+                      class="relative flex items-center gap-3 rounded-control pl-3 pr-3 py-2 text-sm font-normal transition"
                       :class="linkClass(child)"
                       :to="linkTo(child)"
                       @click="handleItemClick"
@@ -314,7 +313,7 @@ const uiLabels = useUiLabels();
                       <span class="flex-1">{{ child.label }}</span>
                       <span
                         v-if="badgeOf(child)"
-                        class="min-w-5 rounded-full px-1.5 py-px text-center text-[11px] font-semibold tabular-nums"
+                        class="min-w-5 rounded-full px-1.5 py-px text-center text-micro font-semibold tabular-nums"
                         :class="badgeClass(child)"
                       >{{ badgeOf(child) }}</span>
                     </RouterLink>
@@ -324,8 +323,7 @@ const uiLabels = useUiLabels();
             </template>
             <RouterLink
               v-else-if="item.route"
-              v-ripple
-              class="relative flex items-center gap-3 rounded-control pl-3 pr-3 py-2 text-sm font-medium transition"
+              class="relative flex items-center gap-3 rounded-control pl-3 pr-3 py-2 text-sm font-normal transition"
               :class="linkClass(item)"
               :to="linkTo(item)"
               @click="handleItemClick"
@@ -343,14 +341,13 @@ const uiLabels = useUiLabels();
               <span class="flex-1">{{ item.label }}</span>
               <span
                 v-if="badgeOf(item)"
-                class="min-w-5 rounded-full px-1.5 py-px text-center text-[11px] font-semibold tabular-nums"
+                class="min-w-5 rounded-full px-1.5 py-px text-center text-micro font-semibold tabular-nums"
                 :class="badgeClass(item)"
               >{{ badgeOf(item) }}</span>
             </RouterLink>
             <a
               v-else
-              v-ripple
-              class="flex items-center gap-3 rounded-control px-3 py-2 text-sm font-medium transition"
+              class="flex items-center gap-3 rounded-control px-3 py-2 text-sm font-normal transition"
               :class="props.mode === 'white'
                 ? 'text-text-2 hover:bg-accent-soft hover:text-accent-ink'
                 : 'text-white/70 hover:bg-white/[0.04] hover:text-white'"

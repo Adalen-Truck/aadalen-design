@@ -119,6 +119,8 @@ Three shadows, one per height.
 | `shadow-card` | Quiet content surfaces |
 | `shadow-hero` | Raised or featured surfaces, a record page's hero |
 | `shadow-glass` | Floating chrome over content; casts upward |
+| `shadow-float` | A button floating over the page, the phone's «add one» |
+| `shadow-sheet` | A bottom sheet over the page; casts upward |
 
 The three bars fixed to a phone's bottom edge share one surface:
 `--bottom-bar-fill`, `--bottom-bar-blur`, `--bottom-bar-border` and
@@ -185,9 +187,22 @@ More on [Mobile](../components/mobile.html#the-phone-width).
 ::: details For developers
 
 `mobile:` is the variant, at `max-width: 760px`. It is additive: above 760px
-a `mobile:` class does nothing. Tailwind's `md:` and `lg:` still size things
-inside a layout, but only `mobile:` changes it. In script, `useIsMobile()`
-gives the same answer.
+a `mobile:` class does nothing. In script, `useIsMobile()` gives the same
+answer.
+
+Every other width is a named breakpoint in `theme.css`; a component never
+writes one of its own (`max-[1080px]:`), and `test/breakpoints.spec.ts` holds
+the copies in script to the tokens.
+
+| Breakpoint | Width | What changes there |
+| --- | --- | --- |
+| `mobile:` | ≤ 760px | The phone app |
+| `md:` | ≥ 761px | Not a phone: where `mobile:` stops, so the two never leave a gap (Tailwind's own is 768px) |
+| `sm:` | ≥ 640px | Tailwind's; a strip of figures becomes rows below it |
+| `lg:` | ≥ 1024px | The computer: the sidebar shows. With a mouse or trackpad, the denser sizes too |
+| `max-detail:` | < 1080px | A record page loses its side column |
+| `max-crumbs:` | < 1100px | The top bar's trail folds to «‹ Parent» |
+| `max-glance:` | < 1180px | A strip of four key figures folds into two rows |
 
 | Variable | What it is |
 | --- | --- |

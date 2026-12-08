@@ -68,8 +68,8 @@ function onToggle (event: Event): void {
     >
       <h2
         :id="headingId"
-        class="flex min-w-0 items-baseline gap-2.5 font-display font-semibold text-text mobile:text-[17px]"
-        :class="size === 'sm' ? 'text-[15px]' : 'text-[16.5px]'"
+        class="flex min-w-0 items-baseline gap-2.5 font-display font-semibold text-text mobile:text-lead"
+        :class="size === 'sm' ? 'text-body' : 'text-lead'"
       >
         <span class="min-w-0">{{ title }}<span
           v-if="required"
@@ -83,11 +83,11 @@ function onToggle (event: Event): void {
         </template>
         <span
           v-if="note"
-          class="font-sans text-[13px] font-medium text-text-3"
+          class="font-sans text-meta font-normal text-text-3"
         >{{ note }}</span>
         <span
           v-if="count !== undefined && count !== ''"
-          class="font-sans text-[13px] font-medium text-text-3"
+          class="font-sans text-meta font-normal text-text-3"
         >{{ count }}</span>
       </h2>
       <span class="flex shrink-0 items-center gap-2.5">

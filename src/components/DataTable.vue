@@ -128,7 +128,18 @@ type Props = {
     forbiddenMessage?: string
     /** Label for the retry button shown in the error state. */
     retryLabel?: string
+    /**
+     * Makes each row open something. The row stays a table row (a screen reader
+     * reads its cells under their column headings); a real button in its last
+     * cell, named by `rowLabel`, opens it from the keyboard, and a click
+     * anywhere on the row opens it with a mouse or a finger.
+     */
     onRowClick?: (row: TData) => void
+    /**
+     * What a row is called, for its open button's accessible name («Åpne Ola
+     * Nordmann»). Defaults to the first column's text.
+     */
+    rowLabel?: (row: TData) => string
     search?: string
     searchPlaceholder?: string
     searchKeys?: (keyof TData)[]
@@ -194,8 +205,13 @@ type Props = {
      * Opt into a status-first leading column. Return a health tone per row and
      * the table shows a colored marker as the first column — realizing the
      * "status-first" hierarchy. Provide a `status-cell` slot for richer markers.
+     *
+     * Return `{ tone, label }` to name the status («Forfalt»): the marker is
+     * colour only, so the label is what a screen reader hears and what a
+     * pointer's tooltip shows. A bare tone draws the marker for the eye alone;
+     * then the row must say its status in words somewhere else.
      */
-    statusAccessor?: (row: TData) => StatusTone
+    statusAccessor?: (row: TData) => StatusTone | { tone: StatusTone; label: string }
     /**
      * Opt into grouped rows on the desktop table: return a group label per row
      * (e.g. a formatted date) and a full-width sunken header row is inserted
@@ -347,9 +363,18 @@ function onRetry (): void {
 
 const showStatusColumn = computed(() => Boolean(props.statusAccessor) || Boolean(slots["status-cell"]));
 
+function rowStatus (row: TData): { tone: StatusTone; label?: string } {
+    const status = props.statusAccessor?.(row) ?? "neutral";
+    return typeof status === "string" ? { tone: status } : status;
+}
+
 function statusDotColor (row: TData): string {
-    const tone = props.statusAccessor?.(row) ?? "neutral";
-    return STATUS_DOT_COLOR[tone];
+    return STATUS_DOT_COLOR[rowStatus(row).tone];
+}
+
+/** A row's name for its open button: `rowLabel`, or its first column's text. */
+function rowName (row: { original: TData; getAllCells: () => Array<{ getValue: () => unknown }> }): string {
+    return props.rowLabel?.(row.original) ?? renderCellValue(row.getAllCells()[0]?.getValue());
 }
 
 /** Group label for the row at `index`, or undefined when it continues the previous group. */
@@ -611,7 +636,7 @@ function getRowKey (row: TData, index: number): string | number {
               v-for="filter in filters"
               :key="filter.key"
               aria-haspopup="dialog"
-              class="tap-press tap-target relative flex h-[34px] shrink-0 items-center gap-1.5 rounded-control border bg-paper px-[15px] text-[13.5px] font-semibold"
+              class="tap-press tap-target relative flex h-[34px] shrink-0 items-center gap-1.5 rounded-control border bg-paper px-[15px] text-meta font-semibold"
               :class="activeFor(filter)
                 ? 'border-accent text-accent'
                 : 'border-border text-text-2'"
@@ -948,7 +973,7 @@ function getRowKey (row: TData, index: number): string | number {
                   <th
                     v-for="header in table.getHeaderGroups()[0]?.headers ?? []"
                     :key="header.id"
-                    class="border-b border-border bg-paper px-4 py-3 text-left whitespace-nowrap text-[12px] font-bold uppercase tracking-[0.06em] text-text-2"
+                    class="border-b border-border bg-paper px-4 py-3 text-left whitespace-nowrap text-xs font-semibold uppercase tracking-[0.06em] text-text-2"
                   >
                     <FlexRender
                       :props="header.getContext()"
@@ -971,7 +996,7 @@ function getRowKey (row: TData, index: number): string | number {
                          group but the first (settled in the dev tweaks panel,
                          2026-10-01, over the sunken band). -->
                     <td
-                      class="border-b border-border-2 bg-paper px-4 pt-2.5 pb-1.5 text-[11px] font-semibold uppercase tracking-wide text-text-2"
+                      class="border-b border-border-2 bg-paper px-4 pt-2.5 pb-1.5 text-micro font-semibold uppercase tracking-wide text-text-2"
                       :class="rowIndex === 0 ? undefined : 'border-t border-t-border'"
                       :colspan="desktopColumnCount"
                     >
@@ -981,10 +1006,7 @@ function getRowKey (row: TData, index: number): string | number {
                   <tr
                     class="dt-row bg-paper"
                     :class="isClickable ? 'cursor-pointer' : undefined"
-                    :role="isClickable ? 'button' : undefined"
-                    :tabindex="isClickable ? 0 : undefined"
-                    @click="handleRowClick(row.original)"
-                    @keydown.enter="handleRowClick(row.original)"
+                    @click="isClickable && handleRowClick(row.original)"
                   >
                     <td
                       v-if="showStatusColumn"
@@ -995,9 +1017,15 @@ function getRowKey (row: TData, index: number): string | number {
                         :row="row.original"
                       >
                         <span
+                          aria-hidden="true"
                           class="block h-6 w-1 rounded-full"
                           :style="{ background: statusDotColor(row.original) }"
+                          :title="rowStatus(row.original).label"
                         />
+                        <span
+                          v-if="rowStatus(row.original).label"
+                          class="sr-only"
+                        >{{ rowStatus(row.original).label }}</span>
                       </slot>
                     </td>
                     <!-- getAllCells, not getVisibleCells: the latter belongs to v9's
@@ -1022,7 +1050,18 @@ function getRowKey (row: TData, index: number): string | number {
                       v-if="isClickable"
                       class="border-b border-border-2 px-4 py-3 text-right text-text-3"
                     >
-                      <span class="pi pi-chevron-right text-xs!" />
+                      <button
+                        :aria-label="uiLabels.openRow(rowName(row))"
+                        class="tap-target relative inline-grid size-7 place-items-center rounded-control text-text-3 outline-none hover:text-text focus-visible:bg-accent-soft focus-visible:text-accent"
+                        data-row-open
+                        type="button"
+                        @click.stop="handleRowClick(row.original)"
+                      >
+                        <span
+                          aria-hidden="true"
+                          class="pi pi-chevron-right text-xs!"
+                        />
+                      </button>
                     </td>
                   </tr>
                 </template>

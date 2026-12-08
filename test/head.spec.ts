@@ -44,6 +44,12 @@ describe("aadalenHead", () => {
         expect(tags.some(([, attrs]) => attrs.property?.startsWith("og:"))).toBe(false);
         expect(tags.filter(([, attrs]) => attrs.name === "theme-color").map(([, attrs]) => attrs.media))
             .toEqual(["(prefers-color-scheme: light)", "(prefers-color-scheme: dark)"]);
+        expect(tags.find(([, attrs]) => attrs.name === "color-scheme")?.[1].content).toBe("light dark");
+    });
+
+    it("declares an app without a dark scheme light only, so no browser darkens it on its own", () => {
+        const tags = headTags("trygg-jobb");
+        expect(tags.find(([, attrs]) => attrs.name === "color-scheme")?.[1].content).toBe("only light");
     });
 
     it("builds a manifest with the app's names and both kinds of icon", () => {

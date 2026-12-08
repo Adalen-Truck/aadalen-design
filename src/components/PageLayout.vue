@@ -118,7 +118,7 @@ const props = withDefaults(defineProps<{
     searchLabel: undefined,
     desktopSearch: true,
     searchAutofocus: false,
-    headingClass: "text-2xl font-bold",
+    headingClass: "text-2xl font-semibold",
     mobileHeader: true,
     stickyMobileTitle: false,
     mobileSubtitle: false,
@@ -314,7 +314,7 @@ defineExpose({ focusSearch });
           <slot name="eyebrow">
             <p
               v-if="eyebrow"
-              class="mb-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-text-3"
+              class="mb-1 text-micro font-semibold uppercase tracking-[0.14em] text-text-3"
             >
               {{ eyebrow }}
             </p>

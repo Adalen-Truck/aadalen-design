@@ -52,11 +52,11 @@ provide(DETAIL_GLANCE_VARIANT, props.variant);
   </dl>
   <dl
     v-else
-    class="mt-5 flex border-b [.aadalen-page-stack>&]:mt-0 border-border [&>*]:min-w-0 [&>*]:py-[18px] [&>*]:pr-5 [&>*+*]:border-l [&>*+*]:border-border-2 [&>*+*]:pl-5 [&:has(>:nth-child(4))]:max-[1180px]:grid [&:has(>:nth-child(4))]:max-[1180px]:grid-cols-2 [&:has(>:nth-child(4))]:max-[1180px]:[&>*:nth-child(odd)]:border-l-0 [&:has(>:nth-child(4))]:max-[1180px]:[&>*:nth-child(odd)]:pl-0 [&:has(>:nth-child(4))]:max-[1180px]:[&>*:nth-child(n+3)]:border-t"
+    class="mt-5 flex border-b [.aadalen-page-stack>&]:mt-0 border-border [&>*]:min-w-0 [&>*]:py-[18px] [&>*]:pr-5 [&>*+*]:border-l [&>*+*]:border-border-2 [&>*+*]:pl-5 [&:has(>:nth-child(4))]:max-glance:grid [&:has(>:nth-child(4))]:max-glance:grid-cols-2 [&:has(>:nth-child(4))]:max-glance:[&>*:nth-child(odd)]:border-l-0 [&:has(>:nth-child(4))]:max-glance:[&>*:nth-child(odd)]:pl-0 [&:has(>:nth-child(4))]:max-glance:[&>*:nth-child(n+3)]:border-t"
     :class="[
       ruleTop ? 'border-t' : '',
       fit
-        ? '[&>*]:flex-auto max-[640px]:flex! max-[640px]:flex-col max-[640px]:[&>*]:flex max-[640px]:[&>*]:items-baseline max-[640px]:[&>*]:justify-between max-[640px]:[&>*]:gap-4 max-[640px]:[&>*]:py-2.5 max-[640px]:[&>*]:pr-0 max-[640px]:[&>*+*]:border-l-0 max-[640px]:[&>*+*]:border-t max-[640px]:[&>*+*]:pl-0 max-[640px]:[&_dt]:mb-0 max-[640px]:[&_dd]:text-right'
+        ? '[&>*]:flex-auto max-sm:flex! max-sm:flex-col max-sm:[&>*]:flex max-sm:[&>*]:items-baseline max-sm:[&>*]:justify-between max-sm:[&>*]:gap-4 max-sm:[&>*]:py-2.5 max-sm:[&>*]:pr-0 max-sm:[&>*+*]:border-l-0 max-sm:[&>*+*]:border-t max-sm:[&>*+*]:pl-0 max-sm:[&_dt]:mb-0 max-sm:[&_dd]:text-right'
         : '[&>*]:flex-1 [&>*]:basis-0'
     ]"
   >

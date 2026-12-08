@@ -50,6 +50,8 @@ export type UiLabels = {
     /** The notifications popover's "mark every one read" action. */
     markAllRead: string
     openMenu: string
+    /** A table row's open button: "Open Ola Nordmann". */
+    openRow: (name: string) => string
     /** MoreActions' button: the page's secondary actions on a phone. */
     moreActions: string
     /** The phone nav bar's round back button: "Back to Machines". */
@@ -102,6 +104,7 @@ export const DEFAULT_UI_LABELS: UiLabels = {
     notificationsEmpty: "You're all caught up",
     markAllRead: "Mark all read",
     openMenu: "Open menu",
+    openRow: name => `Open ${name}`,
     moreActions: "More actions",
     backTo: page => `Back to ${page}`,
     pageContext: (page, totalPages, total) =>
