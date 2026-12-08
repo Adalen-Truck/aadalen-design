@@ -3,6 +3,43 @@
 Each version says what changed and what an app must do to take it.
 See *Releasing* in the README for what a major, minor or patch means.
 
+## 0.16.0 — 2026-12-08
+
+**The list of OpenVue parts**, so the kit is complete without wrapping
+OpenVue (numbered after #18's 0.15.0, which is still open).
+- **`@aadalen/ui/primitives`** (`primitives.js`): the OpenVue parts an app
+  imports itself, each with its section on the design site and where its look
+  comes from; the plumbing (`config`, `toastservice`, `menuitem`); and the
+  parts the kit replaces, with what to use instead: `toast` and `usetoast`
+  (NotificationsHost, `notify()`), `confirmdialog`, `useconfirm`,
+  `confirmationservice` and `confirmationeventbus` (the kit's ConfirmDialog),
+  `card` (DetailCard, `surface-quiet`), `ripple` (none). Plain JavaScript, so
+  an app's `eslint.config.js` can import it. `test/primitives.spec.ts` checks
+  each module exists, each part has its section and its catalogue card, and
+  its look comes from the preset or `theme.css` when the list says so.
+- **Every part the apps use is on the design site.** New sections on
+  *Buttons and fields*: ButtonGroup, Password, IconField, AutoComplete,
+  Listbox, SelectButton, Badge, Menu, Drawer. A new page, *Tables, photos and
+  progress*: OpenVue's DataTable, Galleria, ProgressBar, Skeleton, Divider.
+  Each with a demo, its rules and a card in *All components*.
+- **Getting started** has step 8, the import check, and *What to import from
+  where*: the three layers and the rules for moving between them. The README
+  says the same for developers of the kit.
+- The site no longer installs ConfirmationService or the ripple directive,
+  which nothing in the kit uses.
+
+**To take it**: bump the tag, and turn on the import check (Getting started,
+step 8; needs `@drwade/eslint-config` 2.2.0). It fails on today's code where
+an app still uses a replaced part:
+- the portal: `useToast` (29 files), `useConfirm` (26), `<ConfirmDialog>`
+  and `<Toast>` in App.vue and AppLayout.vue, ConfirmationService,
+  ConfirmationEventBus in three DOM tests, `Card` registered in main.ts; it
+  also auto-imports OpenVue components, which no import check sees;
+- TryggJobb: `useToast` (12), `<Toast>` in App.vue;
+- Filmstudio: `useToast` (2), `<Toast>`, the ripple directive;
+- Utleiepark: ConfirmationService, installed but unused.
+An app can set the rule to `warn` while it moves.
+
 ## 0.14.1 — 2026-12-08
 
 **Fix and one prop**, from TryggJobb, whose tables had to keep their own row

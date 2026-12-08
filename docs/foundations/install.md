@@ -162,6 +162,60 @@ From here, start a page from a whole screen: a
 [list page](../patterns/list-page.html) or a
 [record page](../patterns/record-page.html).
 
+## 8. Turn on the import check
+
+The app's lint then checks every OpenVue import against the kit's list, so
+a part nobody has decided on, or one the kit replaces, cannot slip in:
+
+```js
+// eslint.config.js
+import config from "@drwade/eslint-config";
+import primitives from "@drwade/eslint-config/primitives";
+import { OPENVUE_IMPORT_RULE } from "@aadalen/ui/primitives";
+
+export default [
+    ...config,
+    ...primitives(OPENVUE_IMPORT_RULE)
+];
+```
+
+`import Galleria from "openvue/galleria"` passes; `import { useToast } from
+"openvue/usetoast"` fails with «use notify() from @aadalen/ui»; an OpenVue
+part that is on no list fails with «ask the kit first». The check uses
+`no-restricted-imports` and `vue/no-restricted-html-elements`: an app that
+sets either rule itself merges its own entries into the same rule, because a
+later config replaces an earlier one's options.
+
+An app that auto-imports OpenVue components (`unplugin-vue-components` with
+the OpenVue resolver) or registers them globally has no import statement to
+check: the template check still catches the replaced ones (`<Toast>`,
+`<ConfirmDialog>`, `<Card>`), but not a part on no list. Import the parts in
+each file instead.
+
+## What to import from where
+
+The kit has three layers. Before building something, find its layer:
+
+| | What it is | Where it comes from |
+| --- | --- | --- |
+| **The look** | Colours, type, corners, heights: the [tokens](./tokens.html), `theme.css` and the preset | `@aadalen/ui/theme.css`, `@aadalen/ui/preset`, once in `main.ts` |
+| **The parts** | OpenVue's own buttons, fields, pickers, menus, dialogs: [Buttons and fields](./controls.html), [Tables, photos and progress](./display.html) | `openvue/<part>`, imported in the page |
+| **The patterns** | What OpenVue does not have, or the rules around it: the app frame, lists, filters, the DataTable, record pages, forms, feedback | `@aadalen/ui` |
+
+- **Use a part as it is.** The preset gives it the look; never give one its
+  own height, corners or colours at the call site.
+- **The kit wraps a part only to add something:** a behaviour or a rule
+  (FormField ties a field to its label and error; ConfirmDialog words the
+  question). Never only to restyle or rename it.
+- **Something new starts in the app** that needs it. It moves into the kit
+  when a second app needs it, or when nothing in it is that app's own.
+- **A part on no list is asked for first.** The kit then adds it to
+  `primitives.js` with a section on this site, or builds a pattern.
+- **A kit component is changed through what it offers:** its props, its
+  slots, the CSS variables it reads. Never by reaching into its classes or
+  OpenVue's (`.p-*`, `--p-*`, `:deep`, `!important`). When none is enough,
+  the kit gets a new prop or variable: a change in one place, for every app.
+
 ## Only the brand
 
 A product that is not a Vue app (a mail template, D365, a React app) takes
