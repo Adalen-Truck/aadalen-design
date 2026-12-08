@@ -3,6 +3,19 @@
 Each version says what changed and what an app must do to take it.
 See *Releasing* in the README for what a major, minor or patch means.
 
+## 0.11.1 — 2026-12-08
+
+**Fix**
+
+- **`ConfirmDialog` fits a phone.** It was 28rem wide at every width, wider
+  than a 390px phone; from 640px down it is 95% of the screen, as the apps'
+  own dialogs are. Its «Avbryt» says `variant="text"`, not the older boolean
+  `text`, which can render at a different height beside a button on the other
+  spelling. Both were found by the portal's responsive gate
+  (`test/frontend/responsive-anti-patterns.spec.ts`), which also reads the kit.
+
+**To take it**: bump the tag. Nothing else.
+
 ## 0.11.0 — 2026-12-08
 
 The phone's chrome, as Edward chose it from mock-ups on the portal's pages.

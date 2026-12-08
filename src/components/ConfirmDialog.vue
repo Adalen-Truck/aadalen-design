@@ -48,6 +48,7 @@ const labels = useUiLabels();
 <template>
   <Dialog
     v-model:visible="visible"
+    :breakpoints="{ '640px': '95vw' }"
     class="aadalen-confirm-dialog"
     :draggable="false"
     :header="header"
@@ -67,7 +68,7 @@ const labels = useUiLabels();
       <Button
         :label="cancelLabel ?? labels.cancel"
         severity="secondary"
-        text
+        variant="text"
         @click="visible = false"
       />
       <Button
