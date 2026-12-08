@@ -28,9 +28,9 @@ withDefaults(defineProps<{
 </script>
 
 <template>
-  <!-- The highlight is an outline, not a ring or a border colour:
-       `.surface-quiet` is unlayered CSS and sets both border and box-shadow,
-       so those utilities would never show. -->
+  <!-- The highlight is an outline, not a ring or a border colour: it sits
+       over `.surface-quiet`'s own border and shadow instead of replacing them,
+       so a highlighted card keeps its edge. -->
   <component
     :is="as"
     class="surface-quiet relative min-w-0 px-4 py-3"

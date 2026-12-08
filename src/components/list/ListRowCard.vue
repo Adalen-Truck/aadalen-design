@@ -163,8 +163,8 @@ const chipClass = computed(() => (props.chipTone === "neutral"
         danger: "bg-status-danger-bg text-status-danger-fg"
     }[props.chipTone]));
 
-// An outline, not a ring or a border colour: `.surface-quiet` is unlayered CSS
-// and sets both border and box-shadow, so those utilities would never show.
+// An outline, not a ring or a border colour: it sits over `.surface-quiet`'s own
+// border and shadow instead of replacing them, so a selected card keeps its edge.
 const selectedClass = computed(() => (props.selecting && props.selected ? "outline-2 -outline-offset-1 outline-accent" : ""));
 
 /** The element's own attributes, and the fold step it asks theme.css's variants about. */

@@ -77,7 +77,7 @@ async function onExpand () {
       <InputText
         ref="input"
         :aria-label="searchName"
-        class="h-10! w-full pl-8!"
+        class="h-10 w-full pl-8"
         :model-value="modelValue"
         :placeholder="placeholder"
         @blur="handleBlur"

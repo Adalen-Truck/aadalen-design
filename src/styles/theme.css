@@ -455,6 +455,25 @@ button,
   user-select: none;
 }
 
+body {
+  font-family: var(--font-sans);
+  /* 15px on every screen, in rem so it follows the reader's browser size. */
+  font-size: var(--text-body);
+  line-height: 1.5;
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Components ────────────────────────────────────────────────────────────
+   Everything below is in Tailwind's `components` layer (0.14.0): above the
+   `openvue` layer, so the kit's look wins over OpenVue's theme whatever the
+   specificity, and below `utilities`, so a class on the element still wins
+   over the kit. Unlayered, these rules beat every utility too, and the apps
+   and the kit itself had to write `!` to restyle a kit surface. The base
+   rules above (html, body, the root's variables) stay unlayered. */
+@layer components {
+
 /* ─── Control density ───────────────────────────────────────────────────────
    One height for everything in a form row: fields, selects and buttons, with
    their text on a 1.5rem line (the height is the line plus the padding). That
@@ -579,16 +598,6 @@ button,
     border-radius: 1.25rem 1.25rem 0 0;
     padding-bottom: env(safe-area-inset-bottom);
   }
-}
-
-body {
-  font-family: var(--font-sans);
-  /* 15px on every screen, in rem so it follows the reader's browser size. */
-  font-size: var(--text-body);
-  line-height: 1.5;
-  color: var(--color-text);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
 /* OpenVue tabs (carried over) */
@@ -898,30 +907,29 @@ body {
    `--bottom-bar-*` above). Sets fill, blur, shadow and border COLOUR only: the
    component sets which sides carry a border (`border`, `border-t`). In the
    components layer, so a utility on the element still wins. */
-@layer components {
+.bottom-bar-surface {
+  background: var(--bottom-bar-fill);
+  -webkit-backdrop-filter: var(--bottom-bar-blur);
+  backdrop-filter: var(--bottom-bar-blur);
+  border-color: var(--bottom-bar-border);
+  box-shadow: var(--bottom-bar-shadow);
+}
+/* Solid where the frost cannot work (0.11.0): a browser without
+   backdrop-filter would show the text under a 90% fill unblurred, and a
+   reader who asked the system for less transparency gets none. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .bottom-bar-surface {
-    background: var(--bottom-bar-fill);
-    -webkit-backdrop-filter: var(--bottom-bar-blur);
-    backdrop-filter: var(--bottom-bar-blur);
-    border-color: var(--bottom-bar-border);
-    box-shadow: var(--bottom-bar-shadow);
-  }
-  /* Solid where the frost cannot work (0.11.0): a browser without
-     backdrop-filter would show the text under a 90% fill unblurred, and a
-     reader who asked the system for less transparency gets none. */
-  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    .bottom-bar-surface {
-      background: var(--color-paper);
-    }
-  }
-  @media (prefers-reduced-transparency: reduce) {
-    .bottom-bar-surface {
-      background: var(--color-paper);
-      -webkit-backdrop-filter: none;
-      backdrop-filter: none;
-    }
+    background: var(--color-paper);
   }
 }
+@media (prefers-reduced-transparency: reduce) {
+  .bottom-bar-surface {
+    background: var(--color-paper);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
 
 /* ─── Nav chips ──────────────────────────────────────────────────────────────
    Compact pill triggers for top-bar controls (account, language, profile,
@@ -1019,8 +1027,8 @@ body {
    `relative` (the root is positioned), but two OpenVue theme rules used to
    swallow the hit area: `.p-button` clips its overflow, and an icon-only button
    hides its own ::after (`visibility: hidden; width: 0`). These rules are
-   unlayered, so they outrank OpenVue's theme (in the `openvue` cascade
-   layer) whatever the specificity. OpenVue's ripple is off in this app, so
+   in the `components` layer, so they outrank OpenVue's theme (in the
+   `openvue` layer) whatever the specificity. OpenVue's ripple is off in this app, so
    nothing needs the clipping.
    test/browser/tap-target.spec.ts measures the result. */
 @media (any-pointer: coarse) {
@@ -1214,3 +1222,5 @@ details[data-detail-collapsible][open]::details-content {
 .hide-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+} /* @layer components */
