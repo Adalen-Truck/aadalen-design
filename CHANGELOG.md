@@ -3,6 +3,17 @@
 Each version says what changed and what an app must do to take it.
 See *Releasing* in the README for what a major, minor or patch means.
 
+## 0.12.1 — 2026-12-08
+
+**Fix**
+- **A key-figure card is a valid description list again.** 0.12.0 wrapped each
+  card's `<dt>` and `<dd>` in a second `<div>`, so a screen reader lost the
+  pairing of label and figure, and axe failed it (definition-list, dlitem):
+  TryggJobb's accessibility gates caught it on nine pages. The `<dt>` and
+  `<dd>`s are the card's own children again, and the icon's square sits inside
+  the `<dt>`, placed in the card's left padding. The card looks as in 0.12.0.
+  Nothing to change in an app.
+
 ## 0.12.0 — 2026-12-08
 
 TryggJobb's figure cards, for every app (Edward preferred them to the tinted
