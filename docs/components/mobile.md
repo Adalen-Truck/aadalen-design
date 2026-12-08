@@ -432,12 +432,18 @@ import { OptionPickerSheet } from "@aadalen/ui";
 | --- | --- |
 | `v-model` | Open or closed |
 | `title` | The heading |
-| `options` | `{ label, value, count? }[]` |
+| `options` | `{ label, value, count? }[]`; a rich row adds `description`, `image` or `initials`, and `disabled` |
 | `v-model:selected` | A string, or a string array with `multi` |
 | `multi` | Several values; committed with «Apply» |
 | `clearable` | One-choice only: a «Clear» button, while something is picked, that sets the value to `""` |
 | `apply-label`, `clear-label` | The buttons' words; the app's `UI_LABELS` when left out |
 | `max-height` | The sheet's height limit (default 70%) |
+
+Slots: `#title` draws the heading in place of `title`; `#header` sits above
+the options; `#option="{ option, selected }"` draws one option's content
+(the row and its tick stay the sheet's); `#footer="{ close }"` puts an action
+in the sheet's foot over a divider. [RichSelect](./forms.html#richselect)
+opens this sheet on a phone.
 
 <<< ./demos/MobilePickers.vue
 
