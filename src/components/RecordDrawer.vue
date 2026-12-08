@@ -325,8 +325,8 @@ const stepClass = "size-9! rounded-control! text-text-2!";
               data-record-drawer-previous
               icon="pi pi-chevron-up"
               severity="secondary"
-              text
               :title="labels.previousRecord"
+              variant="text"
               @click="step('previous')"
             />
             <Button
@@ -336,8 +336,8 @@ const stepClass = "size-9! rounded-control! text-text-2!";
               data-record-drawer-next
               icon="pi pi-chevron-down"
               severity="secondary"
-              text
               :title="labels.nextRecord"
+              variant="text"
               @click="step('next')"
             />
             <span
@@ -362,8 +362,8 @@ const stepClass = "size-9! rounded-control! text-text-2!";
             :label="labels.openAsPage"
             severity="secondary"
             size="small"
-            text
             :to="pageTo"
+            variant="text"
           />
           <Button
             :aria-label="labels.close"
@@ -371,8 +371,8 @@ const stepClass = "size-9! rounded-control! text-text-2!";
             data-record-drawer-close
             icon="pi pi-times"
             severity="secondary"
-            text
             :title="labels.close"
+            variant="text"
             @click="requestClose"
           />
         </div>

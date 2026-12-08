@@ -15,7 +15,7 @@ const popover = ref<InstanceType<typeof Popover>>();
       icon="pi pi-info-circle"
       severity="secondary"
       size="small"
-      text
+      variant="text"
       @click="popover?.toggle($event)"
     />
   </div>

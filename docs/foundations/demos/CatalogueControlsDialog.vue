@@ -16,7 +16,7 @@ import Button from "openvue/button";
         <Button
           label="Lukk"
           severity="secondary"
-          text
+          variant="text"
         />
         <Button label="Forleng leien" />
       </div>

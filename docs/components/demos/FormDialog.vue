@@ -61,8 +61,8 @@ function lukk () {
     <Button
       icon="pi pi-plus"
       label="Legg til kontaktperson"
-      outlined
       severity="secondary"
+      variant="outlined"
       @click="synlig = true"
     />
   </div>
@@ -136,7 +136,7 @@ function lukk () {
       <Button
         label="Avbryt"
         severity="secondary"
-        text
+        variant="text"
         @click="lukk"
       />
       <Button

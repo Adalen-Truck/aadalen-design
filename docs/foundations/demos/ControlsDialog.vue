@@ -10,8 +10,8 @@ const synlig = ref(false);
   <Button
     icon="pi pi-calendar"
     label="Se leieperioden"
-    outlined
     severity="secondary"
+    variant="outlined"
     @click="synlig = true"
   />
   <Dialog
@@ -30,7 +30,7 @@ const synlig = ref(false);
       <Button
         label="Lukk"
         severity="secondary"
-        text
+        variant="text"
         @click="synlig = false"
       />
       <Button

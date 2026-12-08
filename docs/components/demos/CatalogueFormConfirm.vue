@@ -16,7 +16,7 @@ import Button from "openvue/button";
         <Button
           label="Avbryt"
           severity="secondary"
-          text
+          variant="text"
         />
         <Button
           label="Slett"

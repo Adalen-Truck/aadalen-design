@@ -12,7 +12,7 @@ import Button from "openvue/button";
         icon="pi pi-info-circle"
         severity="secondary"
         size="small"
-        text
+        variant="text"
       />
     </div>
     <div class="flex w-64 flex-col gap-2 rounded-control border border-border bg-paper p-4 text-sm shadow-hero">

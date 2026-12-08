@@ -29,7 +29,7 @@ import OverlayBadge from "openvue/overlaybadge";
         icon="pi pi-bell"
         rounded
         severity="secondary"
-        text
+        variant="text"
       />
     </OverlayBadge>
   </div>

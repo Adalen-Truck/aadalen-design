@@ -9,8 +9,8 @@ import Button from "openvue/button";
       icon="pi pi-angle-down"
       icon-pos="right"
       label="Mer"
-      outlined
       severity="secondary"
+      variant="outlined"
     />
     <ul class="flex w-60 flex-col rounded-control border border-border bg-paper py-1 text-sm text-text shadow-hero">
       <li class="flex items-center gap-2 px-3 py-2">

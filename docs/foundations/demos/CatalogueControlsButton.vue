@@ -11,15 +11,15 @@ import Button from "openvue/button";
       />
       <Button
         label="Rediger"
-        outlined
         severity="secondary"
+        variant="outlined"
       />
     </div>
     <div class="flex flex-wrap gap-2">
       <Button
         label="Avbryt"
         severity="secondary"
-        text
+        variant="text"
       />
       <Button
         icon="pi pi-trash"

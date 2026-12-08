@@ -31,8 +31,8 @@ async function slett () {
   <Button
     icon="pi pi-trash"
     label="Slett serviceordre"
-    outlined
     severity="secondary"
+    variant="outlined"
     @click="slett"
   />
 </template>

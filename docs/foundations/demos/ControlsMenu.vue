@@ -22,8 +22,8 @@ const valg: MenuItem[] = [
       icon="pi pi-angle-down"
       icon-pos="right"
       label="Mer"
-      outlined
       severity="secondary"
+      variant="outlined"
       @click="meny?.toggle($event)"
     />
     <Menu

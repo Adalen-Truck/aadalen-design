@@ -201,8 +201,8 @@ function nullstill () {
       <Button
         label="Avbryt"
         severity="secondary"
-        text
         type="button"
+        variant="text"
         @click="nullstill"
       />
       <Button

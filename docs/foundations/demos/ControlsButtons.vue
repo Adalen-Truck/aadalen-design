@@ -19,13 +19,13 @@ function send () {
       />
       <Button
         label="Rediger"
-        outlined
         severity="secondary"
+        variant="outlined"
       />
       <Button
         label="Avbryt"
         severity="secondary"
-        text
+        variant="text"
       />
       <Button
         label="Spor ordren"
@@ -41,22 +41,22 @@ function send () {
         icon="pi pi-send"
         label="Send tilbud"
         :loading="sender"
-        outlined
         severity="secondary"
+        variant="outlined"
         @click="send"
       />
       <Button
         aria-label="Rediger maskinen"
         icon="pi pi-pencil"
-        outlined
         severity="secondary"
         size="small"
+        variant="outlined"
       />
       <Button
         aria-label="Flere valg"
         icon="pi pi-ellipsis-h"
         severity="secondary"
-        text
+        variant="text"
       />
     </div>
     <div class="flex flex-wrap items-center gap-2">
@@ -68,8 +68,8 @@ function send () {
       <Button
         icon="pi pi-trash"
         label="Slett"
-        outlined
         severity="danger"
+        variant="outlined"
       />
       <Button
         disabled

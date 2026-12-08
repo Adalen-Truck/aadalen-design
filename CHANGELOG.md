@@ -3,6 +3,22 @@
 Each version says what changed and what an app must do to take it.
 See *Releasing* in the README for what a major, minor or patch means.
 
+## 0.17.2 — 2026-12-08
+
+**Fixes**: 0.17.0 failed two of the portal's gates, which scan the kit in
+node_modules.
+- **RichSelect's marks round with `rounded-control`**, the radius token,
+  not Tailwind's 6px `rounded-md`. A logo or initials tile is a little
+  rounder.
+- **RecordDrawer's buttons use `variant="text"`**, not the boolean `text`
+  prop, which draws at a different height. The design site's demos too
+  (34 buttons), and *Buttons and fields* now says so.
+- **`test/app-gates.spec.ts`** runs both gates on the kit itself (radius
+  tokens only; `variant`, never boolean `outlined`/`text` on a Button), so an
+  app no longer finds them first.
+
+**To take it**: bump the tag.
+
 ## 0.17.1 — 2026-12-08
 
 **Fixes**, from moving the four apps onto 0.16.0. (Built as 0.16.1; 0.17.0 landed first.)

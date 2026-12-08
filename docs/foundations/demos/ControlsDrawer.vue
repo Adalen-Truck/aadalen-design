@@ -10,8 +10,8 @@ const synlig = ref(false);
   <Button
     icon="pi pi-wrench"
     label="Se servicejobben"
-    outlined
     severity="secondary"
+    variant="outlined"
     @click="synlig = true"
   />
   <Drawer

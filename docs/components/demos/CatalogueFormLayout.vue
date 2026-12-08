@@ -54,7 +54,7 @@ import { FormField } from "@aadalen/ui";
       <Button
         label="Avbryt"
         severity="secondary"
-        text
+        variant="text"
       />
       <Button label="Opprett serviceordre" />
     </div>

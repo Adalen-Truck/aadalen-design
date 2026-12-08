@@ -42,8 +42,8 @@ async function send () {
     <Button
       icon="pi pi-trash"
       label="Slett serviceordre"
-      outlined
       severity="secondary"
+      variant="outlined"
       @click="slettSynlig = true; slettFeil = undefined"
     />
     <Button
