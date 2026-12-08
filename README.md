@@ -83,6 +83,15 @@ optimizeDeps: aadalenUiOptimizeDeps
 // or merge: { include: [...yours, ...aadalenUiOptimizeDeps.include], exclude: [...] }
 ```
 
+```js
+// eslint.config.js: every `openvue/*` import checked against the kit's list
+// (primitives.js): a part nobody has decided on, or one the kit replaces, fails.
+import primitives from "@drwade/eslint-config/primitives";
+import { OPENVUE_IMPORT_RULE } from "@aadalen/ui/primitives";
+
+export default [...config, ...primitives(OPENVUE_IMPORT_RULE)];
+```
+
 ### Anything else
 
 ```css
@@ -160,6 +169,34 @@ this (Filmstudio, which keeps its own copy of the kit).
 profile, the tokens, every kit component running live with its source, and
 whole screens put together from them. `pnpm docs:dev` runs it locally;
 `pnpm docs:fonts` first gives it Avenir from a portal clone. It shows `main`.
+
+## What goes where
+
+The kit has three layers, and `primitives.js` draws the line between the
+last two:
+
+| Layer | What | Where |
+| --- | --- | --- |
+| The look | tokens, `theme.css`, the OpenVue preset | `@aadalen/ui/theme.css`, `@aadalen/ui/preset` |
+| The parts | OpenVue's own components, used as they are | `openvue/<part>`, imported by the app |
+| The patterns | what OpenVue does not have, or the rules around it | `@aadalen/ui` |
+
+- The kit wraps an OpenVue part only to add a behaviour or a rule (FormField,
+  ConfirmDialog, DataTable), never only to restyle or rename it: the preset
+  restyles, and a pass-through wrapper would have to forward every prop, slot
+  and `pt` option.
+- `primitives.js` lists the OpenVue parts an app may import (each with its
+  section on the design site and where its look comes from), the plumbing
+  (the plugin, a service, a type), and the parts the kit replaces, with what
+  to use instead. `test/primitives.spec.ts` keeps the list, the site and the
+  preset in step.
+- An app wanting a part on no list asks here first: the part joins
+  `primitives.js` with its section on the site, or the kit builds a pattern.
+- A pattern starts in the app that needs it, and moves here when a second app
+  needs it or nothing in it is that app's own.
+- An app changes a kit component only through its props, slots and the CSS
+  variables it reads; never through `.p-*` or kit classes, `--p-*`, `:deep` or
+  `!important`. When none is enough, the kit gets the prop or the variable.
 
 ## Changing it
 

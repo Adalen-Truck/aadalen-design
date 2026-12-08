@@ -3,7 +3,7 @@
 Each version says what changed and what an app must do to take it.
 See *Releasing* in the README for what a major, minor or patch means.
 
-## 0.15.0 — 2026-12-08
+## 0.17.0 — 2026-12-08
 
 Two parts from comparing TryggJobb's new screens with its old ones (Edward,
 2026-12-08): a richer dropdown, and records that open over their list.
@@ -62,6 +62,105 @@ record's route a child of the list's (keep any static sibling such as
 «Forrige», «Neste», «3 av 24»). A record page that guards unsaved changes with
 `onBeforeRouteLeave` should use `onBeforeRecordLeave` there instead (it
 returns true when it applies), or it is not asked when stepping.
+
+## 0.16.0 — 2026-12-08
+
+**The list of OpenVue parts**, so the kit is complete without wrapping
+OpenVue. Built on 0.15.0 (#18), which merges first.
+- **`@aadalen/ui/primitives`** (`primitives.js`): the OpenVue parts an app
+  imports itself, each with its section on the design site and where its look
+  comes from; the plumbing (`config`, `toastservice`, `menuitem`); and the
+  parts the kit replaces, with what to use instead: `toast` and `usetoast`
+  (NotificationsHost, `notify()`), `confirmdialog`, `useconfirm`,
+  `confirmationservice` and `confirmationeventbus` (the kit's ConfirmDialog),
+  `card` (DetailCard, `surface-quiet`), `ripple` (none). Plain JavaScript, so
+  an app's `eslint.config.js` can import it. `test/primitives.spec.ts` checks
+  each module exists, each part has its section and its catalogue card, and
+  its look comes from the preset or `theme.css` when the list says so.
+- **Every part the apps use is on the design site.** New sections on
+  *Buttons and fields*: ButtonGroup, Password, IconField, AutoComplete,
+  Listbox, SelectButton, Badge, Menu, Drawer. A new page, *Tables, photos and
+  progress*: OpenVue's DataTable, Galleria, ProgressBar, Skeleton, Divider.
+  Each with a demo, its rules and a card in *All components*.
+- **Getting started** has step 8, the import check, and *What to import from
+  where*: the three layers and the rules for moving between them. The README
+  says the same for developers of the kit.
+- The site no longer installs ConfirmationService or the ripple directive,
+  which nothing in the kit uses.
+- **`confirmAction()` and `ConfirmHost`**: the "are you sure?" asked from
+  code, as `notify()` is for notifications. The app mounts `ConfirmHost` once;
+  `await confirmAction({ header, message, confirmLabel, danger, action })`
+  shows the kit's ConfirmDialog, runs `action` with the button spinning,
+  closes when it has worked and keeps the dialog open with the error when it
+  fails (`describe-error` on the host words it). Resolves `true` or `false`;
+  questions queue, one at a time. `clearConfirms()` for signing out and tests.
+  Also at `@aadalen/ui/confirm`. It replaces OpenVue's `useConfirm()`.
+
+**To take it**: bump the tag, mount `ConfirmHost` beside `NotificationsHost`
+(and `NotificationsHost` if the app has none), and turn on the import check
+(Getting started, step 8; needs `@drwade/eslint-config` 2.2.0). Move
+`useToast()` calls to `notify()` and `useConfirm()` calls to
+`confirmAction()` (its `action` takes a promise: `mutateAsync`, not `mutate`). It fails on today's code where
+an app still uses a replaced part:
+- the portal: `useToast` (29 files), `useConfirm` (26), `<ConfirmDialog>`
+  and `<Toast>` in App.vue and AppLayout.vue, ConfirmationService,
+  ConfirmationEventBus in three DOM tests, `Card` registered in main.ts; it
+  also auto-imports OpenVue components, which no import check sees;
+- TryggJobb: `useToast` (12), `<Toast>` in App.vue;
+- Filmstudio: `useToast` (2), `<Toast>`, the ripple directive;
+- Utleiepark: ConfirmationService, installed but unused.
+An app can set the rule to `warn` while it moves.
+## 0.15.0 — 2026-12-08
+
+**Loading states**: placeholders for every shape a page loads into, and a
+small busy note, from Utleiepark's audit (its spreadsheets, key figures,
+dialogs, charts and activity feed had nothing to show while they loaded).
+A new site page, *Loading states*, says which to use when.
+
+- **`TableSkeleton`**: grey rows and columns in a table's place during its
+  first load. A column count or each column's width, a row count, the header
+  on or off, `comfortable` (DataTable's cells) or `compact` density (OpenVue's
+  `size="small"` cells, read from its padding tokens, so an app preset that
+  tightens them applies), DataTable's status mark, the card frame on or off.
+- **Skeleton rows in an OpenVue DataTable**: `skeletonRows(n)` as the table's
+  `:value` and a **`SkeletonLine`** in the body slot (`isSkeletonRow(data)`).
+  The table keeps its own header, filter row and row height, so nothing moves
+  when the rows arrive; this, not a TableSkeleton beside the table, is the
+  way for an OpenVue table. `SkeletonLine` is one line of the surrounding
+  text tall, at any size: a 13px cell, a label, a 22px key figure.
+- **`DetailGlance loading`**: the key figures keep their labels and icons, a
+  bar stands in for each figure (and its sub-line). For an app's own tile, a
+  `SkeletonLine` where the figure goes.
+- **`FieldGridSkeleton`**: label and value pairs in 1–4 columns, as read-only
+  facts or form fields, for a dialog's body.
+- **`ChartSkeleton`**: a block of the chart's height, with a title line and
+  legend keys. **`TextSkeleton`**: lines of varying width, or a feed of
+  entries with an avatar or icon before each.
+- **`BusyNote`**: a small spinner and a line of text in a polite live region
+  («Sjekker …», «Laster opp 2 av 5 …»), for work that runs while the page
+  stays usable.
+- **`SkeletonRegion`**: one «Laster» for placeholders a page puts together.
+  Every skeleton is announced once (`aria-busy` and one visually hidden
+  label, `UI_LABELS.loading`), never once per bar, and is quiet inside a
+  busy region.
+
+**Fixes**
+- **DataTable's table skeleton is busy**: it had no `aria-busy`; only the
+  card skeleton did. It is a `TableSkeleton` now, announced like the cards.
+- **Skeletons stand still for less motion.** OpenVue's shimmer swept across
+  every skeleton whatever the reader asked; under `prefers-reduced-motion:
+  reduce` it no longer moves (ListRowSkeleton and DetailPageLayout's too).
+  The busy note's spinner turns only without that preference.
+
+**To take it**: bump the tag. Nothing else: it is additive, and no word is
+added to `UI_LABELS` (the skeletons say the existing `loading`). Pages adopt
+the parts where they load:
+- **utleie**: the OpenVue tables take skeleton rows (and drop their
+  `:loading` mask and the «Henter …» row), `KpiKort` a `SkeletonLine`, the
+  dialogs `FieldGridSkeleton`, the reports `ChartSkeleton`, the activity feed
+  `TextSkeleton`, its checks and uploads `BusyNote`.
+- **customer-portal**, **trygg-jobb**: nothing to change; the same parts
+  where a page loads into its own shape.
 
 ## 0.14.1 — 2026-12-08
 

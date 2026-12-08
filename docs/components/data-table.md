@@ -107,7 +107,8 @@ Loading, failed, empty and "nothing matches" belong to the table, not the
 page. Pick one above to see it.
 
 **Rules**
-- Loading shows grey placeholder rows in the list's own shape.
+- Loading shows grey placeholder rows in the list's own shape, only until
+  the first rows arrive (see [Loading states](./loading.html)).
 - Failed says so in a sentence, with «Prøv igjen». A missing permission gets
   its own sentence. Never show an error code.
 - Empty names the state in its title («Ingen leieavtaler ennå»), then one

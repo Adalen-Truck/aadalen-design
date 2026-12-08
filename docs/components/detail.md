@@ -286,6 +286,7 @@ import { DetailGlance, DetailGlanceItem } from "@aadalen/ui";
 | `variant` | On `DetailGlance`: `strip` (default) or `cards`, one card per figure, two across on a phone |
 | `fit` | On `DetailGlance`'s strip: items sized to content; label / value rows below 640px |
 | `rule-top` | Off when the title block already draws a rule |
+| `loading`, `loading-label` | On `DetailGlance`: the labels stay, a bar stands in for each figure, announced once. See [Loading states](./loading.html#key-figures) |
 
 Under a record page's title the strip keeps its own space above; straight in
 `PageLayout` it takes the layout's gap instead.

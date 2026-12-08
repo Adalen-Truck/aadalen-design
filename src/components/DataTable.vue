@@ -68,7 +68,6 @@
  */
 import { computed, getCurrentInstance, ref, type Component, type Ref, unref, useSlots, watch } from "vue";
 import Button from "openvue/button";
-import Skeleton from "openvue/skeleton";
 
 import Select from "openvue/select";
 
@@ -92,6 +91,7 @@ import {
 } from "./data-table-filters";
 import { cardListClass, extractStatusCode, resolveErrorCopy, type CardColumns, type CardGap } from "./data-table-state";
 import ListRowSkeleton from "./list/ListRowSkeleton.vue";
+import TableSkeleton from "./loading/TableSkeleton.vue";
 import {
     FlexRender,
     useTable,
@@ -592,12 +592,6 @@ function isActiveRow (row: TData, index: number): boolean {
     return props.activeRowKey !== undefined && String(getRowKey(row, index)) === String(props.activeRowKey);
 }
 
-function colKey (col: DataTableColumnDef<TData>, index: number): string {
-    if (typeof col.id === "string") return col.id;
-    if (typeof col.header === "string") return col.header;
-    return String(index);
-}
-
 function getRowKey (row: TData, index: number): string | number {
     if (props.rowKey) {
         return props.rowKey(row);
@@ -850,56 +844,13 @@ function getRowKey (row: TData, index: number): string | number {
         <ListRowSkeleton :count="6" />
       </slot>
     </ul>
-    <!-- Table skeleton -->
-    <div
+    <!-- Table skeleton: announced once, as the card skeleton is (0.15.0;
+         it had no aria-busy before). -->
+    <TableSkeleton
       v-else-if="isLoading && !hasRows"
-      class="overflow-auto rounded-[var(--radius-card)] border border-border bg-paper shadow-[var(--shadow-card)]"
-    >
-      <table class="min-w-full text-sm">
-        <thead>
-          <tr>
-            <th
-              v-if="showStatusColumn"
-              class="w-1 border-b border-border bg-paper py-3 pl-4 pr-0"
-            />
-            <th
-              v-for="(col, ci) in columns"
-              :key="colKey(col, ci)"
-              class="border-b border-border bg-paper px-4 py-3"
-            >
-              <Skeleton
-                height="0.75rem"
-                width="5rem"
-              />
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr
-            v-for="n in 5"
-            :key="n"
-            class="bg-paper"
-          >
-            <td
-              v-if="showStatusColumn"
-              class="border-b border-border-2 py-3 pl-4 pr-0"
-            >
-              <Skeleton
-                height="1.5rem"
-                width="0.25rem"
-              />
-            </td>
-            <td
-              v-for="(col, ci) in columns"
-              :key="colKey(col, ci)"
-              class="border-b border-border-2 px-4 py-3"
-            >
-              <Skeleton height="1rem" />
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+      :columns="columns.length"
+      :status="showStatusColumn"
+    />
     <EmptyState
       v-else-if="isError"
       :description="errorStateDescription"

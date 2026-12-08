@@ -262,6 +262,8 @@ when the cards arrive.
 **Rules**
 - Shape the loading rows like the cards: the same picture, lines, figures
   and status.
+- Only for the first load: a list that is fetched again keeps its cards.
+  More in [Loading states](./loading.html).
 
 ::: details For developers
 

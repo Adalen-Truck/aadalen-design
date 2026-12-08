@@ -2,8 +2,6 @@
 // inside the portal's own shell (AppShellLayout + SidebarMenu), with OpenVue
 // set up exactly as an app sets it up.
 import OpenVue from "openvue/config";
-import ConfirmationService from "openvue/confirmationservice";
-import Ripple from "openvue/ripple";
 import ToastService from "openvue/toastservice";
 import type { Theme } from "vitepress";
 import { createMemoryHistory, createRouter } from "vue-router";
@@ -37,9 +35,6 @@ export default {
     enhanceApp ({ app }) {
         app.use(OpenVue, { theme: { preset: LisaPreset, options: lisaThemeOptions } });
         app.use(ToastService);
-        app.use(ConfirmationService);
-        // The sidebar uses v-ripple; an app registers it (the portal through its auto-import resolver).
-        app.directive("ripple", Ripple);
         app.use(createKitRouter());
         app.provide(UI_LABELS, NB_UI_LABELS);
         app.component("Demo", Demo);

@@ -29,6 +29,22 @@ export { default as ListRowThumb } from "./components/list/ListRowThumb.vue";
 export { default as ListRowIcon } from "./components/list/ListRowIcon.vue";
 export { default as ListRowDate } from "./components/list/ListRowDate.vue";
 export { default as ListRowSkeleton } from "./components/list/ListRowSkeleton.vue";
+export { default as SkeletonRegion } from "./components/loading/SkeletonRegion.vue";
+export { default as SkeletonLine } from "./components/loading/SkeletonLine.vue";
+export { default as TableSkeleton } from "./components/loading/TableSkeleton.vue";
+export { default as FieldGridSkeleton } from "./components/loading/FieldGridSkeleton.vue";
+export { default as ChartSkeleton } from "./components/loading/ChartSkeleton.vue";
+export { default as TextSkeleton } from "./components/loading/TextSkeleton.vue";
+export { default as BusyNote } from "./components/loading/BusyNote.vue";
+export {
+    skeletonRows,
+    isSkeletonRow,
+    type SkeletonRow,
+    type SkeletonLineAlign,
+    type TableSkeletonDensity,
+    type FieldGridSkeletonVariant,
+    type TextSkeletonLead
+} from "./components/loading/skeleton";
 export { default as Callout } from "./components/Callout.vue";
 export { default as FormField } from "./components/FormField.vue";
 export { formFieldDescribedBy, formFieldIds } from "./components/form-field";
@@ -73,6 +89,8 @@ export {
     notifyError,
     notifyInfo
 } from "./notifications";
+
+export { ConfirmHost, clearConfirms, confirmAction, type ConfirmRequest } from "./confirm";
 
 export { useIsMobile, useMediaQuery } from "./composables/useIsMobile";
 export { useKeyboardOpen } from "./composables/useKeyboardOpen";

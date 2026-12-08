@@ -30,6 +30,7 @@ export const CATALOGUE_GROUPS = [
     "Record pages",
     "Forms and dialogs",
     "Feedback",
+    "Loading",
     "Phone"
 ] as const;
 
