@@ -72,7 +72,9 @@ import Skeleton from "openvue/skeleton";
 
 import Select from "openvue/select";
 
+import { RouterLink, useRouter, type RouteLocationRaw } from "vue-router";
 import { matchesSearch } from "../search";
+import { isRowControlClick } from "./data-table-row";
 import ActiveFilterChips from "./ActiveFilterChips.vue";
 import EmptyState from "./EmptyState.vue";
 import ListToolbar from "./ListToolbar.vue";
@@ -135,6 +137,13 @@ type Props = {
      * anywhere on the row opens it with a mouse or a finger.
      */
     onRowClick?: (row: TData) => void
+    /**
+     * Where a row leads, for a row that opens a page (0.14.1). The open control in
+     * its last cell is then a real link, so ctrl-, cmd- and middle-click open the
+     * record in a new tab, and a click anywhere else on the row navigates there.
+     * A row's own links, buttons and fields stay theirs either way.
+     */
+    rowTo?: (row: TData) => RouteLocationRaw
     /**
      * What a row is called, for its open button's accessible name («Åpne Ola
      * Nordmann»). Defaults to the first column's text.
@@ -350,7 +359,8 @@ const errorValue = computed(() => {
     const fromLiveQuery = props.useLiveQuery?.error?.value;
     return fromProp ?? fromLiveQuery ?? statusValue.value;
 });
-const isClickable = computed(() => Boolean(props.onRowClick));
+const isClickable = computed(() => Boolean(props.onRowClick || props.rowTo));
+const router = useRouter();
 
 // A retry affordance only makes sense when the consumer wired an `@retry`
 // handler; detect it on the current instance's vnode props.
@@ -546,7 +556,29 @@ function renderCellValue (value: unknown): string {
 }
 
 function handleRowClick (row: TData): void {
+    if (props.rowTo) {
+        void router?.push(props.rowTo(row));
+        return;
+    }
     props.onRowClick?.(row);
+}
+
+/**
+ * A click on the row itself. A click that lands on one of the row's own controls
+ * (a link, a button, a checkbox, a field) is that control's, and a click that ends
+ * a text selection is the reader copying, not opening. With `rowTo`, ctrl-, cmd-,
+ * shift- and middle-click open the row in a new tab, as its link would.
+ */
+function onRowEvent (event: MouseEvent, row: TData): void {
+    if (!isClickable.value || isRowControlClick(event)) return;
+    const newTab = event.ctrlKey || event.metaKey || event.shiftKey || event.button === 1;
+    if (props.rowTo && newTab) {
+        const href = router?.resolve(props.rowTo(row)).href;
+        if (href) window.open(href, "_blank", "noopener");
+        return;
+    }
+    if (event.button !== 0) return;
+    handleRowClick(row);
 }
 
 function colKey (col: DataTableColumnDef<TData>, index: number): string {
@@ -1006,7 +1038,8 @@ function getRowKey (row: TData, index: number): string | number {
                   <tr
                     class="dt-row bg-paper"
                     :class="isClickable ? 'cursor-pointer' : undefined"
-                    @click="isClickable && handleRowClick(row.original)"
+                    @auxclick="onRowEvent($event, row.original)"
+                    @click="onRowEvent($event, row.original)"
                   >
                     <td
                       v-if="showStatusColumn"
@@ -1050,7 +1083,21 @@ function getRowKey (row: TData, index: number): string | number {
                       v-if="isClickable"
                       class="border-b border-border-2 px-4 py-3 text-right text-text-3"
                     >
+                      <RouterLink
+                        v-if="rowTo"
+                        :aria-label="uiLabels.openRow(rowName(row))"
+                        class="tap-target relative inline-grid size-7 place-items-center rounded-control text-text-3 outline-none hover:text-text focus-visible:bg-accent-soft focus-visible:text-accent"
+                        data-row-open
+                        :to="rowTo(row.original)"
+                        @click.stop
+                      >
+                        <span
+                          aria-hidden="true"
+                          class="pi pi-chevron-right text-xs!"
+                        />
+                      </RouterLink>
                       <button
+                        v-else
                         :aria-label="uiLabels.openRow(rowName(row))"
                         class="tap-target relative inline-grid size-7 place-items-center rounded-control text-text-3 outline-none hover:text-text focus-visible:bg-accent-soft focus-visible:text-accent"
                         data-row-open
