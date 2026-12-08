@@ -112,8 +112,8 @@ defineEmits<{
 }>();
 
 const isMobile = useIsMobile();
-/** One column (≤ 1080px): the actions leave the side column for the title block. */
-const isStacked = useMediaQuery("(max-width: 1080px)");
+/** One column (narrower than 1080px, `max-detail:`): the actions leave the side column for the title block. */
+const isStacked = useMediaQuery("(width < 1080px)");
 /** Skeleton buttons in the phone's placeholder bar while the record loads. */
 const loadingBarButtons = computed(() => Math.min(2, Math.max(1, props.loadingActions)));
 
@@ -205,11 +205,11 @@ const titleInNav = useTitleUnderNav(useTemplateRef<HTMLElement>("mobileTitle"));
     data-detail-page
   >
     <div
-      class="grid w-full max-w-[1680px] grid-cols-[minmax(0,1fr)_var(--detail-aside)] max-[1080px]:grid-cols-1"
+      class="grid w-full max-w-[1680px] grid-cols-[minmax(0,1fr)_var(--detail-aside)] max-detail:grid-cols-1"
       data-detail-grid
       :style="{ '--detail-aside': `${asideWidth}px` }"
     >
-      <div class="min-w-0 pt-[26px] pr-9 pb-16 pl-10 max-[1080px]:px-10 max-[1080px]:pt-6 max-[1080px]:pb-8">
+      <div class="min-w-0 pt-[26px] pr-9 pb-16 pl-10 max-detail:px-10 max-detail:pt-6 max-detail:pb-8">
         <header :class="titleRule ? 'border-b border-border pb-6' : 'pb-1.5'">
           <h1
             :aria-busy="loading || undefined"
@@ -245,8 +245,8 @@ const titleInNav = useTitleUnderNav(useTemplateRef<HTMLElement>("mobileTitle"));
       </div>
 
       <aside
-        class="min-w-0 border-l border-border pb-12 @min-[1681px]/detail:border-r max-[1080px]:border-l-0 max-[1080px]:border-t"
-        :class="asidePadded ? 'px-7 max-[1080px]:px-10' : 'max-[1080px]:px-4'"
+        class="min-w-0 border-l border-border pb-12 @min-[1681px]/detail:border-r max-detail:border-l-0 max-detail:border-t"
+        :class="asidePadded ? 'px-7 max-detail:px-10' : 'max-detail:px-4'"
       >
         <!-- Primary actions head the side column: at most one primary, the rest
              ghost, all full width. The side column draws no horizontal rules —
@@ -258,7 +258,7 @@ const titleInNav = useTitleUnderNav(useTemplateRef<HTMLElement>("mobileTitle"));
              a different width, and «Mer ⋯» hung at the bottom on its own. -->
         <div
           v-if="!isStacked && $slots.actions"
-          class="flex flex-col gap-2 pt-6 [&_.p-button]:w-full [&_.p-button:not(.p-button-text)]:justify-center [&_.p-button-text]:justify-start [&_.p-button-text]:px-3 [&_.p-button-text]:font-medium [&_.p-button-text+.p-button-text]:-mt-1.5 [&_.p-button:not(.p-button-text)+.p-button-text]:mt-2"
+          class="flex flex-col gap-2 pt-6 [&_.p-button]:w-full [&_.p-button:not(.p-button-text)]:justify-center [&_.p-button-text]:justify-start [&_.p-button-text]:px-3 [&_.p-button-text]:font-normal [&_.p-button-text+.p-button-text]:-mt-1.5 [&_.p-button:not(.p-button-text)+.p-button-text]:mt-2"
           :class="asidePadded ? '' : 'px-6'"
           data-page-actions
         >

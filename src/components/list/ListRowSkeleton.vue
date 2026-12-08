@@ -77,7 +77,7 @@ const grid = computed(() => listRowGridClass(props.lead !== "none", hasColumns.v
         <span class="grid min-w-0 content-center gap-0.5 [grid-area:text]">
           <span
             v-if="lines === 3"
-            class="flex h-lh items-center text-[12.5px]"
+            class="flex h-lh items-center text-caption"
           >
             <Skeleton
               height="0.75rem"
@@ -90,7 +90,7 @@ const grid = computed(() => listRowGridClass(props.lead !== "none", hasColumns.v
               width="65%"
             />
           </span>
-          <span class="flex h-lh items-center text-[13px]">
+          <span class="flex h-lh items-center text-meta">
             <Skeleton
               height="0.8125rem"
               width="45%"
@@ -105,9 +105,9 @@ const grid = computed(() => listRowGridClass(props.lead !== "none", hasColumns.v
           <span
             v-for="f in figures"
             :key="f"
-            class="grid justify-items-end text-[13px] list-row-folded:mt-1 list-row-wide:w-28 list-row-wide:gap-0.5"
+            class="grid justify-items-end text-meta list-row-folded:mt-1 list-row-wide:w-28 list-row-wide:gap-0.5"
           >
-            <span class="hidden h-lh items-center text-[11.5px] list-row-wide:flex">
+            <span class="hidden h-lh items-center text-xs list-row-wide:flex">
               <Skeleton
                 height="0.625rem"
                 width="4rem"

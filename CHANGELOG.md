@@ -3,6 +3,128 @@
 Each version says what changed and what an app must do to take it.
 See *Releasing* in the README for what a major, minor or patch means.
 
+## 0.14.0 — 2026-12-08
+
+The kit's audit, every finding fixed: accessibility first, then the type
+scale, the breakpoints, the cascade and the tests.
+
+**Accessibility**
+- **Focus is visible on every button.** A primary button's focus ring was
+  accent-soft (1.15:1 on paper) and a danger button's danger-bg (1.17:1);
+  both are the solid outline now (8.98:1, and the danger text colour).
+- **An empty field's edge holds 3:1.** `border-strong` is #8c9094 (3.2:1 on
+  paper), was #b4b8bc (2.0:1).
+- **DataTable's clickable rows stay table rows.** `<tr role="button">` hid the
+  cells and their headings from a screen reader and the links inside them from
+  the keyboard. A click on the row still opens it; its last cell has a real
+  button named «Open <row>» for the keyboard. New: `row-label`, and
+  `UI_LABELS.openRow`.
+- **DataTable's status mark can be named**: `statusAccessor` may return
+  `{ tone, label }`; the label is read out and shown as a tooltip.
+- **FilterChips is a radio group**: `role="radio"` chips with `aria-checked`,
+  one Tab stop, arrow keys, Home and End. **MoreActions** reports
+  `aria-expanded` and the menu it controls.
+- **BottomSheet**: named by its title whether the prop or the `#title` slot
+  draws it; a sheet reopened during its exit no longer unmounts while open.
+- **Reduced motion**: BottomSheet and SelectionActionBar fade instead of
+  sliding, like every other animation in the kit.
+- **What readers use comes back**: pull-to-refresh, a link's long-press menu,
+  and copying a page title or a breadcrumb.
+- **Light only, declared**: `color-scheme: light`, and the head says
+  `only light`, so a browser's automatic dark theme leaves the page alone.
+  The dormant dark palette is gone.
+
+**Type**
+- **No px text sizes.** Three held steps join the scale, `text-micro` (11px),
+  `text-meta` (13px) and `text-lead` (17px), and every px size in the
+  components moved to its nearest step. Icons and two marks in fixed tiles keep
+  px. Small shifts: 13.5px chips and crumbs are 13px, 14.5px is 14px, 16 and
+  16.5px titles are 17px, a record's title is `text-h1`.
+- **Two weights**, Regular and Demi, the two Avenir Next files. The kit's
+  `font-medium` is `font-normal` and `font-bold` `font-semibold`, which is
+  what was drawn; display and h1 are 600. The active phone tab is Demi and
+  the idle ones Regular (they looked alike).
+
+**Layout**
+- **Density follows the pointer**: the denser computer sizes need
+  `(min-width: 1024px) and (pointer: fine)`, so an iPad in landscape keeps a
+  tablet's. The 44px hit area applies on `(any-pointer: coarse)`, touch
+  laptops included.
+- **Named breakpoints**: `md` is 761px, where `mobile:` ends (Tailwind's 768px
+  left a band); `max-detail:` (1080px), `max-crumbs:` (1100px) and
+  `max-glance:` (1180px) replace the components' own widths.
+
+**Cascade and tokens**
+- **The kit's component rules are in `@layer components`**: above OpenVue,
+  below utilities. A utility class on a kit surface now wins without `!`.
+- New tokens `bg-scrim`, `shadow-sheet`, `shadow-float`; `--glass-fill` and
+  `--glass-blur` are gone (unused). The sidebar loses a `v-ripple` that did
+  nothing.
+
+**Tests**: `test/components/` mounts BottomSheet, DataTable, FilterChips and
+MoreActions (Vue Test Utils, happy-dom); guards for focus rings, non-text
+contrast, px text, weights and breakpoints.
+
+**To take it**: bump the tag, then:
+- **Tests that find a filter chip as a button** find it as a radio:
+  `getByRole("radio", { name })` and `toBeChecked()` / `aria-checked`.
+  TryggJobb: `e2e/avvik.spec.ts:209`, `e2e/oversikt.spec.ts:93` (check what
+  the chip is). customer-portal: `SyncTabChips.vue:22` queries
+  `[aria-pressed='true']` inside a FilterChips row: make it
+  `[aria-checked='true']`.
+- **Tests that focus or press a table row** use its open button:
+  `getByRole("button", { name: "Åpne …" })`. Add `openRow` to the app's
+  `UI_LABELS` (``name => `Åpne ${name}` ``).
+- **An app's own CSS** that restyled a kit surface now wins over the kit
+  (the kit's rules are layered); an app's `!` written against the kit can go.
+- An app's `md:` moves from 768 to 761px; its own `font-medium`/`font-bold`
+  draw as before but are worth moving to the two weights.
+- TryggJobb's axe gates pass with this version (160 passed, 2 skipped).
+
+## 0.13.0 — 2026-12-08
+
+Reading text holds its size on a computer, and the root follows the reader's
+browser size.
+
+- **The root is 87.5% from 1024px, not 14px.** A px root overrode the text
+  size a reader set in their browser (WCAG 1.4.4); a percentage follows it,
+  and is 14px at the default. Spacing, controls and headings are as dense as
+  in 0.10.0.
+- **Text is no longer shrunk with the layout.** 0.10.0 made everything in rem
+  an eighth smaller on a computer, text too, so `text-sm` was 12.25px,
+  `text-xs` 10.5px, a status pill 10.5px and body text in rem 13px: most of an
+  app's text. A new `--type-hold` (8/7 on a computer) brings `text-xs` (12px),
+  `text-sm` (14px), `text-caption` (12.5px), `text-body` (15px) and `text-h4`
+  (15.5px) back to their tablet size on every screen. Headings, display and
+  `text-base` and up still take the density.
+- **`body` is `var(--text-body)`**: 15px as before, in rem.
+- **Fields and buttons' text is `--control-font-size`**: 15px on a tablet,
+  14px on a computer (13px in 0.10.0–0.12.2).
+- **The preset's small sizes hold too**: a `Tag` is `--text-xs` (12px, was
+  10.5px on a computer) and a small button `--text-sm` (14px, was 12.25px).
+- **A text floor**: mixed-case text in the kit is 12px or more, uppercase
+  labels 11px or more. The status badge's compact size, a list row's figure
+  labels and the skeleton's are `text-xs` (were 11.5px); the page eyebrow, a
+  list row's date month and its tag are 11px (were 10px).
+  `test/type-scale.spec.ts` guards the floor, the percentage root and the held
+  steps.
+- `DataTable`'s cells and `SidebarMenu`'s items say `text-sm` only: the
+  `lg:text-base` that kept them at 14px on a computer is no longer needed.
+
+**To take it**: bump the tag. Text in `text-sm` and `text-xs` grows on a
+computer and pages get a little longer; look at the dense ones (tables, the
+dashboard's charts, chips) for text that no longer fits a fixed height.
+- **customer-portal**: the browser suite reads rem off the root (`rem()`), so
+  it holds; tests that measured a `text-sm`/`text-xs` box in px on a computer
+  will see the new size.
+- **utleie**: its own `html { font-size: 14px }` (`apps/web/src/styles/styles.css`)
+  overrides the kit at every width, so below 1024px its small text stays
+  shrunk. Drop it, or make it 87.5%, and let the kit decide.
+- **trygg-jobb**: nothing besides the bump; its axe gates pass with this
+  version (150 passed).
+- Every app: a `text-[Npx]` of its own stays the same size; move small ones
+  to `text-xs`/`text-caption`.
+
 ## 0.12.2 — 2026-12-08
 
 **Fix**

@@ -53,7 +53,7 @@ import { LisaPreset, lisaThemeOptions } from "@aadalen/ui/preset";
 
 | | What the preset sets |
 | --- | --- |
-| Height | 2.5rem: 35px on a computer (from 1024px, where the root is 14px), 40px on a tablet; 46px fields and 42px buttons on a phone (≤760px), from `--control-padding-y` and `--button-padding-y` in `theme.css`. In a list's toolbar on a computer, 32px (`--toolbar-control-height`) |
+| Height | 2.5rem: 35px on a computer (from 1024px, where the root is 87.5%), 40px on a tablet; 46px fields and 42px buttons on a phone (≤760px), from `--control-padding-y` and `--button-padding-y` in `theme.css`. In a list's toolbar on a computer, 32px (`--toolbar-control-height`) |
 | Text | 15px; 16px in fields on a phone, so iOS does not zoom on focus |
 | Corners | `--radius-control` (10px) |
 | Primary | `--color-accent`, darker on hover and press |

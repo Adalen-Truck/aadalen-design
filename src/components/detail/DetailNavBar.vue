@@ -77,7 +77,7 @@ const labels = useUiLabels();
          from assistive tech. -->
     <span
       aria-hidden="true"
-      class="min-w-0 flex-1 truncate font-display text-[17px] font-semibold text-text transition-opacity duration-200 motion-reduce:transition-none"
+      class="min-w-0 flex-1 truncate font-display text-lead font-semibold text-text transition-opacity duration-200 motion-reduce:transition-none"
       :class="titleShown ? 'opacity-100' : 'opacity-0'"
       data-detail-nav-title
     >{{ title }}</span>

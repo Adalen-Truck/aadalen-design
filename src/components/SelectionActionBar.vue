@@ -35,10 +35,10 @@ const footerClearance = computed(() =>
      pads for the dock; a MobileActionBar reserves its own height). -->
 <template>
   <Transition
-    enter-active-class="transition-transform duration-200 ease-out"
-    enter-from-class="translate-y-full"
-    leave-active-class="transition-transform duration-150 ease-out"
-    leave-to-class="translate-y-full"
+    enter-active-class="transition-transform duration-200 ease-out motion-reduce:transition-opacity"
+    enter-from-class="translate-y-full motion-reduce:translate-y-0 motion-reduce:opacity-0"
+    leave-active-class="transition-transform duration-150 ease-out motion-reduce:transition-opacity"
+    leave-to-class="translate-y-full motion-reduce:translate-y-0 motion-reduce:opacity-0"
   >
     <!-- left offset by --app-rail (AppShellLayout) so it clears the desktop
          sidebar instead of overlaying it; 0 on mobile. The shared bottom-chrome

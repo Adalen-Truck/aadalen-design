@@ -172,7 +172,7 @@ const uiLabels = useUiLabels();
       >
         <!-- w-full: the header is now a flex row (to centre the bar within its
              min-height), so the toolbar has to be told to span it. -->
-        <Toolbar :pt="{ root: 'w-full! px-4! py-3! md:px-6! lg:px-8! bg-transparent! border-0!' }">
+        <Toolbar :pt="{ root: 'w-full px-4 py-3 md:px-6 lg:px-8 bg-transparent border-0' }">
           <template #start>
             <div class="flex items-center gap-3">
               <div class="lg:hidden">

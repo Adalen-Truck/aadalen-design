@@ -75,8 +75,8 @@ function dotClass (step: DetailTrackerStep): string {
         :class="[
           textClass(step),
           across === '@[560px]'
-            ? '@[560px]:px-2 @[560px]:pt-7 @[560px]:pb-0 @[560px]:text-center @[560px]:text-[13.5px]'
-            : '@[480px]:px-2 @[480px]:pt-7 @[480px]:pb-0 @[480px]:text-center @[480px]:text-[13.5px]'
+            ? '@[560px]:px-2 @[560px]:pt-7 @[560px]:pb-0 @[560px]:text-center @[560px]:text-meta'
+            : '@[480px]:px-2 @[480px]:pt-7 @[480px]:pb-0 @[480px]:text-center @[480px]:text-meta'
         ]"
       >
         <!-- The connector to the next step: down when narrow; across when wide,
@@ -107,7 +107,7 @@ function dotClass (step: DetailTrackerStep): string {
         <b class="block font-semibold text-pretty wrap-break-word">{{ step.label }}</b>
         <span
           v-if="step.note"
-          class="mt-0.5 block text-[13px] text-pretty text-text-3"
+          class="mt-0.5 block text-meta text-pretty text-text-3"
         >{{ step.note }}</span>
         <span
           v-if="step.state !== 'todo'"
@@ -118,7 +118,7 @@ function dotClass (step: DetailTrackerStep): string {
 
     <div
       v-if="$slots.footer"
-      class="mt-5 grid gap-1.5 border-t border-border-2 pt-4 text-[13.5px] text-text-2"
+      class="mt-5 grid gap-1.5 border-t border-border-2 pt-4 text-meta text-text-2"
     >
       <slot name="footer" />
     </div>

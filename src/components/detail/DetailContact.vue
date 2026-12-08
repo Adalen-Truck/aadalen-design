@@ -21,13 +21,13 @@ const initials = computed(() =>
   <div class="flex min-w-0 items-center gap-3 py-1">
     <span
       aria-hidden="true"
-      class="grid size-9 shrink-0 place-items-center rounded-full bg-accent/12 text-[12.5px] font-bold text-accent-ink"
+      class="grid size-9 shrink-0 place-items-center rounded-full bg-accent/12 text-caption font-semibold text-accent-ink"
     >{{ initials }}</span>
     <span class="min-w-0">
-      <span class="block truncate text-[14.5px] font-medium text-text">{{ name }}</span>
+      <span class="block truncate text-sm font-normal text-text">{{ name }}</span>
       <span
         v-if="role"
-        class="block truncate text-[13px] text-text-3"
+        class="block truncate text-meta text-text-3"
       >{{ role }}</span>
     </span>
   </div>

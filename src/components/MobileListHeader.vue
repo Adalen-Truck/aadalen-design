@@ -68,7 +68,7 @@ const searchOpen = shallowRef(false);
            tabs) used to render an empty h1, a second one on the page. -->
       <h1
         v-if="title"
-        class="min-w-0 flex-1 truncate text-2xl font-bold text-text"
+        class="min-w-0 flex-1 truncate text-2xl font-semibold text-text"
         :class="searchOpen && searchable ? 'sr-only' : ''"
       >
         {{ title }}
@@ -93,7 +93,7 @@ const searchOpen = shallowRef(false);
          is called. -->
     <p
       v-if="subtitle"
-      class="-mt-1 min-w-0 truncate px-4 pb-2.5 text-[13px] leading-snug text-text-2"
+      class="-mt-1 min-w-0 truncate px-4 pb-2.5 text-meta leading-snug text-text-2"
       data-list-bar-subtitle
     >
       {{ subtitle }}

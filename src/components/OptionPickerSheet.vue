@@ -98,7 +98,7 @@ const showFooter = computed(() => props.multi || showClearOnly.value);
       >
         <button
           :aria-pressed="isChecked(option.value)"
-          class="tap-press flex w-full items-center justify-between gap-3 rounded-control px-3 py-3 text-left text-[15px]"
+          class="tap-press flex w-full items-center justify-between gap-3 rounded-control px-3 py-3 text-left text-body"
           :class="isChecked(option.value) ? 'text-text' : 'text-text-2'"
           type="button"
           @click="toggle(option.value)"
@@ -107,7 +107,7 @@ const showFooter = computed(() => props.multi || showClearOnly.value);
           <span class="flex shrink-0 items-center gap-3">
             <span
               v-if="option.count !== undefined"
-              class="text-[13px] tabular-nums text-text-3"
+              class="text-meta tabular-nums text-text-3"
             >{{ option.count }}</span>
             <i
               v-if="isChecked(option.value)"

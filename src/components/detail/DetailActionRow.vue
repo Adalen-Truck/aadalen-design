@@ -62,7 +62,7 @@ const linkAttrs = computed(() => {
     <span class="flex min-w-0 flex-1 flex-col gap-px">
       <span
         v-if="label"
-        class="text-[12.5px] leading-tight text-text-3"
+        class="text-caption leading-tight text-text-3"
       >{{ label }}</span>
       <span
         class="truncate"

@@ -57,7 +57,7 @@ const resetName = computed(() => props.resetLabel ?? uiLabels.value.resetFilters
       v-for="(chip, index) in chips"
       :key="`${index}:${chip.key}`"
       :aria-label="`${uiLabels.removeFilter}: ${chip.label}`"
-      class="tap-press tap-target relative flex h-8 max-w-full shrink-0 items-center gap-1.5 rounded-control border border-accent/25 bg-accent-soft pl-3 pr-2.5 text-[13px] font-semibold text-accent-ink transition-colors hover:border-accent"
+      class="tap-press tap-target relative flex h-8 max-w-full shrink-0 items-center gap-1.5 rounded-control border border-accent/25 bg-accent-soft pl-3 pr-2.5 text-meta font-semibold text-accent-ink transition-colors hover:border-accent"
       type="button"
       @click="emit('remove', chip)"
     >

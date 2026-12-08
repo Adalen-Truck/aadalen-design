@@ -39,7 +39,7 @@ const rowClass = computed(() => {
     </dt>
     <dd
       class="min-w-0 wrap-break-word mobile:flex mobile:min-h-11 mobile:items-center mobile:justify-end mobile:border-b mobile:border-border-2 mobile:text-right"
-      :class="[empty ? 'text-text-3' : 'text-text', mono ? 'font-mono text-[13px]' : 'tabular-nums']"
+      :class="[empty ? 'text-text-3' : 'text-text', mono ? 'font-mono text-meta' : 'tabular-nums']"
     >
       <slot>{{ value }}</slot>
     </dd>
@@ -51,15 +51,15 @@ const rowClass = computed(() => {
     v-else
     :class="rowClass"
   >
-    <dt :class="layout === 'rows' ? 'max-w-[55%] text-text-2' : 'text-[13px] font-medium text-text-2'">
+    <dt :class="layout === 'rows' ? 'max-w-[55%] text-text-2' : 'text-meta font-normal text-text-2'">
       {{ label }}
     </dt>
     <dd
       class="min-w-0 wrap-break-word"
       :class="[
-        layout === 'rows' ? 'text-right font-medium' : 'text-[14.5px]',
+        layout === 'rows' ? 'text-right font-normal' : 'text-sm',
         empty ? 'text-text-3' : 'text-text',
-        mono ? 'font-mono text-[13.5px]' : 'tabular-nums'
+        mono ? 'font-mono text-meta' : 'tabular-nums'
       ]"
     >
       <slot>{{ value }}</slot>
