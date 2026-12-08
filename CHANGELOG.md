@@ -3,6 +3,15 @@
 Each version says what changed and what an app must do to take it.
 See *Releasing* in the README for what a major, minor or patch means.
 
+## 0.12.2 — 2026-12-08
+
+**Fix**
+- **A key-figure card's label wraps instead of being cut off.** Two cards
+  across a phone left «Manglende kompetanse» as «Manglen…» and «Åpne
+  vedlikeholdsoppgaver» as «Åpne vedlik…» (TryggJobb's comparison with its old
+  app, which wrapped them). The label now takes a second line when it needs
+  one; the figure and the sub-line still truncate. Nothing to change in an app.
+
 ## 0.12.1 — 2026-12-08
 
 **Fix**
