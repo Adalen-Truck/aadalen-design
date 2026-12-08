@@ -361,20 +361,22 @@ header.sticky h1 {
     --control-height: 2.875rem;
   }
 }
+/* Only the default size: `size="small"` and `size="large"` keep OpenVue's own
+   text and line, as buttons always did. A small field (a filter in a table
+   header) took the 15px text and the 24px line too and grew past its column.
+   InputNumber, DatePicker and AutoComplete draw an InputText, so their input
+   carries `.p-inputtext` and its size class. */
 @media (min-width: 761px) {
-  .p-inputtext,
-  .p-textarea,
-  .p-select-label,
-  .p-multiselect-label,
-  .p-inputnumber-input,
-  .p-datepicker-input,
-  .p-autocomplete-input,
+  .p-inputtext:not(.p-inputtext-sm, .p-inputtext-lg),
+  .p-textarea:not(.p-textarea-sm, .p-textarea-lg),
+  .p-select:not(.p-select-sm, .p-select-lg) .p-select-label,
+  .p-multiselect:not(.p-multiselect-sm, .p-multiselect-lg) .p-multiselect-label,
   .p-button:not(.p-button-sm, .p-button-lg) {
     font-size: 0.9375rem;
   }
-  .p-inputtext:not(.p-textarea),
-  .p-select-label,
-  .p-multiselect-label,
+  .p-inputtext:not(.p-textarea, .p-inputtext-sm, .p-inputtext-lg),
+  .p-select:not(.p-select-sm, .p-select-lg) .p-select-label,
+  .p-multiselect:not(.p-multiselect-sm, .p-multiselect-lg) .p-multiselect-label,
   .p-button:not(.p-button-sm, .p-button-lg) .p-button-label {
     line-height: 1.5rem;
   }
