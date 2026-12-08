@@ -3,8 +3,6 @@
 Each version says what changed and what an app must do to take it.
 See *Releasing* in the README for what a major, minor or patch means.
 
-## Unreleased
-
 ## 0.11.0 — 2026-12-08
 
 The phone's chrome, as Edward chose it from mock-ups on the portal's pages.
@@ -90,6 +88,16 @@ so the rest of the page matches. `size="small"` on a page action can go.
 
 ![The portal's Synk before and after: the summary as cards, one size for the actions](changelog/0.10.0-synk.png)
 
+## 0.9.3 — 2026-12-08
+
+- **Small and large fields keep their own size on a desktop.** The desktop
+  rule that gives a field 15px text on a 24px line (0.6.0, "Control density")
+  also caught `size="small"` and `size="large"`: InputText, Textarea, Select,
+  MultiSelect and the InputText inside InputNumber, DatePicker and
+  AutoComplete. A small filter field in a table header grew from 27px to 30px
+  and cut off its placeholder (Utleiepark's Maskinpark). The rule now applies
+  to the default size only, as it always did for buttons. Nothing to change
+  in an app; a small field looks as it did before 0.6.0.
 - **The design site** (`docs/`, design.aadalen.cloud): the profile, the
   tokens and every component live, with the guidelines from the components'
   own comments. No change for the apps.
