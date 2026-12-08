@@ -14,7 +14,7 @@ const rows = [
     <span class="rich-select-trigger w-64">
       <img
         alt=""
-        class="size-6 rounded-md object-contain"
+        class="size-6 rounded-control object-contain"
         :src="symbol"
       >
       <span class="flex-1 truncate font-semibold">Ådalen Truck AS</span>
@@ -37,12 +37,12 @@ const rows = [
           <img
             v-if="row.image"
             alt=""
-            class="size-7 rounded-md object-contain"
+            class="size-7 rounded-control object-contain"
             :src="row.image"
           >
           <span
             v-else
-            class="flex size-7 items-center justify-center rounded-md bg-ink text-micro font-semibold text-paper"
+            class="flex size-7 items-center justify-center rounded-control bg-ink text-micro font-semibold text-paper"
           >{{ row.initials }}</span>
           <span class="flex min-w-0 flex-1 flex-col">
             <span class="truncate font-semibold text-text">{{ row.label }}</span>

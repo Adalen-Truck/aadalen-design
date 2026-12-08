@@ -119,7 +119,7 @@ import Button from "openvue/button";
 | --- | --- |
 | `label`, `icon` | The text; a PrimeIcons class (`pi pi-plus`), right of the label with `icon-pos="right"` |
 | `severity` | None for petrol; `secondary` for grey; `danger` for the muted status red |
-| `outlined`, `text`, `link` | A white button with a hairline edge; an inline petrol action; a link |
+| `variant` | `outlined`: a white button with a hairline edge; `text`: an inline petrol action; `link`: a link. Never the boolean `outlined` / `text` props: they draw at a different height |
 | `size` | `small` in a card's header or a table row; `large` is rare |
 | `loading` | Spins the icon and blocks a second press |
 

@@ -11,20 +11,20 @@ import ButtonGroup from "openvue/buttongroup";
     <Button
       icon="pi pi-print"
       label="Skriv ut"
-      outlined
       severity="secondary"
+      variant="outlined"
     />
     <Button
       icon="pi pi-download"
       label="Last ned PDF"
-      outlined
       severity="secondary"
+      variant="outlined"
     />
     <Button
       icon="pi pi-envelope"
       label="Send på e-post"
-      outlined
       severity="secondary"
+      variant="outlined"
     />
   </ButtonGroup>
 </template>

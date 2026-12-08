@@ -8,8 +8,8 @@ import Divider from "openvue/divider";
     <Button
       icon="pi pi-microsoft"
       label="Logg inn med Microsoft"
-      outlined
       severity="secondary"
+      variant="outlined"
     />
     <Divider align="center">
       <span class="text-sm text-text-2">eller med passord</span>

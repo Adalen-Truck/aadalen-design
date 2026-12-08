@@ -20,7 +20,7 @@ withDefaults(defineProps<{
   <img
     v-if="image"
     alt=""
-    class="shrink-0 rounded-md object-contain"
+    class="shrink-0 rounded-control object-contain"
     :class="size === 'sm' ? 'size-6' : 'size-7'"
     :src="image"
   >
@@ -29,7 +29,7 @@ withDefaults(defineProps<{
   <span
     v-else-if="initials"
     aria-hidden="true"
-    class="flex shrink-0 items-center justify-center rounded-md bg-ink text-micro font-semibold text-paper rich-select-initials"
+    class="flex shrink-0 items-center justify-center rounded-control bg-ink text-micro font-semibold text-paper rich-select-initials"
     :class="size === 'sm' ? 'size-6' : 'size-7'"
     :data-initials="initials"
   />

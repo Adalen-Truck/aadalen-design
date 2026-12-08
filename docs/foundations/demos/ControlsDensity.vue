@@ -39,8 +39,8 @@ const fra = ref<Date>();
     <Button
       icon="pi pi-download"
       label="Eksporter"
-      outlined
       severity="secondary"
+      variant="outlined"
     />
     <Button
       icon="pi pi-plus"
