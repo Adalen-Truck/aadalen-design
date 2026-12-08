@@ -38,7 +38,7 @@ const sides = [
             "The sidebar and the top bar",
             "Popovers and dialogs",
             "A record's actions in its side column",
-            "Fields and buttons 40px tall"
+            "Fields and buttons 40px tall; from 1024px everything an eighth smaller (a 14px root), fields 35px and a list's toolbar 32px"
         ]
     }
 ];

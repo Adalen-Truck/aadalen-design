@@ -308,6 +308,32 @@ body {
   background-color: var(--color-canvas);
 }
 
+/* ─── Desktop density ───────────────────────────────────────────────────────
+   A computer from 1024px wide is a desk tool: the root size is 14px there, so
+   everything the kit and OpenVue size in rem (text, spacing, controls,
+   headings) is an eighth smaller together, while colours and shapes stay.
+   Settled 2026-12-08 when TryggJobb met the portal in the middle (TryggJobb
+   #87). A phone and a tablet keep 16px: touch targets, and reading at arm's
+   length. Text the kit means to stay at 14px on a computer (a table's cells,
+   the sidebar's items) says `lg:text-base`. */
+@media (min-width: 1024px) {
+  html {
+    font-size: 14px;
+  }
+}
+
+/* Avenir Next's web files are hinted for old Windows renderers; FreeType
+   (Linux: CI, the handbook's videos) follows the hints and opens gaps inside
+   words. geometricPrecision sets glyphs by their true advances. Chromium's own
+   stylesheet resets it to `auto` on form controls, so they are named too. */
+html,
+button,
+input,
+select,
+textarea {
+  text-rendering: geometricPrecision;
+}
+
 /* ─── Native-app feel guards ────────────────────────────────────────────────
    Suppress the WebView/browser behaviours that read as "webpage": the grey tap
    flash, rubber-band overscroll + accidental pull-to-refresh, long-press link
@@ -344,15 +370,28 @@ header.sticky h1 {
 }
 
 /* ─── Control density ───────────────────────────────────────────────────────
-   One height for everything in a toolbar or a form row. On a desktop that is
-   40px: fields, selects, buttons and the filter chips beside them, with 15px
-   text on a fixed 24px line (the height is the line plus the padding, so it
-   does not move with the font size). A phone keeps the larger touch sizes it
-   had: 46px fields, 42px buttons. The preset reads these two variables. */
+   One height for everything in a form row: fields, selects and buttons, with
+   15px text on a 1.5rem line (the height is the line plus the padding). That
+   is 2.5rem: 40px on a tablet, 35px on a computer from 1024px (Desktop
+   density, above). A phone keeps the larger touch sizes it had: 46px fields,
+   42px buttons. The preset reads these variables.
+
+   A list's toolbar (ListToolbar, and DataTable's row above its list) is denser
+   than a form on a computer, as TryggJobb's lists are: its chips, search,
+   filter selects and buttons are `--toolbar-control-height`, 2.25rem (32px). */
 :root {
-  --control-padding-y: 0.4375rem;   /* 24 + 2×7 + 2 = 40px */
+  --control-padding-y: 0.4375rem;   /* 1.5 + 2×0.4375 rem + 2px = 2.5rem */
   --button-padding-y: 0.4375rem;
   --control-height: 2.5rem;
+  --toolbar-control-height: var(--control-height);
+}
+@media (min-width: 1024px) {
+  :root {
+    --toolbar-control-height: 2.25rem;
+  }
+  [data-list-toolbar] :is(.p-inputtext:not(.p-textarea), .p-select-label, .p-multiselect-label, .p-button:not(.p-button-sm, .p-button-lg)) {
+    padding-block: calc((var(--toolbar-control-height) - 1.5rem - 2px) / 2);
+  }
 }
 @media (max-width: 760px) {
   :root {

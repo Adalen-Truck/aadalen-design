@@ -22,10 +22,11 @@
  * `align="end"` lines the row up on its bottom edge, for filters with a
  * caption above the control (FilterRange). Chips centre.
  *
- * Chips in the row are as tall as its form fields (`--control-height`: 40px
- * on a desktop; theme.css, "Control density"), set through `--filter-chip-height`, so
- * "Alle · Åpne · Sendt" does not sit a head shorter than the Select beside it.
- * On a phone they keep their 34px.
+ * Chips in the row are as tall as its fields, set through `--filter-chip-height`,
+ * so "Alle · Åpne · Sendt" does not sit a head shorter than the Select beside
+ * it. That is `--toolbar-control-height` (theme.css, "Control density"): 32px on
+ * a computer, where the row's chips, search, selects and buttons are all
+ * denser than a form's; 40px on a tablet. On a phone the chips keep their 34px.
  *
  * `count` ("124 kommandoer") sits right before the search, muted: it says how
  * much the search and the filters are working over. Not in the filter row,
@@ -70,7 +71,7 @@ const hasEnd = computed(() => props.search !== undefined || Boolean(props.count)
     data-list-toolbar
   >
     <div
-      class="flex min-w-0 flex-wrap gap-3 [--filter-chip-height:var(--control-height)] mobile:grid mobile:grid-cols-[minmax(0,1fr)] mobile:[--filter-chip-height:34px]"
+      class="flex min-w-0 flex-wrap gap-3 [--filter-chip-height:var(--toolbar-control-height)] mobile:grid mobile:grid-cols-[minmax(0,1fr)] mobile:[--filter-chip-height:34px]"
       :class="align === 'end' ? 'items-end' : 'items-baseline'"
     >
       <div

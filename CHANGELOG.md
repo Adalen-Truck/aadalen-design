@@ -5,6 +5,36 @@ See *Releasing* in the README for what a major, minor or patch means.
 
 ## Unreleased
 
+## 0.10.0 — 2026-12-08
+
+A computer gets a desk tool's density: what TryggJobb and the portal agreed
+on when they met in the middle (TryggJobb #87).
+
+- **The root size is 14px from 1024px wide.** Everything the kit and OpenVue
+  size in rem is an eighth smaller together: text, spacing, fields and
+  buttons (40 → 35px), headings (a page title 24 → 21px). A phone and a
+  tablet keep 16px. Colours, corners and shadows do not change.
+- **A list's toolbar is denser than a form.** In `ListToolbar` (and so in
+  `DataTable`'s row above its list), the filter chips, the search, the filter
+  selects and the buttons are 32px tall on a computer, as TryggJobb's are, set
+  by the new `--toolbar-control-height`. 40px on a tablet, as before.
+- **What should stay 14px does.** `DataTable`'s cells and `SidebarMenu`'s
+  items say `lg:text-base`, so a table and the menu read as before. A
+  `DataTable` column heading stays on one line.
+- **Words keep their spacing on Linux.** `text-rendering: geometricPrecision`
+  is in the theme, on `html` and on buttons and fields, which Chromium resets.
+  Apps may drop their own rule.
+
+**To take it**: bump the tag and look at the app on a computer. An app that
+already sets `html { font-size: 14px }` from 1024px (TryggJobb) can drop the
+rule; one that sets it at every width (Utleiepark) keeps its own. A local
+override that put text back to 14px under the smaller root (TryggJobb's
+sidebar items and list tables) is now the kit's own and can go. A page that
+sets `--filter-chip-height` beside a toolbar of its own can read
+`var(--toolbar-control-height)` instead.
+
+![The portal's Mine ordrer before and after, on a 1440px screen](changelog/0.10.0-mine-ordrer.png)
+
 - **The design site** (`docs/`, design.aadalen.cloud): the profile, the
   tokens and every component live, with the guidelines from the components'
   own comments. No change for the apps.

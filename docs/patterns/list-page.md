@@ -163,8 +163,14 @@ frame's, so this demo puts the phone's parts together by hand.
 
 ## A denser app
 
-Density is set per app, never per component. Utleiepark, a desk tool with
-tables up to 19 columns wide, is tighter than the portal in two places:
+Every app is denser on a computer: from 1024px wide the kit sets the root
+size to 14px, so text, spacing, controls and headings are an eighth smaller
+together, and a list's toolbar (its chips, search and selects) is 32px tall
+where a form's fields are 35px. A phone and a tablet keep 16px.
+
+Beyond that, density is set per app, never per component. Utleiepark, a desk
+tool with tables up to 19 columns wide, is tighter than the portal and
+TryggJobb in two places:
 
 - **Its own preset on top of the kit's**, with less padding in fields,
   buttons, dialogs and table cells.

@@ -227,7 +227,7 @@ const uiLabels = useUiLabels();
               <button
                 :aria-controls="groupId(item)"
                 :aria-expanded="isGroupOpen(item)"
-                class="flex w-full items-center gap-3 rounded-control pl-3 pr-3 py-2 text-sm font-medium transition"
+                class="flex w-full items-center gap-3 rounded-control pl-3 pr-3 py-2 text-sm lg:text-base font-medium transition"
                 :class="[
                   props.mode === 'white'
                     ? 'text-text-2 hover:bg-accent-soft hover:text-accent-ink'
@@ -296,7 +296,7 @@ const uiLabels = useUiLabels();
                   >
                     <RouterLink
                       v-ripple
-                      class="relative flex items-center gap-3 rounded-control pl-3 pr-3 py-2 text-sm font-medium transition"
+                      class="relative flex items-center gap-3 rounded-control pl-3 pr-3 py-2 text-sm lg:text-base font-medium transition"
                       :class="linkClass(child)"
                       :to="linkTo(child)"
                       @click="handleItemClick"
@@ -325,7 +325,7 @@ const uiLabels = useUiLabels();
             <RouterLink
               v-else-if="item.route"
               v-ripple
-              class="relative flex items-center gap-3 rounded-control pl-3 pr-3 py-2 text-sm font-medium transition"
+              class="relative flex items-center gap-3 rounded-control pl-3 pr-3 py-2 text-sm lg:text-base font-medium transition"
               :class="linkClass(item)"
               :to="linkTo(item)"
               @click="handleItemClick"
@@ -350,7 +350,7 @@ const uiLabels = useUiLabels();
             <a
               v-else
               v-ripple
-              class="flex items-center gap-3 rounded-control px-3 py-2 text-sm font-medium transition"
+              class="flex items-center gap-3 rounded-control px-3 py-2 text-sm lg:text-base font-medium transition"
               :class="props.mode === 'white'
                 ? 'text-text-2 hover:bg-accent-soft hover:text-accent-ink'
                 : 'text-white/70 hover:bg-white/[0.04] hover:text-white'"
