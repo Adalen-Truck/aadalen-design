@@ -74,7 +74,7 @@ contrast, px text, weights and breakpoints.
   `[aria-checked='true']`.
 - **Tests that focus or press a table row** use its open button:
   `getByRole("button", { name: "Åpne …" })`. Add `openRow` to the app's
-  `UI_LABELS` (`name => \`Åpne ${name}\``).
+  `UI_LABELS` (``name => `Åpne ${name}` ``).
 - **An app's own CSS** that restyled a kit surface now wins over the kit
   (the kit's rules are layered); an app's `!` written against the kit can go.
 - An app's `md:` moves from 768 to 761px; its own `font-medium`/`font-bold`
