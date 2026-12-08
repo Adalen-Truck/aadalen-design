@@ -64,6 +64,8 @@ describe("RichSelect", () => {
             expect(button.getAttribute("aria-expanded")).toBe("false");
             const name = button.getAttribute("aria-labelledby")!.split(" ").map(id => document.getElementById(id)?.textContent?.trim());
             expect(name).toEqual(["Bedrift", "Ådalen Truck AS"]);
+            // What the button shows is part of its name (WCAG 2.5.3, label in name).
+            expect(button.textContent?.trim()).toBe("Ådalen Truck AS");
             expect(button.querySelector("img")?.getAttribute("src")).toBe("/truck.png");
         });
 

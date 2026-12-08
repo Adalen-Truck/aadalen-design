@@ -347,6 +347,12 @@ const byValue = (value: string): T => props.options.find(option => option.value 
 </script>
 
 <template>
+  <!-- Hidden, not inside the button: it names the trigger, and the button's own text
+       stays its visible choice, which the name then contains (WCAG 2.5.3). -->
+  <span
+    :id="labelId"
+    hidden
+  >{{ label }}</span>
   <button
     ref="trigger"
     v-bind="$attrs"
@@ -363,10 +369,6 @@ const byValue = (value: string): T => props.options.find(option => option.value 
     @click="toggle"
     @keydown="onTriggerKeydown"
   >
-    <span
-      :id="labelId"
-      class="sr-only"
-    >{{ label }}</span>
     <span
       :id="valueId"
       class="flex min-w-0 flex-1 items-center gap-2"
