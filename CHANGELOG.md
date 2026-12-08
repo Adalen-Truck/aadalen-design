@@ -3,6 +3,51 @@
 Each version says what changed and what an app must do to take it.
 See *Releasing* in the README for what a major, minor or patch means.
 
+## 0.10.0 — 2026-12-08
+
+A computer gets a desk tool's density: what TryggJobb and the portal agreed
+on when they met in the middle (TryggJobb #87).
+
+- **The root size is 14px from 1024px wide.** Everything the kit and OpenVue
+  size in rem is an eighth smaller together: text, spacing, fields and
+  buttons (40 → 35px), headings (a page title 24 → 21px). A phone and a
+  tablet keep 16px. Colours, corners and shadows do not change.
+- **A list's toolbar is denser than a form.** In `ListToolbar` (and so in
+  `DataTable`'s row above its list), the filter chips, the search, the filter
+  selects and the buttons are 32px tall on a computer, as TryggJobb's are, set
+  by the new `--toolbar-control-height`. 40px on a tablet, as before.
+- **What should stay 14px does.** `DataTable`'s cells and `SidebarMenu`'s
+  items say `lg:text-base`, so a table and the menu read as before. A
+  `DataTable` column heading stays on one line.
+- **A page's actions are one size on every page.** The buttons in
+  `PageLayout`'s header and in `DetailPageLayout`'s side column or title row
+  are drawn at the form size (35px on a computer, 40px on a tablet), whatever
+  `size` the page passed. In the portal they were 31, 33, 35 or 37px
+  depending on the page. A phone is unchanged: there the actions are icons in
+  the nav bar.
+- **`DetailGlance variant="cards"`**: the figures as cards, as TryggJobb's
+  summaries, for a status or statistics page. A figure with a status `tone`
+  tints its card; a neutral one is a plain card. Two across on a phone, one
+  row on a computer. The strip stays the default and stays the rule under a
+  record's title.
+- **Words keep their spacing on Linux.** `text-rendering: geometricPrecision`
+  is in the theme, on `html` and on buttons and fields, which Chromium resets.
+  Apps may drop their own rule.
+
+**To take it**: bump the tag and look at the app on a computer. An app that
+already sets `html { font-size: 14px }` from 1024px (TryggJobb) can drop the
+rule; one that sets it at every width (Utleiepark) keeps its own. A local
+override that put text back to 14px under the smaller root (TryggJobb's
+sidebar items and list tables) is now the kit's own and can go. A page that
+sets `--filter-chip-height` beside a toolbar of its own can read
+`var(--toolbar-control-height)` instead. An app's own button sizes (the
+portal's `theme-instrument.css`) no longer reach a page's actions; drop them
+so the rest of the page matches. `size="small"` on a page action can go.
+
+![The portal's Mine ordrer before and after, on a 1440px screen](changelog/0.10.0-mine-ordrer.png)
+
+![The portal's Synk before and after: the summary as cards, one size for the actions](changelog/0.10.0-synk.png)
+
 ## 0.9.3 — 2026-12-08
 
 - **Small and large fields keep their own size on a desktop.** The desktop

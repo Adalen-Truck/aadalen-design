@@ -787,7 +787,7 @@ function getRowKey (row: TData, index: number): string | number {
       v-else-if="isLoading && !hasRows"
       class="overflow-auto rounded-[var(--radius-card)] border border-border bg-paper shadow-[var(--shadow-card)]"
     >
-      <table class="min-w-full text-sm">
+      <table class="min-w-full text-sm lg:text-base">
         <thead>
           <tr>
             <th
@@ -938,7 +938,7 @@ function getRowKey (row: TData, index: number): string | number {
         </ul>
         <div v-else>
           <div class="dt-paper overflow-auto rounded-[var(--radius-card)] border border-border bg-paper shadow-[var(--shadow-card)]">
-            <table class="min-w-full text-sm">
+            <table class="min-w-full text-sm lg:text-base">
               <thead>
                 <tr>
                   <th
@@ -948,7 +948,7 @@ function getRowKey (row: TData, index: number): string | number {
                   <th
                     v-for="header in table.getHeaderGroups()[0]?.headers ?? []"
                     :key="header.id"
-                    class="border-b border-border bg-paper px-4 py-3 text-left text-[12px] font-bold uppercase tracking-[0.06em] text-text-2"
+                    class="border-b border-border bg-paper px-4 py-3 text-left whitespace-nowrap text-[12px] font-bold uppercase tracking-[0.06em] text-text-2"
                   >
                     <FlexRender
                       :props="header.getContext()"

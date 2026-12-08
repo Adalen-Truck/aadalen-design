@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { GLANCE_ICON_CLASS, type DetailGlanceTone } from "./glance-tone";
+import { inject } from "vue";
+import { DETAIL_GLANCE_CARD_FALLBACK, DETAIL_GLANCE_VARIANT, GLANCE_CARD_CLASS, GLANCE_ICON_CLASS, type DetailGlanceTone } from "./glance-tone";
 
 /**
  * One fact in a DetailGlance: a sentence-case label, the value in the display
@@ -25,10 +26,48 @@ withDefaults(defineProps<{
     icon: undefined,
     tone: "neutral"
 });
+
+const variant = inject(DETAIL_GLANCE_VARIANT, DETAIL_GLANCE_CARD_FALLBACK);
 </script>
 
 <template>
-  <div>
+  <!-- A card (DetailGlance variant="cards"): the tone tints the card, and its
+       label and figure take the tone's colour, as TryggJobb's summaries. -->
+  <div
+    v-if="variant === 'cards'"
+    class="flex min-w-0 flex-col rounded-card border px-4 py-3"
+    :class="GLANCE_CARD_CLASS[tone]"
+  >
+    <dt
+      class="mb-1 flex items-center gap-1.5 text-[13px]"
+      :class="tone === 'neutral' || tone === 'accent' ? 'text-text-2' : ''"
+    >
+      <i
+        v-if="icon"
+        aria-hidden="true"
+        class="shrink-0 text-[12px]"
+        :class="tone === 'neutral' || tone === 'accent' ? [icon, GLANCE_ICON_CLASS[tone]] : icon"
+      />
+      <slot name="label">
+        {{ label }}
+      </slot>
+    </dt>
+    <dd class="min-w-0">
+      <span
+        class="block truncate font-display text-xl font-semibold tabular-nums"
+        :class="muted ? 'text-text-3' : (tone === 'neutral' || tone === 'accent' ? 'text-text' : '')"
+        :title="value === undefined ? undefined : String(value)"
+      >
+        <slot>{{ value }}</slot>
+      </span>
+      <span
+        v-if="$slots.sub"
+        class="mt-0.5 block truncate text-[12.5px]"
+        :class="tone === 'neutral' || tone === 'accent' ? 'text-text-3' : 'opacity-80'"
+      ><slot name="sub" /></span>
+    </dd>
+  </div>
+  <div v-else>
     <dt class="mb-[5px] flex items-center gap-1.5 text-[12.5px] text-text-3">
       <i
         v-if="icon"

@@ -236,6 +236,7 @@ const titleInNav = useTitleUnderNav(useTemplateRef<HTMLElement>("mobileTitle"));
           <div
             v-if="isStacked && $slots.actions"
             class="mt-4 flex flex-wrap gap-2 [&_.p-button]:justify-center"
+            data-page-actions
           >
             <slot name="actions" />
           </div>
@@ -259,6 +260,7 @@ const titleInNav = useTitleUnderNav(useTemplateRef<HTMLElement>("mobileTitle"));
           v-if="!isStacked && $slots.actions"
           class="flex flex-col gap-2 pt-6 [&_.p-button]:w-full [&_.p-button:not(.p-button-text)]:justify-center [&_.p-button-text]:justify-start [&_.p-button-text]:px-3 [&_.p-button-text]:font-medium [&_.p-button-text+.p-button-text]:-mt-1.5 [&_.p-button:not(.p-button-text)+.p-button-text]:mt-2"
           :class="asidePadded ? '' : 'px-6'"
+          data-page-actions
         >
           <slot name="actions" />
         </div>

@@ -55,7 +55,7 @@ Three roundnesses carry the whole app.
 | `rounded-control` | 10px | Buttons, fields, chips, small controls |
 | `rounded-sheet` | 26px | A bottom sheet's top corners |
 
-The height of a field and a button (40px on a computer) comes from
+The height of a field and a button (35px on a computer, 40px on a tablet) comes from
 `--control-padding-y` and `--button-padding-y`; see
 [Buttons and fields](./controls.html).
 
@@ -191,7 +191,8 @@ gives the same answer.
 
 | Variable | What it is |
 | --- | --- |
-| `--control-padding-y`, `--button-padding-y` | 46px fields and 42px buttons on a phone, 40px both on a computer |
+| `--control-padding-y`, `--button-padding-y` | 46px fields and 42px buttons on a phone, 40px both on a tablet, 35px on a computer |
+| `--toolbar-control-height` | A list toolbar's chips, search, selects and buttons: 32px on a computer, the form height elsewhere |
 | `--app-rail`, `--app-topbar` | The sidebar's width and the top bar's height, set by `AppShellLayout`, for anything fixed to the window |
 | `--tab-bar-clearance` | How far fixed content must stay above the tab dock |
 | `--action-bar-clearance` | The height of a page's action bar; the bar reserves it itself |

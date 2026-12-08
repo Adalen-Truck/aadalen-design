@@ -135,22 +135,27 @@ of a column. `DetailEmpty` takes `text` and an optional `icon`.
   <DetailGlanceDemo />
 </Demo>
 
-A strip of two to four headline figures under a page's title, between
-hairlines.
+Two to four headline figures under a page's title: a strip between hairlines,
+or, with `variant="cards"`, one card each.
 
 **When to use**
 - The few facts a reader looks for first: hours, next service, the price.
 - A page's key figures, each with a coloured icon: «12 Planlagt»,
   «3 Forsinket».
+- **Cards** for a page whose figures are what it is for: a status page (the
+  portal's Synk) or a statistics page (TryggJobb's Sykefraværsoversikt). A
+  figure with a status tone tints its card.
 
 **Rules**
 - Two to four figures. Four fold into two rows on narrower screens.
 - A figure that is an absence is muted: «Ikke ennå».
-- In key figures only the icon carries the colour; the number stays in the
-  text colour.
+- In the strip only the icon carries the colour; the number stays in the
+  text colour. In cards, a tone colours the whole card, so give one only to
+  a figure that needs attention (3 avvik, 2 feilet), and neutral otherwise.
 
 ::: danger Don't
-Box the figures as tiles, or make them filters. Filtering is the list's job.
+Use cards under a record's title, where the strip belongs, or make the
+figures filters. Filtering is the list's job.
 :::
 
 ::: details For developers
@@ -164,7 +169,8 @@ import { DetailGlance, DetailGlanceItem } from "@aadalen/ui";
 | `label`, `value` | On `DetailGlanceItem`; `#sub` is the muted line under the value |
 | `muted` | For a value that is an absence |
 | `icon`, `tone` | Key figures: `accent`, `ok`, `info`, `warn`, `danger`, `neutral` |
-| `fit` | On `DetailGlance`: items sized to content; label / value rows below 640px |
+| `variant` | On `DetailGlance`: `strip` (default) or `cards`, one card per figure, two across on a phone |
+| `fit` | On `DetailGlance`'s strip: items sized to content; label / value rows below 640px |
 | `rule-top` | Off when the title block already draws a rule |
 
 Under a record page's title the strip keeps its own space above; straight in
