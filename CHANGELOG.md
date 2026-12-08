@@ -3,6 +3,28 @@
 Each version says what changed and what an app must do to take it.
 See *Releasing* in the README for what a major, minor or patch means.
 
+## 0.12.0 — 2026-12-08
+
+TryggJobb's figure cards, for every app (Edward preferred them to the tinted
+cards of 0.10.0), and a colour dot on the filter chips.
+
+- **`DetailGlance variant="cards"` draws TryggJobb's cards**: a white card,
+  the icon in a 40px square tinted by its tone, the figure large with its
+  label under it, and the `#sub` line last. Only the square and the icon carry
+  the tone; the card no longer tints. Two across on a phone, one row on a
+  computer, as before. The label still comes first in the markup, so a screen
+  reader reads «Feilet, 2».
+- **`FilterChips` options take a `color`**: a dot of a category's own colour
+  before its label («HMS», «Miljø»), as TryggJobb's avvik and årshjul show
+  them. The lit chip stays graphite. A new `aria-label` prop names the row as
+  a group, for a page with two rows of chips.
+- `GLANCE_CARD_CLASS` (internal) is now `GLANCE_TILE_CLASS`.
+
+**To take it**: bump the tag. A page with `variant="cards"` changes look on
+its own; give each figure an `icon`, since a card without one is just a
+number. A page that drew its own coloured chips can pass `color` to
+`FilterChips` instead.
+
 ## 0.11.1 — 2026-12-08
 
 **Fix**

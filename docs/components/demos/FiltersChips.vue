@@ -21,6 +21,15 @@ const options = computed(() => [
     { label: "Utløpt", value: "utlopt" as const, count: counts.value.utlopt }
 ]);
 
+// Categories the company coloured itself: data, so the colours are not tokens.
+const kategori = ref("alle");
+const kategorier = [
+    { label: "Alle kategorier", value: "alle", count: 38 },
+    { label: "HMS", value: "hms", count: 23, color: "#dc2626" },
+    { label: "Kvalitet", value: "kvalitet", count: 14, color: "#f59e0b" },
+    { label: "Miljø", value: "miljo", count: 1, color: "#16a34a" }
+];
+
 function approveAll (): void {
     counts.value = { ...counts.value, godkjent: counts.value.godkjent + counts.value.venter, venter: 0 };
 }
@@ -34,8 +43,14 @@ function restore (): void {
   <div class="grid gap-5">
     <FilterChips
       v-model="filter"
+      aria-label="Filtrer på status"
       :hide-empty="hideEmpty"
       :options="options"
+    />
+    <FilterChips
+      v-model="kategori"
+      aria-label="Filtrer på kategori"
+      :options="kategorier"
     />
     <div class="flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-border pt-4 text-sm text-text-2">
       <label class="flex items-center gap-2">
