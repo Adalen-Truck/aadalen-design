@@ -28,12 +28,18 @@
  * approve). It tints the count in the warn tone, but only while the count is
  * above zero and the chip isn't selected. A zero never draws the eye, and the
  * selected chip already has the ink.
+ *
+ * `color` puts a dot of that colour before the label (0.12.0): a category the user
+ * gave its own colour («HMS», «Miljø»), as TryggJobb's avvik and årshjul show them.
+ * The colour is data, not a token, so it is set inline; the label still says which
+ * category it is. `ariaLabel` names the row as a group («Filtrer på kategori») where a
+ * page has more than one row of chips.
  */
 import { computed } from "vue";
 
 import { visibleChips } from "./filter-chips-visibility";
 
-type ChipOption = { label: string; value: T; count?: number; attention?: boolean };
+type ChipOption = { label: string; value: T; count?: number; attention?: boolean; color?: string };
 
 function countClass (option: ChipOption, selected: boolean): string {
     if (selected) return "text-white/70";
@@ -44,8 +50,10 @@ const props = withDefaults(defineProps<{
     modelValue: T
     options: ChipOption[]
     hideEmpty?: boolean
+    ariaLabel?: string
 }>(), {
-    hideEmpty: true
+    hideEmpty: true,
+    ariaLabel: undefined
 });
 
 const shownOptions = computed(() => visibleChips(props.options, props.modelValue, props.hideEmpty));
@@ -56,7 +64,11 @@ const emit = defineEmits<{
 </script>
 
 <template>
-  <div class="hide-scrollbar flex flex-wrap gap-2 mobile:-mx-4 mobile:flex-nowrap mobile:overflow-x-auto mobile:px-4">
+  <div
+    :aria-label="ariaLabel"
+    class="hide-scrollbar flex flex-wrap gap-2 mobile:-mx-4 mobile:flex-nowrap mobile:overflow-x-auto mobile:px-4"
+    :role="ariaLabel ? 'group' : undefined"
+  >
     <button
       v-for="option in shownOptions"
       :key="option.value"
@@ -68,6 +80,12 @@ const emit = defineEmits<{
       type="button"
       @click="emit('update:modelValue', option.value)"
     >
+      <span
+        v-if="option.color"
+        aria-hidden="true"
+        class="size-2 shrink-0 rounded-full"
+        :style="{ backgroundColor: option.color }"
+      />
       {{ option.label }}
       <span
         v-if="option.count !== undefined"

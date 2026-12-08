@@ -143,15 +143,19 @@ or, with `variant="cards"`, one card each.
 - A page's key figures, each with a coloured icon: «12 Planlagt»,
   «3 Forsinket».
 - **Cards** for a page whose figures are what it is for: a status page (the
-  portal's Synk) or a statistics page (TryggJobb's Sykefraværsoversikt). A
-  figure with a status tone tints its card.
+  portal's Synk), a statistics page (TryggJobb's Sykefraværsoversikt), or a
+  register's summary above its list (TryggJobb's Sjekklister, Eiendom). Each
+  is a white card with its icon in a tinted square, the figure large and the
+  label under it, as TryggJobb drew them. Two across on a phone, one row on a
+  computer.
 
 **Rules**
 - Two to four figures. Four fold into two rows on narrower screens.
 - A figure that is an absence is muted: «Ikke ennå».
-- In the strip only the icon carries the colour; the number stays in the
-  text colour. In cards, a tone colours the whole card, so give one only to
-  a figure that needs attention (3 avvik, 2 feilet), and neutral otherwise.
+- Only the icon carries the colour, in the strip and in the cards (its square
+  is tinted to match); the number stays in the text colour. Give a figure the
+  tone of what it counts (`danger` for avvik, `ok` for done) and `accent` for
+  one that only counts (Eiendommer). A card needs an icon to look like one.
 
 ::: danger Don't
 Use cards under a record's title, where the strip belongs, or make the

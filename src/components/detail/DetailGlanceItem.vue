@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { inject } from "vue";
-import { DETAIL_GLANCE_CARD_FALLBACK, DETAIL_GLANCE_VARIANT, GLANCE_CARD_CLASS, GLANCE_ICON_CLASS, type DetailGlanceTone } from "./glance-tone";
+import { DETAIL_GLANCE_CARD_FALLBACK, DETAIL_GLANCE_VARIANT, GLANCE_ICON_CLASS, GLANCE_TILE_CLASS, type DetailGlanceTone } from "./glance-tone";
 
 /**
  * One fact in a DetailGlance: a sentence-case label, the value in the display
@@ -31,41 +31,47 @@ const variant = inject(DETAIL_GLANCE_VARIANT, DETAIL_GLANCE_CARD_FALLBACK);
 </script>
 
 <template>
-  <!-- A card (DetailGlance variant="cards"): the tone tints the card, and its
-       label and figure take the tone's colour, as TryggJobb's summaries. -->
+  <!-- A card (DetailGlance variant="cards"), as TryggJobb's summary cards: a white
+       card, the icon in a square tinted by the tone, the figure large with its label
+       under it. The label comes first in the markup (a screen reader says «Feilet,
+       2»); `order` puts the figure on top. A sub-line is a second <dd>, last. -->
   <div
     v-if="variant === 'cards'"
-    class="flex min-w-0 flex-col rounded-card border px-4 py-3"
-    :class="GLANCE_CARD_CLASS[tone]"
+    class="flex min-w-0 items-center gap-3 rounded-card border border-border bg-paper p-4"
   >
-    <dt
-      class="mb-1 flex items-center gap-1.5 text-[13px]"
-      :class="tone === 'neutral' || tone === 'accent' ? 'text-text-2' : ''"
+    <span
+      v-if="icon"
+      aria-hidden="true"
+      class="flex size-10 shrink-0 items-center justify-center rounded-control"
+      :class="GLANCE_TILE_CLASS[tone]"
     >
       <i
-        v-if="icon"
-        aria-hidden="true"
-        class="shrink-0 text-[12px]"
-        :class="tone === 'neutral' || tone === 'accent' ? [icon, GLANCE_ICON_CLASS[tone]] : icon"
+        class="text-[1.125rem]"
+        :class="[icon, GLANCE_ICON_CLASS[tone]]"
       />
-      <slot name="label">
-        {{ label }}
-      </slot>
-    </dt>
-    <dd class="min-w-0">
-      <span
-        class="block truncate font-display text-xl font-semibold tabular-nums"
-        :class="muted ? 'text-text-3' : (tone === 'neutral' || tone === 'accent' ? 'text-text' : '')"
-        :title="value === undefined ? undefined : String(value)"
-      >
-        <slot>{{ value }}</slot>
-      </span>
-      <span
+    </span>
+    <div class="flex min-w-0 flex-col">
+      <dt class="order-2 truncate text-[12.5px] text-text-2">
+        <slot name="label">
+          {{ label }}
+        </slot>
+      </dt>
+      <dd class="order-1 min-w-0">
+        <span
+          class="block truncate font-display text-[1.375rem] leading-tight font-semibold tabular-nums"
+          :class="muted ? 'text-text-3' : 'text-text'"
+          :title="value === undefined ? undefined : String(value)"
+        >
+          <slot>{{ value }}</slot>
+        </span>
+      </dd>
+      <dd
         v-if="$slots.sub"
-        class="mt-0.5 block truncate text-[12.5px]"
-        :class="tone === 'neutral' || tone === 'accent' ? 'text-text-3' : 'opacity-80'"
-      ><slot name="sub" /></span>
-    </dd>
+        class="order-3 mt-0.5 truncate text-[12.5px] text-text-3"
+      >
+        <slot name="sub" />
+      </dd>
+    </div>
   </div>
   <div v-else>
     <dt class="mb-[5px] flex items-center gap-1.5 text-[12.5px] text-text-3">

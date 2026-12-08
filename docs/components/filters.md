@@ -87,6 +87,10 @@ the row scrolls sideways; on a computer it wraps.
 - A count waiting on the reader («Venter på deg 3») turns yellow until it
   reaches zero.
 - A chip with nothing in it hides, unless it is lit or it is «Alle».
+- A category with its own colour («HMS», «Miljø») shows it as a dot before
+  the label. The lit chip is graphite whatever its category's colour.
+- Two rows of chips on one page (categories and statuses) each get a name,
+  so a screen reader can tell them apart.
 
 ::: tip Do
 Try it: with «Venter på deg» lit, approve the three waiting. Its count drops
@@ -103,7 +107,8 @@ import { FilterChips } from "@aadalen/ui";
 | Prop | What it does |
 | --- | --- |
 | `model-value` (v-model) | The lit chip's value |
-| `options` | `{ label, value, count?, attention? }`; `attention` tints a count above zero while the chip is not lit |
+| `options` | `{ label, value, count?, attention?, color? }`; `attention` tints a count above zero while the chip is not lit; `color` draws a dot of the category's own colour before the label |
+| `aria-label` | Names the row as a group («Filtrer på kategori») |
 | `hide-empty` | Hide chips whose count is 0 (on by default). Turn it off where counts move with the search, or the row reflows as the reader types |
 
 Which chips show is decided by `visibleChips()` in
