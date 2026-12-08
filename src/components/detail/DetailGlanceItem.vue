@@ -43,7 +43,7 @@ const variant = inject(DETAIL_GLANCE_VARIANT, DETAIL_GLANCE_CARD_FALLBACK);
     class="relative flex min-w-0 flex-col justify-center rounded-card border border-border bg-paper p-4"
     :class="icon ? 'min-h-[4.5rem] pl-[4.25rem]' : ''"
   >
-    <dt class="order-2 truncate text-[12.5px] text-text-2">
+    <dt class="order-2 text-[12.5px] leading-snug text-text-2 [overflow-wrap:anywhere]">
       <span
         v-if="icon"
         aria-hidden="true"
