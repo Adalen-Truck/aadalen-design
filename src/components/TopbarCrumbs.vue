@@ -56,7 +56,7 @@ const foldClass = computed(() => parentCrumb.value?.to ? "max-crumbs:hidden" : "
     >
       <!-- Each separator sits inside its crumb's <li>, so folding hides the
            whole item: PrimeIcons' own `display` beats a `hidden` put on an icon. -->
-      <ol class="flex min-w-0 items-center gap-2 whitespace-nowrap text-[13.5px] text-text-3">
+      <ol class="flex min-w-0 items-center gap-2 whitespace-nowrap text-meta text-text-3">
         <li
           v-if="parentCrumb?.to"
           class="hidden max-crumbs:flex"

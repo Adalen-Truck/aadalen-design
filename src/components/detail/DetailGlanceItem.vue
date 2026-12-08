@@ -43,7 +43,7 @@ const variant = inject(DETAIL_GLANCE_VARIANT, DETAIL_GLANCE_CARD_FALLBACK);
     class="relative flex min-w-0 flex-col justify-center rounded-card border border-border bg-paper p-4"
     :class="icon ? 'min-h-[4.5rem] pl-[4.25rem]' : ''"
   >
-    <dt class="order-2 text-[12.5px] leading-snug text-text-2 [overflow-wrap:anywhere]">
+    <dt class="order-2 text-caption leading-snug text-text-2 [overflow-wrap:anywhere]">
       <span
         v-if="icon"
         aria-hidden="true"
@@ -70,13 +70,13 @@ const variant = inject(DETAIL_GLANCE_VARIANT, DETAIL_GLANCE_CARD_FALLBACK);
     </dd>
     <dd
       v-if="$slots.sub"
-      class="order-3 mt-0.5 truncate text-[12.5px] text-text-3"
+      class="order-3 mt-0.5 truncate text-caption text-text-3"
     >
       <slot name="sub" />
     </dd>
   </div>
   <div v-else>
-    <dt class="mb-[5px] flex items-center gap-1.5 text-[12.5px] text-text-3">
+    <dt class="mb-[5px] flex items-center gap-1.5 text-caption text-text-3">
       <i
         v-if="icon"
         aria-hidden="true"
@@ -90,7 +90,7 @@ const variant = inject(DETAIL_GLANCE_VARIANT, DETAIL_GLANCE_CARD_FALLBACK);
     <dd class="min-w-0">
       <!-- The value truncates in a narrow strip; the title keeps it readable. -->
       <span
-        class="block truncate font-display text-[17px] font-semibold tabular-nums"
+        class="block truncate font-display text-lead font-semibold tabular-nums"
         :class="muted ? 'text-text-3' : 'text-text'"
         :title="value === undefined ? undefined : String(value)"
       >
@@ -98,7 +98,7 @@ const variant = inject(DETAIL_GLANCE_VARIANT, DETAIL_GLANCE_CARD_FALLBACK);
       </span>
       <span
         v-if="$slots.sub"
-        class="mt-[3px] block truncate text-[13px] text-text-3"
+        class="mt-[3px] block truncate text-meta text-text-3"
       ><slot name="sub" /></span>
     </dd>
   </div>

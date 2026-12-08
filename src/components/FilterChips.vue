@@ -73,7 +73,7 @@ const emit = defineEmits<{
       v-for="option in shownOptions"
       :key="option.value"
       :aria-pressed="modelValue === option.value"
-      class="tap-press tap-target relative flex h-[var(--filter-chip-height,34px)] shrink-0 items-center gap-1.5 rounded-control border px-[15px] text-[13.5px] font-semibold transition-colors"
+      class="tap-press tap-target relative flex h-[var(--filter-chip-height,34px)] shrink-0 items-center gap-1.5 rounded-control border px-[15px] text-meta font-semibold transition-colors"
       :class="modelValue === option.value
         ? 'border-graphite bg-graphite text-white'
         : 'border-border bg-paper text-text-2 hover:border-accent hover:text-accent'"

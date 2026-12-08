@@ -48,7 +48,7 @@ const menu = useTemplateRef<InstanceType<typeof Menu>>("menu");
       ref="menu"
       :model="items"
       popup
-      :pt="{ root: 'min-w-56', itemContent: 'text-[15px]', itemLink: 'py-3' }"
+      :pt="{ root: 'min-w-56', itemContent: 'text-body', itemLink: 'py-3' }"
     />
   </template>
 </template>

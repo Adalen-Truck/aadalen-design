@@ -93,7 +93,7 @@ const searchOpen = shallowRef(false);
          is called. -->
     <p
       v-if="subtitle"
-      class="-mt-1 min-w-0 truncate px-4 pb-2.5 text-[13px] leading-snug text-text-2"
+      class="-mt-1 min-w-0 truncate px-4 pb-2.5 text-meta leading-snug text-text-2"
       data-list-bar-subtitle
     >
       {{ subtitle }}

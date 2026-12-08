@@ -260,6 +260,16 @@
   --text-xs: calc(0.75rem * var(--type-hold, 1));      /* 12px */
   --text-sm: calc(0.875rem * var(--type-hold, 1));     /* 14px */
 
+  /* Three held steps between them, for the sizes the components had typed in
+     px (0.14.0). No line height of their own: they keep the line they sit on,
+     as the px sizes did.
+       micro — an uppercase label, a phone tab's label, a count in a badge
+       meta  — a meta line, a chip, a crumb
+       lead  — a compact title: a nav bar's, a section's, a key figure */
+  --text-micro: calc(0.6875rem * var(--type-hold, 1)); /* 11px */
+  --text-meta: calc(0.8125rem * var(--type-hold, 1));  /* 13px */
+  --text-lead: calc(1.0625rem * var(--type-hold, 1));  /* 17px */
+
   /* ── Shadows ──────────────────────────────────────────────────────────────
      `shadow-card`  — quiet content surfaces.
      `shadow-hero`  — raised / featured surfaces and detail-page heroes.

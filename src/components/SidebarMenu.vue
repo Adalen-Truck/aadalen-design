@@ -210,7 +210,7 @@ const uiLabels = useUiLabels();
         <h2
           v-if="section.heading"
           :id="headingId(section.heading)"
-          class="mb-1 px-3 text-[11px] font-semibold uppercase tracking-[0.14em]"
+          class="mb-1 px-3 text-micro font-semibold uppercase tracking-[0.14em]"
           :class="props.mode === 'white' ? 'text-text-3' : 'text-white/60'"
         >
           {{ section.heading.label }}
@@ -263,7 +263,7 @@ const uiLabels = useUiLabels();
                 />
                 <span
                   aria-hidden="true"
-                  class="pi pi-chevron-down text-[12px] motion-safe:transition-transform"
+                  class="pi pi-chevron-down text-xs motion-safe:transition-transform"
                   :class="[
                     isGroupOpen(item) ? '' : '-rotate-90',
                     props.mode === 'white' ? 'text-text-3' : 'text-white/50',
@@ -314,7 +314,7 @@ const uiLabels = useUiLabels();
                       <span class="flex-1">{{ child.label }}</span>
                       <span
                         v-if="badgeOf(child)"
-                        class="min-w-5 rounded-full px-1.5 py-px text-center text-[11px] font-semibold tabular-nums"
+                        class="min-w-5 rounded-full px-1.5 py-px text-center text-micro font-semibold tabular-nums"
                         :class="badgeClass(child)"
                       >{{ badgeOf(child) }}</span>
                     </RouterLink>
@@ -343,7 +343,7 @@ const uiLabels = useUiLabels();
               <span class="flex-1">{{ item.label }}</span>
               <span
                 v-if="badgeOf(item)"
-                class="min-w-5 rounded-full px-1.5 py-px text-center text-[11px] font-semibold tabular-nums"
+                class="min-w-5 rounded-full px-1.5 py-px text-center text-micro font-semibold tabular-nums"
                 :class="badgeClass(item)"
               >{{ badgeOf(item) }}</span>
             </RouterLink>

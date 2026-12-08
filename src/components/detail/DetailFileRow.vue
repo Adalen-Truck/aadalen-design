@@ -87,7 +87,7 @@ watch(() => props.thumbnail, () => {
         <span class="block truncate text-sm font-medium text-text">{{ name }}</span>
         <span
           v-if="meta"
-          class="mt-px block truncate text-[12.5px] text-text-3"
+          class="mt-px block truncate text-caption text-text-3"
         >{{ meta }}</span>
       </span>
       <span

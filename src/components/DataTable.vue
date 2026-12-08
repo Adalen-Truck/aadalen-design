@@ -611,7 +611,7 @@ function getRowKey (row: TData, index: number): string | number {
               v-for="filter in filters"
               :key="filter.key"
               aria-haspopup="dialog"
-              class="tap-press tap-target relative flex h-[34px] shrink-0 items-center gap-1.5 rounded-control border bg-paper px-[15px] text-[13.5px] font-semibold"
+              class="tap-press tap-target relative flex h-[34px] shrink-0 items-center gap-1.5 rounded-control border bg-paper px-[15px] text-meta font-semibold"
               :class="activeFor(filter)
                 ? 'border-accent text-accent'
                 : 'border-border text-text-2'"
@@ -948,7 +948,7 @@ function getRowKey (row: TData, index: number): string | number {
                   <th
                     v-for="header in table.getHeaderGroups()[0]?.headers ?? []"
                     :key="header.id"
-                    class="border-b border-border bg-paper px-4 py-3 text-left whitespace-nowrap text-[12px] font-bold uppercase tracking-[0.06em] text-text-2"
+                    class="border-b border-border bg-paper px-4 py-3 text-left whitespace-nowrap text-xs font-bold uppercase tracking-[0.06em] text-text-2"
                   >
                     <FlexRender
                       :props="header.getContext()"
@@ -971,7 +971,7 @@ function getRowKey (row: TData, index: number): string | number {
                          group but the first (settled in the dev tweaks panel,
                          2026-10-01, over the sunken band). -->
                     <td
-                      class="border-b border-border-2 bg-paper px-4 pt-2.5 pb-1.5 text-[11px] font-semibold uppercase tracking-wide text-text-2"
+                      class="border-b border-border-2 bg-paper px-4 pt-2.5 pb-1.5 text-micro font-semibold uppercase tracking-wide text-text-2"
                       :class="rowIndex === 0 ? undefined : 'border-t border-t-border'"
                       :colspan="desktopColumnCount"
                     >

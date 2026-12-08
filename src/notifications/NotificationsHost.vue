@@ -152,7 +152,7 @@ function handleClose (event: ToastEvent) {
           {{ message.summary }}
         </div>
         <div
-          class="text-[13.5px] text-white/85"
+          class="text-meta text-white/85"
           :class="message.summary ? '' : 'font-semibold text-white'"
         >
           {{ message.detail }}

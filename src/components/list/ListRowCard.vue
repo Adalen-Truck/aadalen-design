@@ -61,7 +61,7 @@ import {
  * the slot replaces the reference text only) and `chip` + `chipTone` (a small
  * caps chip after it; `#chip` puts a component of its own there instead, e.g.
  * a badge with a mark). The default slot adds lines under the meta line — one
- * line each, `truncate text-[13px] text-text-2` (or `text-text-3` for a quote).
+ * line each, `truncate text-meta text-text-2` (or `text-text-3` for a quote).
  *
  * Do:
  * - Give every card in one list the same figures and the same `#status`
@@ -212,7 +212,7 @@ function onClick (event: MouseEvent): void {
           <span
             v-if="uniform && !hasEyebrow()"
             aria-hidden="true"
-            class="font-mono text-[12.5px]"
+            class="font-mono text-caption"
             data-list-row-eyebrow-placeholder
           >&nbsp;</span>
           <span
@@ -222,7 +222,7 @@ function onClick (event: MouseEvent): void {
           >
             <span
               v-if="slots.eyebrow || reference"
-              class="min-w-0 truncate font-mono text-[12.5px] text-accent"
+              class="min-w-0 truncate font-mono text-caption text-accent"
             >
               <slot name="eyebrow">{{ reference }}</slot>
             </span>
@@ -234,7 +234,7 @@ function onClick (event: MouseEvent): void {
             </span>
             <span
               v-else-if="chip"
-              class="max-w-full shrink-0 truncate rounded-control px-1.5 py-0.5 text-[11px] leading-snug font-bold tracking-wide uppercase"
+              class="max-w-full shrink-0 truncate rounded-control px-1.5 py-0.5 text-micro leading-snug font-bold tracking-wide uppercase"
               :class="chipClass"
             >{{ chip }}</span>
           </span>
@@ -258,7 +258,7 @@ function onClick (event: MouseEvent): void {
             </span>
             <span
               v-if="slots.meta || meta"
-              class="min-w-0 truncate text-[13px] text-text-2"
+              class="min-w-0 truncate text-meta text-text-2"
               :class="hasSecondary ? 'list-row-full:hidden' : ''"
               data-list-row-meta
             >
@@ -267,7 +267,7 @@ function onClick (event: MouseEvent): void {
             <span
               v-else-if="uniform"
               aria-hidden="true"
-              class="min-w-0 text-[13px]"
+              class="min-w-0 text-meta"
               data-list-row-meta-placeholder
             >&nbsp;</span>
           </span>

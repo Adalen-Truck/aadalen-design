@@ -59,7 +59,7 @@ const emit = defineEmits<{
           :class="[item.icon, activeKey === item.key ? 'font-bold' : 'font-semibold']"
         />
         <span
-          class="max-w-full truncate text-[11px] leading-none"
+          class="max-w-full truncate text-micro leading-none"
           :class="activeKey === item.key ? 'font-bold' : 'font-semibold'"
         >{{ item.label }}</span>
       </span>

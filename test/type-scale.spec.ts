@@ -34,69 +34,55 @@ describe("the root size", () => {
 });
 
 describe("reading text holds its size on a computer", () => {
-    for (const step of ["--text-xs", "--text-sm", "--text-caption", "--text-body", "--text-h4"]) {
+    for (const step of ["--text-micro", "--text-xs", "--text-caption", "--text-meta", "--text-sm", "--text-body", "--text-h4", "--text-lead"]) {
         it(step, () => {
             expect(declared(step)).toMatch(/^calc\([\d.]+rem \* var\(--type-hold, 1\)\)$/);
         });
     }
+
+    it("micro, the smallest step, is 11px; xs, the smallest for mixed case, 12px", () => {
+        expect(declared("--text-micro")).toContain("0.6875rem");
+        expect(declared("--text-xs")).toContain("0.75rem");
+    });
 });
 
-/** Every class string in the kit's components that sets an arbitrary px text size. */
-function pxTextSizes (): { file: string; size: number; classes: string }[] {
-    const found: { file: string; size: number; classes: string }[] = [];
-    const walk = (dir: string): void => {
-        for (const entry of readdirSync(dir, { withFileTypes: true })) {
-            const path = join(dir, entry.name);
-            if (entry.isDirectory()) walk(path);
-            else if (/\.(vue|ts)$/.test(entry.name)) {
-                const source = readFileSync(path, "utf8");
-                for (const [, classes = ""] of source.matchAll(/["'`]([^"'`\n]*text-\[[\d.]+px\][^"'`\n]*)["'`]/g)) {
-                    for (const [, size] of classes.matchAll(/(?<![\w-])text-\[([\d.]+)px\]/g)) {
-                        found.push({ file: relative(ROOT, path), size: Number(size), classes });
-                    }
-                }
-            }
+/** Every arbitrary px text size in the kit's source, and whether it sizes an icon. */
+function pxTextSizes (): { at: string; size: number; icon: boolean }[] {
+    const found: { at: string; size: number; icon: boolean }[] = [];
+    const files = readdirSync(join(ROOT, "src"), { recursive: true, encoding: "utf8" })
+        .filter(file => /\.(vue|ts)$/.test(file));
+    for (const file of files) {
+        const source = readFileSync(join(ROOT, "src", file), "utf8");
+        for (const match of source.matchAll(/(?<![\w-])text-\[([\d.]+)px\]/g)) {
+            const before = source.slice(0, match.index);
+            // The element the class sits on: an icon is an <i>, or an icon class
+            // beside it (the sidebar's), or a badge's `iconClass`.
+            const tag = /<([\w-]+)[^<]*$/.exec(before)?.[1];
+            const line = before.slice(before.lastIndexOf("\n"));
+            const icon = tag === "i" || /(item|child)\.icon|iconClass/.test(source.slice(before.lastIndexOf("<"), match.index)) || /iconClass/.test(line);
+            found.push({ at: `${relative(ROOT, join(ROOT, "src", file))}: ${match[1]}px`, size: Number(match[1]), icon });
         }
-    };
-    walk(join(ROOT, "src"));
+    }
     return found;
 }
 
-/**
- * Sizes under the floor that are not reading text: a glyph in a fixed tile, or
- * a platform convention. Each says why.
- */
-const BELOW_THE_FLOOR: Record<string, number[]> = {
-    // The file type ("PDF") inside a 32px file tile: a mark, not a word to read.
-    "src/components/detail/DetailFileRow.vue": [9],
+/** Text that is a mark, not words to read, may keep a px size. Each says why. */
+const MARKS = [
+    // The file type ("PDF") inside a 32px file tile.
+    "src/components/detail/DetailFileRow.vue: 9px",
     // The initials in a 24px avatar.
-    "src/components/NavProfilePopover.vue": [10],
-    // A phone's tab labels: 11px, as iOS's own tab bar.
-    "src/components/BottomTabBar.vue": [11],
-    // The counts in the sidebar's round badges: figures, tabular.
-    "src/components/SidebarMenu.vue": [11],
-    // The badge's icon sizes (its `iconClass`), not its text.
-    "src/components/detail/status-badge.ts": [10, 11],
-    // A label's icon.
-    "src/components/detail/DetailGlanceItem.vue": [11]
-};
+    "src/components/NavProfilePopover.vue: 10px"
+];
 
-describe("the text floor", () => {
-    const sizes = pxTextSizes().filter(({ classes }) => !/(?<![\w-])pi(?![\w-])|pi-/.test(classes));
+describe("text sizes come from the scale", () => {
+    const sizes = pxTextSizes();
 
-    it("finds the kit's px sizes (the guard is looking)", () => {
-        expect(sizes.length).toBeGreaterThan(10);
+    it("finds the icons' px sizes (the guard is looking)", () => {
+        expect(sizes.filter(({ icon }) => icon).length).toBeGreaterThan(5);
     });
 
-    it("no text under 11px, and mixed-case text under 12px only where an exception says why", () => {
-        const offenders = sizes
-            .filter(({ file, size, classes }) => {
-                if (BELOW_THE_FLOOR[file]?.includes(size)) return false;
-                if (size >= 12) return false;
-                // Capitals read larger: an uppercase label may be 11px.
-                return !(size >= 11 && /(?<![\w-])uppercase(?![\w-])/.test(classes));
-            })
-            .map(({ file, size }) => `${file}: ${size}px`);
-        expect(offenders).toEqual([]);
+    it("no text is sized in px: a px size ignores the reader's browser size and the scale both", () => {
+        const typed = sizes.filter(({ icon, at }) => !icon && !MARKS.includes(at)).map(({ at }) => at);
+        expect(typed).toEqual([]);
     });
 });

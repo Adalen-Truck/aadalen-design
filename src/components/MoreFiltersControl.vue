@@ -73,7 +73,7 @@ function close (): void {
     <button
       :aria-expanded="open"
       aria-haspopup="dialog"
-      class="tap-press tap-target relative flex h-[34px] shrink-0 items-center gap-1.5 rounded-control border bg-paper px-[15px] text-[13.5px] font-semibold"
+      class="tap-press tap-target relative flex h-[34px] shrink-0 items-center gap-1.5 rounded-control border bg-paper px-[15px] text-meta font-semibold"
       :class="isActive ? 'border-accent text-accent' : 'border-border text-text-2'"
       data-more-filters-trigger
       type="button"

@@ -63,7 +63,7 @@ const hasValue = () => Boolean(slots.default)
     || (props.value !== undefined && props.value !== null && String(props.value).trim() !== "");
 
 const EMPHASIS = {
-    lead: "font-semibold text-text list-row-wide:font-display list-row-wide:text-[17px] list-row-wide:leading-snug",
+    lead: "font-semibold text-text list-row-wide:font-display list-row-wide:text-lead list-row-wide:leading-snug",
     strong: "font-semibold text-text",
     normal: "font-medium text-text",
     quiet: "font-medium text-text-2"
@@ -79,14 +79,14 @@ function display (): string {
 function valueClass (): string[] {
     return [
         hasValue() ? EMPHASIS[props.emphasis] : "font-medium text-text-3",
-        props.mono ? "font-mono text-[13px]" : ""
+        props.mono ? "font-mono text-meta" : ""
     ];
 }
 </script>
 
 <template>
   <span
-    class="max-w-full min-w-0 flex-wrap items-baseline gap-x-1.5 text-[13px] list-row-folded:mt-1 list-row-wide:shrink-0 list-row-wide:text-sm"
+    class="max-w-full min-w-0 flex-wrap items-baseline gap-x-1.5 text-meta list-row-folded:mt-1 list-row-wide:shrink-0 list-row-wide:text-sm"
     :class="[display(), LIST_ROW_FIGURE_WIDTH_CLASS[width], align === 'end' ? 'list-row-wide:text-right' : '']"
     data-list-row-figure
   >
