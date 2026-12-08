@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import { computed, useTemplateRef } from "vue";
+import { computed, useId, useTemplateRef } from "vue";
 import Skeleton from "openvue/skeleton";
 import { useIsMobile, useMediaQuery } from "../composables/useIsMobile";
 import { useTitleUnderNav } from "../composables/useTitleUnderNav";
 import DetailAsideScope from "./detail/DetailAsideScope.vue";
 import DetailNavBar from "./detail/DetailNavBar.vue";
-import { DETAIL_PHONE_SUBLINE_CLASS, DETAIL_TITLE_CLASS } from "./detail/detail-title";
+import { DETAIL_DRAWER_TITLE_CLASS, DETAIL_PHONE_SUBLINE_CLASS, DETAIL_TITLE_CLASS } from "./detail/detail-title";
+import { useRecordDrawer, useRecordDrawerTitle } from "./record-frame";
 import MobileActionBar from "./MobileActionBar.vue";
 import { hasSlotContent } from "./slot-content";
 import TopbarCrumbs from "./TopbarCrumbs.vue";
@@ -50,6 +51,13 @@ import type { DetailCrumb } from "../types/detail";
  *   The claim on the dock is the bar's own (MobileActionBar → useDetailChrome),
  *   so it holds exactly while a bar is rendered. The content clears the bar by
  *   itself; add no bottom padding.
+ *
+ * In a RecordDrawer (a record opened over its list on a computer)
+ *   One column: the title (one step smaller), the subtitle and the actions as
+ *   a row under it, the main column, then the side column under a rule. No
+ *   breadcrumbs (the list's stay in the topbar) and no back button (the
+ *   drawer closes). The title names the drawer's dialog. The phone's slots are
+ *   not used: the drawer is a computer's.
  *
  * It bleeds out of the app shell's content padding so the side column's rule and
  * the page background reach the edges, and pads its columns itself.
@@ -112,6 +120,13 @@ defineEmits<{
 }>();
 
 const isMobile = useIsMobile();
+
+// ── In a RecordDrawer ───────────────────────────────────────────────────────
+const drawer = useRecordDrawer();
+const titleId = useId();
+const drawerTitleClass = computed(() => (props.titleClass === DETAIL_TITLE_CLASS ? DETAIL_DRAWER_TITLE_CLASS : props.titleClass));
+useRecordDrawerTitle(drawer, () => ({ id: titleId, text: props.title, loading: props.loading }), useTemplateRef<HTMLElement>("drawerTitle"));
+
 /** One column (narrower than 1080px, `max-detail:`): the actions leave the side column for the title block. */
 const isStacked = useMediaQuery("(width < 1080px)");
 /** Skeleton buttons in the phone's placeholder bar while the record loads. */
@@ -122,9 +137,74 @@ const titleInNav = useTitleUnderNav(useTemplateRef<HTMLElement>("mobileTitle"));
 </script>
 
 <template>
+  <!-- ── In a RecordDrawer ───────────────────────────────────────────────── -->
+  <div
+    v-if="drawer"
+    class="@container/detail flex min-w-0 flex-col"
+    data-detail-page
+    data-record-frame="drawer"
+  >
+    <div class="min-w-0 px-6 pt-2 pb-8">
+      <header :class="titleRule ? 'border-b border-border pb-5' : 'pb-1.5'">
+        <h1
+          :id="titleId"
+          ref="drawerTitle"
+          :aria-busy="loading || undefined"
+          :class="['text-balance text-text', drawerTitleClass]"
+        >
+          <Skeleton
+            v-if="loading"
+            class="max-w-[22rem]"
+            height="1.2em"
+          />
+          <template v-else>
+            {{ title }}
+          </template>
+        </h1>
+        <div
+          v-if="subtitle || $slots.subtitle"
+          class="mt-2 flex flex-wrap items-baseline gap-x-2.5 gap-y-1.5 text-sm text-text-3"
+        >
+          <slot name="subtitle">
+            <span>{{ subtitle }}</span>
+          </slot>
+        </div>
+        <div
+          v-if="$slots.actions"
+          class="mt-4 flex flex-wrap gap-2 [&_.p-button]:justify-center"
+          data-page-actions
+        >
+          <slot name="actions" />
+        </div>
+        <div
+          v-else-if="loading && loadingActions > 0"
+          aria-hidden="true"
+          class="mt-4 flex gap-2"
+        >
+          <Skeleton
+            v-for="n in loadingActions"
+            :key="n"
+            height="2.25rem"
+            width="8rem"
+          />
+        </div>
+      </header>
+      <slot />
+    </div>
+    <aside
+      v-if="$slots.aside"
+      class="min-w-0 border-t border-border pb-10"
+      :class="asidePadded ? 'px-6' : ''"
+    >
+      <DetailAsideScope>
+        <slot name="aside" />
+      </DetailAsideScope>
+    </aside>
+  </div>
+
   <!-- ── Phone ───────────────────────────────────────────────────────────── -->
   <div
-    v-if="isMobile"
+    v-else-if="isMobile"
     class="grid min-w-0 grid-cols-[minmax(0,1fr)]"
     data-detail-page
   >
@@ -285,8 +365,10 @@ const titleInNav = useTitleUnderNav(useTemplateRef<HTMLElement>("mobileTitle"));
     </div>
   </div>
 
-  <!-- The trail, in the topbar (AppLayout's #topbar-crumbs); desktop only. -->
+  <!-- The trail, in the topbar (AppLayout's #topbar-crumbs); desktop only, and
+       never from a drawer, whose list keeps its own. -->
   <TopbarCrumbs
+    v-if="!drawer"
     :crumbs="crumbs"
     :crumbs-label="crumbsLabel"
     :loading="loading"

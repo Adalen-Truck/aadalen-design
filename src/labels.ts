@@ -52,6 +52,14 @@ export type UiLabels = {
     openMenu: string
     /** A table row's open button: "Open Ola Nordmann". */
     openRow: (name: string) => string
+    /** RecordDrawer's link to the record's full page. */
+    openAsPage: string
+    /** RecordDrawer's step to the record above in the list. */
+    previousRecord: string
+    /** RecordDrawer's step to the record below in the list. */
+    nextRecord: string
+    /** RecordDrawer's place in the list: "3 of 24". */
+    recordPosition: (index: number, total: number) => string
     /** MoreActions' button: the page's secondary actions on a phone. */
     moreActions: string
     /** The phone nav bar's round back button: "Back to Machines". */
@@ -105,6 +113,10 @@ export const DEFAULT_UI_LABELS: UiLabels = {
     markAllRead: "Mark all read",
     openMenu: "Open menu",
     openRow: name => `Open ${name}`,
+    openAsPage: "Open as page",
+    previousRecord: "Previous",
+    nextRecord: "Next",
+    recordPosition: (index, total) => `${index} of ${total}`,
     moreActions: "More actions",
     backTo: page => `Back to ${page}`,
     pageContext: (page, totalPages, total) =>

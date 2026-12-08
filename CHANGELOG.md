@@ -3,6 +3,40 @@
 Each version says what changed and what an app must do to take it.
 See *Releasing* in the README for what a major, minor or patch means.
 
+## 0.15.0 — 2026-12-08
+
+**Records open over their list on a computer** (TryggJobb's Avvik and Tiltak
+first). On a phone a record stays its own page, as in 0.11.
+- **`ListRecordView`** + **`RecordDrawer`**: the record's route is a child of
+  the list's, and the list page wraps its template in `ListRecordView`. On a
+  computer `/avvik/38` shows the list with record 38 in a drawer over it; on a
+  phone, record 38's page. The address follows: Back and Forward open and
+  close the drawer, a link or a bookmark opens it, closing returns to the
+  list with its filters and scroll as they were. «Åpne som side» is the same
+  address with `?page=1`.
+- **The drawer is a modal dialog**: the list behind is dimmed, focus stays in
+  the panel and returns to the record's row on close, Esc closes. Up and down
+  arrows step through the list in its order (`order`), with «3 av 24»; a step
+  replaces the address and is announced.
+- **One record view, two frames**: `DetailPageLayout` and `PageLayout` render
+  compactly inside the drawer by themselves: title one step smaller, actions
+  under it, the side column below, no breadcrumbs, no back button. They name
+  the dialog. `useInRecordDrawer()` for anything else that must know.
+- **`onBeforeRecordLeave(guard)`**: a record with unsaved changes asks before
+  it is left, whichever way (close, step, a row, Back, «Åpne som side»).
+- **DataTable `active-row-key`** marks the open record's row.
+- New labels: `openAsPage`, `previousRecord`, `nextRecord`,
+  `recordPosition(index, total)`. New token `shadow-drawer`.
+
+**To take it**: for a list whose records should open over it, make the
+record's route a child of the list's (keep any static sibling such as
+`avvik/ny` before it), wrap the list page in `ListRecordView` with
+`list-route` and `order`, and pass `recordId` to DataTable's
+`active-row-key`. Provide the four new labels in Norwegian («Åpne som side»,
+«Forrige», «Neste», «3 av 24»). A record page that guards unsaved changes with
+`onBeforeRouteLeave` should use `onBeforeRecordLeave` there instead (it
+returns true when it applies), or it is not asked when stepping.
+
 ## 0.14.1 — 2026-12-08
 
 **Fix and one prop**, from TryggJobb, whose tables had to keep their own row

@@ -275,7 +275,8 @@
      `shadow-hero`  — raised / featured surfaces and detail-page heroes.
      `shadow-glass` — floating chrome (sticky bars, popovers) over content.
      `shadow-float` — a button floating over the page.
-     `shadow-sheet` — a bottom sheet over the page. */
+     `shadow-sheet` — a bottom sheet over the page.
+     `shadow-drawer` — a record drawer over its list. */
   --shadow-card: 0 1px 2px rgba(20, 30, 40, 0.05);
   --shadow-hero: 0 2px 4px rgba(20, 30, 40, 0.06), 0 18px 48px -20px rgba(20, 30, 40, 0.28);
   --shadow-glass: 0 -1px 0 rgba(20, 30, 40, 0.04), 0 -10px 30px -16px rgba(20, 30, 40, 0.22);
@@ -283,6 +284,8 @@
   --shadow-float: 0 6px 16px rgb(10 30 40 / 0.28);
   /* `shadow-sheet` — a bottom sheet over the page, casting upward. */
   --shadow-sheet: 0 -10px 40px rgba(20, 28, 36, 0.22);
+  /* `shadow-drawer` — a record drawer over its list, casting to the left. */
+  --shadow-drawer: -10px 0 40px rgba(20, 28, 36, 0.22);
 
   /* ── Motion ───────────────────────────────────────────────────────────────
      Three curves. Declared here so Tailwind emits `ease-out`, `ease-in-out`
@@ -993,6 +996,13 @@ body {
 }
 .dt-row.cursor-pointer:active > td {
   background: color-mix(in oklab, var(--color-accent) 10%, var(--color-paper));
+}
+/* The row whose record is open over the list (`active-row-key`). */
+.dt-row[aria-current="true"] > td {
+  background: var(--color-accent-soft);
+}
+.dt-row[aria-current="true"] > td:first-child {
+  box-shadow: inset 3px 0 0 var(--color-accent);
 }
 /* The row lights up while its open button (the last cell's) has keyboard
    focus: the button is where focus is, the row is what it opens. */
