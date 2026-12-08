@@ -9,6 +9,7 @@ import FormServiceOrder from "./demos/FormServiceOrder.vue";
 import FormDialog from "./demos/FormDialog.vue";
 import FormConfirm from "./demos/FormConfirm.vue";
 import FormConfirmAction from "./demos/FormConfirmAction.vue";
+import FormRichSelect from "./demos/FormRichSelect.vue";
 </script>
 
 | The form has to… | Use |
@@ -17,6 +18,7 @@ import FormConfirmAction from "./demos/FormConfirmAction.vue";
 | Collect several things at once | [A form, laid out](#a-form-laid-out) |
 | Add one small thing without leaving the page | [A form in a dialog](#a-form-in-a-dialog) |
 | Ask "are you sure?" before something hard to take back | [ConfirmDialog](#confirmdialog) |
+| Pick one of a few things that each need a logo and a line of detail | [RichSelect](#richselect) |
 | Say that saving worked | a notification, see [Feedback](./feedback.html#notifications) |
 
 The fields, buttons and pickers themselves are on
@@ -272,5 +274,88 @@ and for tests. It replaces OpenVue's `useConfirm()`, which an app no longer
 imports.
 
 <<< ./demos/FormConfirmAction.vue
+
+:::
+
+## RichSelect
+
+<Demo title="The company picker">
+  <FormRichSelect />
+</Demo>
+
+A dropdown whose choices carry a logo, a name and a line of detail, with a
+heading above them and one action below. Open it and pick a company, with
+the mouse or the keyboard.
+
+**When to use**
+- Switching what the whole app is about: the company in TryggJobb's top bar.
+- Picking one of a few things a reader tells apart by their logo or a
+  detail: a company, a site, a customer's account.
+- Not for a plain list of words (a status, a sort order): use the ordinary
+  Select.
+
+**Rules**
+- Each choice has a short name, and at most one muted line under it:
+  «Org: 988509795 · 19 ansatte».
+- A logo where there is one, the first letters in a dark tile where there
+  is not. Never a mix of logos and blanks.
+- The tick marks the current choice.
+- The heading says what the list is, in a few words: «Dine bedrifter».
+- At most one action below the list, for where the choices are managed:
+  «Administrer alle bedrifter».
+- Up to about fifteen choices. A longer list needs a search: use the Select
+  with its filter.
+
+::: tip Do
+Let the action below the list lead to where the choices are managed, and
+show it only to those who may manage them.
+:::
+
+On a phone the same list slides up from the bottom, as the
+[option picker](./mobile.html#option-picker) does, with the heading as its
+title and the action at its foot.
+
+::: details For developers
+
+```ts
+import { RichSelect, type RichSelectOption } from "@aadalen/ui";
+```
+
+| Prop | What it does |
+| --- | --- |
+| `v-model` | The chosen option's `value` (a string), or `null` for none |
+| `options` | `RichSelectOption[]`: `{ value, label, description?, image?, initials?, disabled? }`. Extra fields ride along to `#option` |
+| `label` | What is being chosen («Bedrift»): names the trigger and the list, and titles the phone's sheet when there is no `#header` |
+| `placeholder` | The trigger's text while nothing is chosen (default: `label`) |
+| `loading` | A spinner in place of the chevron while a choice is applied |
+| `disabled` | The trigger cannot open |
+| `fluid` | The trigger fills its container, as a form field |
+
+| Slot | What it holds |
+| --- | --- |
+| `#header` | The heading above the list, drawn small in capitals; it names the list, and is the sheet's title on a phone |
+| `#option="{ option, selected, active }"` | One option's content in place of the mark, title and second line; the tick stays |
+| `#footer="{ close }"` | The action below the divider. Give its link or button `class="rich-select-action"`; a click on it closes the list |
+| `#value="{ option }"` | The trigger's content in place of the chosen option's mark and name |
+
+- `update:modelValue` fires only for a change; picking the current choice
+  just closes the list.
+- On a computer it is the listbox-button pattern: the trigger is a button
+  with `aria-haspopup="listbox"` and `aria-expanded`; focus moves into the
+  list (`aria-activedescendant`). The arrows move past disabled options,
+  Home and End jump, typing finds a title by its first letters, Enter or
+  Space chooses, Esc closes and focuses the trigger. Tab reaches the
+  footer's action; past it the list closes and focus goes on from the
+  trigger. A press outside closes it.
+- The list is placed on the body under the trigger (over it, when there is
+  more room above), above OpenVue's dialogs, so it works in a dialog and in
+  the sticky top bar.
+- Below 760px wide (`useIsMobile`) the trigger opens an
+  `OptionPickerSheet`, which now takes the same rich options and the
+  `#title`, `#header`, `#option` and `#footer` slots.
+- Attributes such as `class` go on the trigger: `class="max-w-64"` keeps a
+  long name from pushing the top bar.
+
+<<< ./demos/FormRichSelect.vue
 
 :::

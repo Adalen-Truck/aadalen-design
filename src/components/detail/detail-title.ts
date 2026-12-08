@@ -15,3 +15,9 @@ export const DETAIL_TITLE_CLASS = "font-display text-h1 font-semibold leading-[1
  * does not fit a phone (`mobile:hidden`) rather than lose it to an ellipsis.
  */
 export const DETAIL_PHONE_SUBLINE_CLASS = "mt-2 flex flex-wrap items-baseline gap-x-2.5 gap-y-1.5 text-meta text-text-3";
+
+/**
+ * The h1 of a record in RecordDrawer: the same face, one step down (22px), as
+ * the panel is narrower than a page.
+ */
+export const DETAIL_DRAWER_TITLE_CLASS = "font-display text-h2 font-semibold leading-[1.2] tracking-[-0.02em]";
