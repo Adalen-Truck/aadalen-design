@@ -27,6 +27,10 @@
             "types": "./src/notifications/notifications.ts",
             "default": "./src/notifications/notifications.ts"
         },
+        "./confirm": {
+            "types": "./src/confirm/confirm.ts",
+            "default": "./src/confirm/confirm.ts"
+        },
         "./title": {
             "types": "./src/document-title.ts",
             "default": "./src/document-title.ts"

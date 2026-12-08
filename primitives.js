@@ -100,10 +100,10 @@ export const OPENVUE_PLUMBING = [
 export const OPENVUE_REPLACED = [
     { module: "toast", component: "Toast", use: "The kit's NotificationsHost, mounted once in the layout (@aadalen/ui)." },
     { module: "usetoast", use: "notify(), notifySuccess() or notifyError() from @aadalen/ui." },
-    { module: "confirmdialog", component: "ConfirmDialog", use: "The kit's ConfirmDialog (@aadalen/ui)." },
-    { module: "useconfirm", use: "The kit's ConfirmDialog (@aadalen/ui), opened from the page's own state." },
-    { module: "confirmationservice", use: "Nothing: the kit's ConfirmDialog needs no service." },
-    { module: "confirmationeventbus", use: "The kit's ConfirmDialog (@aadalen/ui); a test presses its buttons." },
+    { module: "confirmdialog", component: "ConfirmDialog", use: "The kit's ConfirmHost, mounted once, for confirmAction(); or the kit's ConfirmDialog drawn on the page (@aadalen/ui)." },
+    { module: "useconfirm", use: "confirmAction() from @aadalen/ui: it runs the action and keeps the dialog open if it fails." },
+    { module: "confirmationservice", use: "Nothing: the kit's ConfirmHost needs no service." },
+    { module: "confirmationeventbus", use: "confirmAction() (@aadalen/ui); a test mounts ConfirmHost and presses its buttons." },
     { module: "card", component: "Card", use: "DetailCard on a record page; elsewhere an element with the surface-quiet class (theme.css)." },
     { module: "ripple", use: "Nothing: the kit's controls have no ripple. Drop the directive and the ripple option." }
 ];

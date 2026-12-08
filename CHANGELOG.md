@@ -27,9 +27,20 @@ OpenVue. Built on 0.15.0 (#18), which merges first.
   says the same for developers of the kit.
 - The site no longer installs ConfirmationService or the ripple directive,
   which nothing in the kit uses.
+- **`confirmAction()` and `ConfirmHost`**: the "are you sure?" asked from
+  code, as `notify()` is for notifications. The app mounts `ConfirmHost` once;
+  `await confirmAction({ header, message, confirmLabel, danger, action })`
+  shows the kit's ConfirmDialog, runs `action` with the button spinning,
+  closes when it has worked and keeps the dialog open with the error when it
+  fails (`describe-error` on the host words it). Resolves `true` or `false`;
+  questions queue, one at a time. `clearConfirms()` for signing out and tests.
+  Also at `@aadalen/ui/confirm`. It replaces OpenVue's `useConfirm()`.
 
-**To take it**: bump the tag, and turn on the import check (Getting started,
-step 8; needs `@drwade/eslint-config` 2.2.0). It fails on today's code where
+**To take it**: bump the tag, mount `ConfirmHost` beside `NotificationsHost`
+(and `NotificationsHost` if the app has none), and turn on the import check
+(Getting started, step 8; needs `@drwade/eslint-config` 2.2.0). Move
+`useToast()` calls to `notify()` and `useConfirm()` calls to
+`confirmAction()` (its `action` takes a promise: `mutateAsync`, not `mutate`). It fails on today's code where
 an app still uses a replaced part:
 - the portal: `useToast` (29 files), `useConfirm` (26), `<ConfirmDialog>`
   and `<Toast>` in App.vue and AppLayout.vue, ConfirmationService,

@@ -90,12 +90,20 @@ the family «Aadalen Avenir»: Regular up to weight 500, Demi from 600.
 ```ts
 // main.ts
 import OpenVue from "openvue/config";
+import ToastService from "openvue/toastservice";
 import "@openvue/openicons/primeicons.css";
 import LisaPreset, { lisaThemeOptions } from "@aadalen/ui/preset";
 import { UI_LABELS } from "@aadalen/ui";
 
 app.use(OpenVue, { theme: { preset: LisaPreset, options: lisaThemeOptions } });
+app.use(ToastService);
 app.provide(UI_LABELS, labels);
+```
+
+```vue
+<!-- App.vue, once: where notify() and confirmAction() show -->
+<NotificationsHost />
+<ConfirmHost :describe-error="errorMessage" />
 ```
 
 - **Pass the options.** Without `lisaThemeOptions`, OpenVue follows the
@@ -103,6 +111,11 @@ app.provide(UI_LABELS, labels);
 - **`UI_LABELS`** are the words the kit says itself («Lukk», «Neste side»,
   «Ingen treff»), in the app's language. A label a page passes as a prop
   still wins.
+- **One place for messages and questions.** A notification goes through
+  [`notify()`](../components/feedback.html#notifications) and a "are you
+  sure?" through [`confirmAction()`](../components/forms.html#asking-from-code),
+  never OpenVue's `useToast()` or `useConfirm()`: the two hosts draw them in
+  Ådalen's look, in one place.
 
 ## 5. Configure Vite
 

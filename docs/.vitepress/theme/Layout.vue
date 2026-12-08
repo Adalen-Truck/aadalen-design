@@ -3,7 +3,7 @@ import { onMounted, onServerPrefetch, ref, watch } from "vue";
 import { useData, useRoute as usePage, useRouter as usePager } from "vitepress";
 import { useRouter } from "vue-router";
 
-import { AppShellLayout, NotificationsHost, PageLayout, SidebarMenu } from "@aadalen/ui";
+import { AppShellLayout, ConfirmHost, NotificationsHost, PageLayout, SidebarMenu } from "@aadalen/ui";
 
 import pkg from "../../../package.json";
 import logo from "../../../logo/aadalen-pille.svg";
@@ -112,6 +112,7 @@ onMounted(() => {
     </PageLayout>
     <ClientOnly>
       <NotificationsHost />
+      <ConfirmHost />
     </ClientOnly>
   </AppShellLayout>
 </template>
