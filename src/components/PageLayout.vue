@@ -314,7 +314,7 @@ defineExpose({ focusSearch });
           <slot name="eyebrow">
             <p
               v-if="eyebrow"
-              class="mb-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-text-3"
+              class="mb-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-text-3"
             >
               {{ eyebrow }}
             </p>

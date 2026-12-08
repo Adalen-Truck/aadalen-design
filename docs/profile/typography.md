@@ -74,6 +74,15 @@ anything made to look like the site. Headings on aadalen.no are bold (700).
 For developers. The apps use Avenir Next in seven sizes, from the page's
 hero down to small print.
 
+**Rules**
+- Reading text is the same size on a phone, a tablet and a computer: body
+  15px, small print 12.5px, never under 12px. A computer is denser in its
+  spacing, its controls and its headings, not in its text.
+- Capitals read larger: a short uppercase label (a section's name in the
+  sidebar) may be 11px. Nothing is smaller, except a mark inside a fixed tile
+  (a file's type, a person's initials).
+- Every size follows the text size the reader chose in their browser.
+
 ::: details For developers
 
 Each step is a Tailwind class from `src/styles/theme.css` that carries its
@@ -81,6 +90,15 @@ size, line height, tracking and weight. Headings pair with `font-display`,
 body and caption with `font-sans`; both are Avenir Next, so the steps differ
 by size and weight only. A step goes down on a phone with the `mobile:`
 variant where the call site needs it.
+
+**On a computer** (from 1024px) the root is 87.5%, so everything sized in
+rem is an eighth denser: spacing, controls, headings. The reading steps
+(`text-h4`, `text-body`, `text-caption`, and Tailwind's `text-sm` and
+`text-xs`) are multiplied by `--type-hold` (8/7 there) and keep their px size;
+`body` is `text-body`. Fields and buttons take `--control-font-size`, 14px on
+a computer. Size an app's text with these steps: a `text-[13px]` ignores the
+reader's browser size and the scale both. `test/type-scale.spec.ts` holds the
+kit to the floor.
 
 ```html
 <h1 class="font-display text-h1">Maskiner</h1>

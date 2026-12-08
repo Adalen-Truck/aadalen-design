@@ -21,6 +21,6 @@ defineProps<{
     data-list-row-date
   >
     <span class="text-[17px] font-bold text-text tabular-nums">{{ day }}</span>
-    <span class="mt-0.5 text-[10px] font-semibold tracking-wide text-text-3 uppercase">{{ month }}</span>
+    <span class="mt-0.5 text-[11px] font-semibold tracking-wide text-text-3 uppercase">{{ month }}</span>
   </span>
 </template>

@@ -219,7 +219,7 @@ const LisaPreset = definePreset(Aura, {
                 paddingY: "var(--button-padding-y)",
                 gap: "0.5rem",
                 label: { fontWeight: "600" },
-                sm: { paddingX: "0.75rem", paddingY: "0.375rem", fontSize: "0.875rem" },
+                sm: { paddingX: "0.75rem", paddingY: "0.375rem", fontSize: "var(--text-sm)" },
                 lg: { paddingX: "1.25rem", paddingY: "0.75rem", fontSize: "1rem" },
                 // Petrol primary — all bridged to the accent tokens (theme.css).
                 primary: {
@@ -406,7 +406,9 @@ const LisaPreset = definePreset(Aura, {
             root: {
                 borderRadius: "9999px",
                 padding: "0.125rem 0.5rem",
-                fontSize: "0.75rem",
+                // 12px on every screen (theme.css, Type scale): 0.75rem was
+                // 10.5px on a computer.
+                fontSize: "var(--text-xs)",
                 fontWeight: "600",
                 gap: "0.375rem",
             },

@@ -787,7 +787,7 @@ function getRowKey (row: TData, index: number): string | number {
       v-else-if="isLoading && !hasRows"
       class="overflow-auto rounded-[var(--radius-card)] border border-border bg-paper shadow-[var(--shadow-card)]"
     >
-      <table class="min-w-full text-sm lg:text-base">
+      <table class="min-w-full text-sm">
         <thead>
           <tr>
             <th
@@ -938,7 +938,7 @@ function getRowKey (row: TData, index: number): string | number {
         </ul>
         <div v-else>
           <div class="dt-paper overflow-auto rounded-[var(--radius-card)] border border-border bg-paper shadow-[var(--shadow-card)]">
-            <table class="min-w-full text-sm lg:text-base">
+            <table class="min-w-full text-sm">
               <thead>
                 <tr>
                   <th

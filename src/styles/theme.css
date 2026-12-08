@@ -189,7 +189,15 @@
      Generates `text-display`, `text-h1`…`text-h4`, `text-body`, `text-caption`.
      Display & headings pair with `font-display`, body/caption with
      `font-sans` (both Avenir Next). Sizes step down on mobile via the `mobile:` variant
-     at call sites where needed. Tune on the first real screen. */
+     at call sites where needed.
+
+     Reading text holds its size on a computer (0.13.0). The root is an eighth
+     smaller there (Desktop density, below), so a step sized in plain rem would
+     be too: body 13px, caption 11px, `text-xs` 10.5px. The steps from h4 down,
+     and Tailwind's `text-sm` and `text-xs`, are multiplied by `--type-hold`
+     (1, or 8/7 on a computer) and keep the px size written beside them on
+     every screen. Headings and display take the density like the layout does:
+     the px beside them is a tablet's, a computer's is an eighth smaller. */
   --text-display: 2.125rem;     /* 34px — page hero / dashboard headline */
   --text-display--line-height: 1.1;
   --text-display--letter-spacing: -0.02em;
@@ -210,15 +218,22 @@
   --text-h3--letter-spacing: -0.006em;
   --text-h3--font-weight: 600;
 
-  --text-h4: 0.96875rem;        /* 15.5px — small heading / strong label */
+  --text-h4: calc(0.96875rem * var(--type-hold, 1));   /* 15.5px — small heading / strong label */
   --text-h4--line-height: 1.35;
   --text-h4--font-weight: 600;
 
-  --text-body: 0.9375rem;       /* 15px — base body */
+  --text-body: calc(0.9375rem * var(--type-hold, 1));  /* 15px — base body */
   --text-body--line-height: 1.5;
 
-  --text-caption: 0.78125rem;   /* 12.5px — meta / secondary labels */
+  --text-caption: calc(0.78125rem * var(--type-hold, 1)); /* 12.5px — meta / secondary labels */
   --text-caption--line-height: 1.35;
+
+  /* Tailwind's two small steps, held the same way: the apps use them for most
+     of their text (TryggJobb: `text-sm` 215 times, `text-xs` 126). Line heights
+     are Tailwind's own (16px and 20px). Nothing in an app is set smaller than
+     `text-xs`. */
+  --text-xs: calc(0.75rem * var(--type-hold, 1));      /* 12px */
+  --text-sm: calc(0.875rem * var(--type-hold, 1));     /* 14px */
 
   /* ── Shadows ──────────────────────────────────────────────────────────────
      `shadow-card`  — quiet content surfaces.
@@ -313,16 +328,30 @@ body {
 }
 
 /* ─── Desktop density ───────────────────────────────────────────────────────
-   A computer from 1024px wide is a desk tool: the root size is 14px there, so
-   everything the kit and OpenVue size in rem (text, spacing, controls,
-   headings) is an eighth smaller together, while colours and shapes stay.
-   Settled 2026-12-08 when TryggJobb met the portal in the middle (TryggJobb
-   #87). A phone and a tablet keep 16px: touch targets, and reading at arm's
-   length. Text the kit means to stay at 14px on a computer (a table's cells,
-   the sidebar's items) says `lg:text-base`. */
+   A computer from 1024px wide is a desk tool: the root is an eighth smaller
+   there, so everything the kit and OpenVue size in rem (spacing, controls,
+   headings) is denser together, while colours and shapes stay. Settled
+   2026-12-08 when TryggJobb met the portal in the middle (TryggJobb #87). A
+   phone and a tablet keep the browser's size: touch targets, and reading at
+   arm's length.
+
+   87.5%, never 14px: a percentage follows the size the reader chose in the
+   browser (WCAG 1.4.4), a px root overrides it. With the default 16px it is
+   14px.
+
+   Reading text does not take the density: `--type-hold` brings body text,
+   captions and `text-sm`/`text-xs` back to their tablet size (Type scale,
+   above). 0.10.0 shrank them with the rest, to 13px body and 10.5px small
+   print. */
+:root {
+  --type-hold: 1;
+}
 @media (min-width: 1024px) {
   html {
-    font-size: 14px;
+    font-size: 87.5%;
+  }
+  :root {
+    --type-hold: calc(8 / 7);
   }
 }
 
@@ -375,9 +404,10 @@ header.sticky h1 {
 
 /* ─── Control density ───────────────────────────────────────────────────────
    One height for everything in a form row: fields, selects and buttons, with
-   15px text on a 1.5rem line (the height is the line plus the padding). That
+   their text on a 1.5rem line (the height is the line plus the padding). That
    is 2.5rem: 40px on a tablet, 35px on a computer from 1024px (Desktop
-   density, above). A phone keeps the larger touch sizes it had: 46px fields,
+   density, above). The text is `--control-font-size`: 15px on a tablet, 14px
+   on a computer (13px before 0.13.0, when it shrank with the root). A phone keeps the larger touch sizes it had: 46px fields,
    42px buttons. The preset reads these variables.
 
    A list's toolbar (ListToolbar, and DataTable's row above its list) is denser
@@ -387,10 +417,12 @@ header.sticky h1 {
   --control-padding-y: 0.4375rem;   /* 1.5 + 2×0.4375 rem + 2px = 2.5rem */
   --button-padding-y: 0.4375rem;
   --control-height: 2.5rem;
+  --control-font-size: 0.9375rem;   /* 15px */
   --toolbar-control-height: var(--control-height);
 }
 @media (min-width: 1024px) {
   :root {
+    --control-font-size: calc(0.875rem * var(--type-hold));  /* 14px */
     --toolbar-control-height: 2.25rem;
   }
   [data-list-toolbar] :is(.p-inputtext:not(.p-textarea), .p-select-label, .p-multiselect-label, .p-button:not(.p-button-sm, .p-button-lg)) {
@@ -408,7 +440,7 @@ header.sticky h1 {
 @media (min-width: 761px) {
   [data-page-actions] .p-button.p-button:not(.p-button-icon-only, .p-button-link) {
     padding-block: var(--button-padding-y);
-    font-size: 0.9375rem;
+    font-size: var(--control-font-size);
   }
   [data-page-actions] .p-button.p-button:not(.p-button-icon-only, .p-button-link, .p-button-text) {
     padding-inline: 1rem;
@@ -435,7 +467,7 @@ header.sticky h1 {
   .p-select:not(.p-select-sm, .p-select-lg) .p-select-label,
   .p-multiselect:not(.p-multiselect-sm, .p-multiselect-lg) .p-multiselect-label,
   .p-button:not(.p-button-sm, .p-button-lg) {
-    font-size: 0.9375rem;
+    font-size: var(--control-font-size);
   }
   .p-inputtext:not(.p-textarea, .p-inputtext-sm, .p-inputtext-lg),
   .p-select:not(.p-select-sm, .p-select-lg) .p-select-label,
@@ -497,7 +529,8 @@ header.sticky h1 {
 
 body {
   font-family: var(--font-sans);
-  font-size: 15px;
+  /* 15px on every screen, in rem so it follows the reader's browser size. */
+  font-size: var(--text-body);
   line-height: 1.5;
   color: var(--color-text);
   -webkit-font-smoothing: antialiased;
@@ -853,7 +886,7 @@ body {
   border-radius: var(--radius-control);
   border: 1px solid var(--color-border);
   background: var(--color-paper);
-  font-size: 0.8125rem;
+  font-size: calc(0.8125rem * var(--type-hold)); /* 13px on every screen */
   font-weight: 500;
   color: var(--color-text);
   cursor: pointer;

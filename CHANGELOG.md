@@ -3,6 +3,50 @@
 Each version says what changed and what an app must do to take it.
 See *Releasing* in the README for what a major, minor or patch means.
 
+## 0.13.0 — 2026-12-08
+
+Reading text holds its size on a computer, and the root follows the reader's
+browser size.
+
+- **The root is 87.5% from 1024px, not 14px.** A px root overrode the text
+  size a reader set in their browser (WCAG 1.4.4); a percentage follows it,
+  and is 14px at the default. Spacing, controls and headings are as dense as
+  in 0.10.0.
+- **Text is no longer shrunk with the layout.** 0.10.0 made everything in rem
+  an eighth smaller on a computer, text too, so `text-sm` was 12.25px,
+  `text-xs` 10.5px, a status pill 10.5px and body text in rem 13px: most of an
+  app's text. A new `--type-hold` (8/7 on a computer) brings `text-xs` (12px),
+  `text-sm` (14px), `text-caption` (12.5px), `text-body` (15px) and `text-h4`
+  (15.5px) back to their tablet size on every screen. Headings, display and
+  `text-base` and up still take the density.
+- **`body` is `var(--text-body)`**: 15px as before, in rem.
+- **Fields and buttons' text is `--control-font-size`**: 15px on a tablet,
+  14px on a computer (13px in 0.10.0–0.12.2).
+- **The preset's small sizes hold too**: a `Tag` is `--text-xs` (12px, was
+  10.5px on a computer) and a small button `--text-sm` (14px, was 12.25px).
+- **A text floor**: mixed-case text in the kit is 12px or more, uppercase
+  labels 11px or more. The status badge's compact size, a list row's figure
+  labels and the skeleton's are `text-xs` (were 11.5px); the page eyebrow, a
+  list row's date month and its tag are 11px (were 10px).
+  `test/type-scale.spec.ts` guards the floor, the percentage root and the held
+  steps.
+- `DataTable`'s cells and `SidebarMenu`'s items say `text-sm` only: the
+  `lg:text-base` that kept them at 14px on a computer is no longer needed.
+
+**To take it**: bump the tag. Text in `text-sm` and `text-xs` grows on a
+computer and pages get a little longer; look at the dense ones (tables, the
+dashboard's charts, chips) for text that no longer fits a fixed height.
+- **customer-portal**: the browser suite reads rem off the root (`rem()`), so
+  it holds; tests that measured a `text-sm`/`text-xs` box in px on a computer
+  will see the new size.
+- **utleie**: its own `html { font-size: 14px }` (`apps/web/src/styles/styles.css`)
+  overrides the kit at every width, so below 1024px its small text stays
+  shrunk. Drop it, or make it 87.5%, and let the kit decide.
+- **trygg-jobb**: nothing besides the bump; its axe gates pass with this
+  version (150 passed).
+- Every app: a `text-[Npx]` of its own stays the same size; move small ones
+  to `text-xs`/`text-caption`.
+
 ## 0.12.2 — 2026-12-08
 
 **Fix**

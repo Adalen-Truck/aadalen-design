@@ -52,7 +52,9 @@ describe("statusBadgeView (DetailStatusBadge, the one badge)", () => {
     it("comes in a compact size for dense rows", () => {
         const view = statusBadgeView({ tone: "ok", size: "sm" });
         expect(view.badge).toContain("leading-[20px]");
-        expect(view.badge).toContain("text-[11.5px]");
+        // The same 12px text as the default size (the text floor): it is the
+        // line and the padding that are compact.
+        expect(view.badge).toContain("text-xs");
         expect(view.iconClass).toContain("text-[10px]");
     });
 });

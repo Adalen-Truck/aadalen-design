@@ -107,7 +107,7 @@ const grid = computed(() => listRowGridClass(props.lead !== "none", hasColumns.v
             :key="f"
             class="grid justify-items-end text-[13px] list-row-folded:mt-1 list-row-wide:w-28 list-row-wide:gap-0.5"
           >
-            <span class="hidden h-lh items-center text-[11.5px] list-row-wide:flex">
+            <span class="hidden h-lh items-center text-xs list-row-wide:flex">
               <Skeleton
                 height="0.625rem"
                 width="4rem"

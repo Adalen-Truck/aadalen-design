@@ -90,7 +90,7 @@ function valueClass (): string[] {
     :class="[display(), LIST_ROW_FIGURE_WIDTH_CLASS[width], align === 'end' ? 'list-row-wide:text-right' : '']"
     data-list-row-figure
   >
-    <span class="text-text-3 list-row-wide:block list-row-wide:truncate list-row-wide:text-[11.5px]">{{ label }}</span>
+    <span class="text-text-3 list-row-wide:block list-row-wide:truncate list-row-wide:text-xs">{{ label }}</span>
     <span
       class="whitespace-nowrap tabular-nums list-row-wide:block list-row-wide:truncate"
       :class="valueClass()"
