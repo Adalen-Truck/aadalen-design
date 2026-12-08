@@ -34,44 +34,46 @@ const variant = inject(DETAIL_GLANCE_VARIANT, DETAIL_GLANCE_CARD_FALLBACK);
   <!-- A card (DetailGlance variant="cards"), as TryggJobb's summary cards: a white
        card, the icon in a square tinted by the tone, the figure large with its label
        under it. The label comes first in the markup (a screen reader says «Feilet,
-       2»); `order` puts the figure on top. A sub-line is a second <dd>, last. -->
+       2»); `order` puts the figure on top. A sub-line is a second <dd>, last.
+       The card is the <dl>'s group <div>, so its <dt> and <dd>s must be its own
+       children (axe: definition-list, dlitem): the icon's square lives inside the
+       <dt>, placed in the card's left padding. 0.12.0 wrapped them in a second div. -->
   <div
     v-if="variant === 'cards'"
-    class="flex min-w-0 items-center gap-3 rounded-card border border-border bg-paper p-4"
+    class="relative flex min-w-0 flex-col justify-center rounded-card border border-border bg-paper p-4"
+    :class="icon ? 'min-h-[4.5rem] pl-[4.25rem]' : ''"
   >
-    <span
-      v-if="icon"
-      aria-hidden="true"
-      class="flex size-10 shrink-0 items-center justify-center rounded-control"
-      :class="GLANCE_TILE_CLASS[tone]"
-    >
-      <i
-        class="text-[1.125rem]"
-        :class="[icon, GLANCE_ICON_CLASS[tone]]"
-      />
-    </span>
-    <div class="flex min-w-0 flex-col">
-      <dt class="order-2 truncate text-[12.5px] text-text-2">
-        <slot name="label">
-          {{ label }}
-        </slot>
-      </dt>
-      <dd class="order-1 min-w-0">
-        <span
-          class="block truncate font-display text-[1.375rem] leading-tight font-semibold tabular-nums"
-          :class="muted ? 'text-text-3' : 'text-text'"
-          :title="value === undefined ? undefined : String(value)"
-        >
-          <slot>{{ value }}</slot>
-        </span>
-      </dd>
-      <dd
-        v-if="$slots.sub"
-        class="order-3 mt-0.5 truncate text-[12.5px] text-text-3"
+    <dt class="order-2 truncate text-[12.5px] text-text-2">
+      <span
+        v-if="icon"
+        aria-hidden="true"
+        class="absolute top-1/2 left-4 flex size-10 -translate-y-1/2 items-center justify-center rounded-control"
+        :class="GLANCE_TILE_CLASS[tone]"
       >
-        <slot name="sub" />
-      </dd>
-    </div>
+        <i
+          class="text-[1.125rem]"
+          :class="[icon, GLANCE_ICON_CLASS[tone]]"
+        />
+      </span>
+      <slot name="label">
+        {{ label }}
+      </slot>
+    </dt>
+    <dd class="order-1 min-w-0">
+      <span
+        class="block truncate font-display text-[1.375rem] leading-tight font-semibold tabular-nums"
+        :class="muted ? 'text-text-3' : 'text-text'"
+        :title="value === undefined ? undefined : String(value)"
+      >
+        <slot>{{ value }}</slot>
+      </span>
+    </dd>
+    <dd
+      v-if="$slots.sub"
+      class="order-3 mt-0.5 truncate text-[12.5px] text-text-3"
+    >
+      <slot name="sub" />
+    </dd>
   </div>
   <div v-else>
     <dt class="mb-[5px] flex items-center gap-1.5 text-[12.5px] text-text-3">
