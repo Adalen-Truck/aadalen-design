@@ -65,8 +65,8 @@ const hasValue = () => Boolean(slots.default)
 const EMPHASIS = {
     lead: "font-semibold text-text list-row-wide:font-display list-row-wide:text-lead list-row-wide:leading-snug",
     strong: "font-semibold text-text",
-    normal: "font-medium text-text",
-    quiet: "font-medium text-text-2"
+    normal: "font-normal text-text",
+    quiet: "font-normal text-text-2"
 } as const;
 
 /** Display, per state: never two display utilities racing on one element. */
@@ -78,7 +78,7 @@ function display (): string {
 
 function valueClass (): string[] {
     return [
-        hasValue() ? EMPHASIS[props.emphasis] : "font-medium text-text-3",
+        hasValue() ? EMPHASIS[props.emphasis] : "font-normal text-text-3",
         props.mono ? "font-mono text-meta" : ""
     ];
 }

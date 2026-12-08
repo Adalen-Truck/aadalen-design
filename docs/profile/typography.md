@@ -82,6 +82,9 @@ page's hero down to an uppercase label.
   sidebar) may be 11px. Nothing is smaller, except a mark inside a fixed tile
   (a file's type, a person's initials).
 - Every size follows the text size the reader chose in their browser.
+- Two weights: Regular (400) and Demi (600), the two Avenir Next files the
+  apps serve. Emphasis is Demi; a heading's level shows in its size. Icons
+  take no weight.
 
 ::: details For developers
 

@@ -85,7 +85,7 @@ const listLabel = computed(() => {
         {{ heading }}
         <span
           v-if="count !== undefined"
-          class="ml-2 font-medium tracking-normal tabular-nums"
+          class="ml-2 font-normal tracking-normal tabular-nums"
         >{{ count }}</span>
       </component>
       <span

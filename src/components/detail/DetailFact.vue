@@ -51,13 +51,13 @@ const rowClass = computed(() => {
     v-else
     :class="rowClass"
   >
-    <dt :class="layout === 'rows' ? 'max-w-[55%] text-text-2' : 'text-meta font-medium text-text-2'">
+    <dt :class="layout === 'rows' ? 'max-w-[55%] text-text-2' : 'text-meta font-normal text-text-2'">
       {{ label }}
     </dt>
     <dd
       class="min-w-0 wrap-break-word"
       :class="[
-        layout === 'rows' ? 'text-right font-medium' : 'text-sm',
+        layout === 'rows' ? 'text-right font-normal' : 'text-sm',
         empty ? 'text-text-3' : 'text-text',
         mono ? 'font-mono text-meta' : 'tabular-nums'
       ]"

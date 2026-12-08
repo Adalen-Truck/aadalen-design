@@ -20,7 +20,7 @@ defineProps<{
     class="flex size-12 shrink-0 flex-col items-center justify-center rounded-control bg-sunken leading-none"
     data-list-row-date
   >
-    <span class="text-lead font-bold text-text tabular-nums">{{ day }}</span>
+    <span class="text-lead font-semibold text-text tabular-nums">{{ day }}</span>
     <span class="mt-0.5 text-micro font-semibold tracking-wide text-text-3 uppercase">{{ month }}</span>
   </span>
 </template>

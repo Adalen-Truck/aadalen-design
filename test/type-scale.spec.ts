@@ -86,3 +86,19 @@ describe("text sizes come from the scale", () => {
         expect(typed).toEqual([]);
     });
 });
+
+describe("weights are Avenir Next's two", () => {
+    // The apps serve Regular for 100–500 and Demi for 600–900: a 500 draws
+    // Regular and a 700 the same Demi as 600, so h1 and h2, or an active and an
+    // idle tab, looked alike while the code said otherwise.
+    const sources = readdirSync(join(ROOT, "src"), { recursive: true, encoding: "utf8" })
+        .filter(file => /\.(vue|ts|css)$/.test(file))
+        .map(file => [file, readFileSync(join(ROOT, "src", file), "utf8")] as const);
+
+    it("the kit asks only for font-normal (400) and font-semibold (600)", () => {
+        const others = sources.flatMap(([file, source]) =>
+            [...source.matchAll(/(?<![\w-])font-(thin|extralight|light|medium|bold|extrabold|black|\[\d+\])(?![\w-])|font-weight:\s*(?!400|600|inherit)[\w]+|fontWeight:\s*"(?!400|600)\d+"|--font-weight:\s*(?!400|600)\d+/g)]
+                .map(match => `${file}: ${match[0]}`));
+        expect(others).toEqual([]);
+    });
+});

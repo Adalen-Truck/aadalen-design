@@ -106,7 +106,7 @@ const foldClass = computed(() => parentCrumb.value?.to ? "max-crumbs:hidden" : "
           <span
             v-else
             aria-current="page"
-            class="min-w-0 truncate font-medium text-text"
+            class="min-w-0 truncate font-normal text-text"
           >{{ currentCrumb.label }}</span>
         </li>
       </ol>

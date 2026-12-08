@@ -118,7 +118,7 @@ const props = withDefaults(defineProps<{
     searchLabel: undefined,
     desktopSearch: true,
     searchAutofocus: false,
-    headingClass: "text-2xl font-bold",
+    headingClass: "text-2xl font-semibold",
     mobileHeader: true,
     stickyMobileTitle: false,
     mobileSubtitle: false,

@@ -386,7 +386,7 @@ const LisaPreset = definePreset(Aura, {
             },
             title: {
                 fontSize: "1.25rem",
-                fontWeight: "700",
+                fontWeight: "600",
             },
             subtitle: {
                 color: "var(--color-text-2)",

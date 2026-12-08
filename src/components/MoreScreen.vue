@@ -156,7 +156,7 @@ function signOut () {
     >
       <p
         v-if="group.label"
-        class="mb-2 px-1 text-micro font-bold uppercase tracking-wide text-text-3"
+        class="mb-2 px-1 text-micro font-semibold uppercase tracking-wide text-text-3"
       >
         {{ group.label }}
       </p>

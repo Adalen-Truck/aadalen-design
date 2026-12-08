@@ -234,7 +234,7 @@ function onClick (event: MouseEvent): void {
             </span>
             <span
               v-else-if="chip"
-              class="max-w-full shrink-0 truncate rounded-control px-1.5 py-0.5 text-micro leading-snug font-bold tracking-wide uppercase"
+              class="max-w-full shrink-0 truncate rounded-control px-1.5 py-0.5 text-micro leading-snug font-semibold tracking-wide uppercase"
               :class="chipClass"
             >{{ chip }}</span>
           </span>

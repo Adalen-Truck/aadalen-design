@@ -2,8 +2,8 @@
 /** The app type scale from theme.css, each step set live with its own class. A step that
     holds its size on a computer says so; the others are a tablet's px, an eighth less on a computer. */
 const STEPS = [
-    { cls: "text-display font-display", size: "34 px (30 on a computer)", weight: "700", use: "Page hero, dashboard headline", sample: "God morgen, Kari" },
-    { cls: "text-h1 font-display", size: "28 px (24.5 on a computer)", weight: "700", use: "The page's title", sample: "Maskiner" },
+    { cls: "text-display font-display", size: "34 px (30 on a computer)", weight: "600", use: "Page hero, dashboard headline", sample: "God morgen, Kari" },
+    { cls: "text-h1 font-display", size: "28 px (24.5 on a computer)", weight: "600", use: "The page's title", sample: "Maskiner" },
     { cls: "text-h2 font-display", size: "22 px (19 on a computer)", weight: "600", use: "A section's title", sample: "Servicehistorikk" },
     { cls: "text-h3 font-display", size: "18 px (16 on a computer)", weight: "600", use: "A card's title, a sub-section", sample: "Neste service" },
     { cls: "text-h4 font-display", size: "15.5 px, every screen", weight: "600", use: "A small heading, a strong label", sample: "Leveringsadresse" },

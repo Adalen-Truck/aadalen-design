@@ -18,7 +18,7 @@ import { calloutView } from "./callout";
  *   <Callout tone="neutral" icon="pi pi-key" role="note">
  *     {{ t("companyAccess.hint.contacts") }}
  *     <template #action>
- *       <RouterLink class="font-medium text-accent hover:underline" :to="…">{{ t("companyAccess.hint.link") }}</RouterLink>
+ *       <RouterLink class="font-normal text-accent hover:underline" :to="…">{{ t("companyAccess.hint.link") }}</RouterLink>
  *     </template>
  *   </Callout>
  *

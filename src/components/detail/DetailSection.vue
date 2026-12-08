@@ -83,11 +83,11 @@ function onToggle (event: Event): void {
         </template>
         <span
           v-if="note"
-          class="font-sans text-meta font-medium text-text-3"
+          class="font-sans text-meta font-normal text-text-3"
         >{{ note }}</span>
         <span
           v-if="count !== undefined && count !== ''"
-          class="font-sans text-meta font-medium text-text-3"
+          class="font-sans text-meta font-normal text-text-3"
         >{{ count }}</span>
       </h2>
       <span class="flex shrink-0 items-center gap-2.5">

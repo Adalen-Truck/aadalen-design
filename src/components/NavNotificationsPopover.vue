@@ -95,7 +95,7 @@ const uiLabels = useUiLabels();
           </span>
           <button
             v-if="hasUnread"
-            class="text-xs font-medium text-accent hover:underline"
+            class="text-xs font-normal text-accent hover:underline"
             type="button"
             @click="emit('markAllRead')"
           >
@@ -136,7 +136,7 @@ const uiLabels = useUiLabels();
                 <div>
                   <div
                     class="text-sm text-text"
-                    :class="notification.read ? 'font-medium' : 'font-semibold'"
+                    :class="notification.read ? 'font-normal' : 'font-semibold'"
                   >
                     {{ notification.title }}
                   </div>

@@ -43,7 +43,7 @@ type ChipOption = { label: string; value: T; count?: number; attention?: boolean
 
 function countClass (option: ChipOption, selected: boolean): string {
     if (selected) return "text-white/70";
-    return option.attention && (option.count ?? 0) > 0 ? "font-bold text-status-warn-fg" : "text-text-3";
+    return option.attention && (option.count ?? 0) > 0 ? "font-semibold text-status-warn-fg" : "text-text-3";
 }
 
 const props = withDefaults(defineProps<{

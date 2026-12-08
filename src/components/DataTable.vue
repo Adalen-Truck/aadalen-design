@@ -948,7 +948,7 @@ function getRowKey (row: TData, index: number): string | number {
                   <th
                     v-for="header in table.getHeaderGroups()[0]?.headers ?? []"
                     :key="header.id"
-                    class="border-b border-border bg-paper px-4 py-3 text-left whitespace-nowrap text-xs font-bold uppercase tracking-[0.06em] text-text-2"
+                    class="border-b border-border bg-paper px-4 py-3 text-left whitespace-nowrap text-xs font-semibold uppercase tracking-[0.06em] text-text-2"
                   >
                     <FlexRender
                       :props="header.getContext()"

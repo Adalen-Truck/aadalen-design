@@ -53,7 +53,7 @@ const describedBy = computed(() => formFieldDescribedBy(props.id, props));
   <div class="flex min-w-0 flex-col gap-1">
     <label
       :id="ids.label"
-      class="text-sm font-medium text-text"
+      class="text-sm font-normal text-text"
       :for="id"
     >{{ label }}</label>
     <slot
