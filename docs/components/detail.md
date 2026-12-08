@@ -69,7 +69,7 @@ import { DetailPageLayout } from "@aadalen/ui";
 | --- | --- |
 | `title` | The h1, in the display face. `title-class` only for a record named by an identifier |
 | `subtitle` | A plain subline; the `#subtitle` slot for badge · reference · context |
-| `back-label`, `@back` | «‹ Maskiner» in the phone's nav bar |
+| `back-label`, `@back` | The phone's round «‹», named «Tilbake til Maskiner» |
 | `crumbs` | The trail in the app's topbar, desktop only; the last crumb is this page |
 | `aside-width`, `aside-padded` | Side column: 360 by default (340 narrow, 380 wide); padding off for sections that run edge to edge |
 | `title-rule` | A rule under the title block |
@@ -404,14 +404,15 @@ by the card's own width, not the window's.
   <DetailNavBarDemo />
 </Demo>
 
-The phone's top bar on every page with a parent: the way back, «Maskiner»,
-on the left, the page's icon buttons on the right. Once the title scrolls under it, the
-bar takes the title.
+The phone's top bar on every page with a parent: a round «‹» on the left,
+the page's «⋯» on the right, in the list bar's round buttons. Once the title
+scrolls under it, the bar shows it beside the «‹», left-aligned.
 
 **Rules**
-- The way back is the only way out, so it keeps its room; a long title gives
-  way.
-- The page's own actions sit on the right, as icons.
+- The «‹» names the parent to a screen reader («Tilbake til Maskiner»); on
+  screen the chevron alone is the convention.
+- The page's other actions are under [«⋯»](./mobile.html#more-actions), with
+  at most one icon beside it. Its main actions are in the action bar.
 
 ::: details For developers
 

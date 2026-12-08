@@ -5,6 +5,46 @@ See *Releasing* in the README for what a major, minor or patch means.
 
 ## Unreleased
 
+## 0.11.0 — 2026-12-08
+
+The phone's chrome, as Edward chose it from mock-ups on the portal's pages.
+
+- **The record's nav bar** (`DetailNavBar`): a round «‹» in the list bar's
+  style, named «Tilbake til …» for a screen reader, in place of «‹ Maskiner»;
+  once the title scrolls under the bar it shows beside the «‹», left-aligned,
+  with the whole middle to itself. An icon-only button in it (a page's camera,
+  its «⋯») takes the same round outlined shape. A flow page's list bar has the
+  same «‹».
+- **The action bar floats like the dock** (`MobileActionBar`): 12px in from
+  the edges and above the safe area, rounded. `--action-bar-clearance` grows to
+  match.
+- **`MobilePrimaryAction`**: a list's "add one" action, floating above the
+  dock with its label, folding to its «+» while the page scrolls down. Phone
+  only; place it last in the page.
+- **`MoreActions`**: a round «⋯» that opens a page's other actions as a menu,
+  for the list bar's `#mobile-actions` or a record's `#mobile-nav`.
+- **The bottom bars' surface** stays frosted (90% paper, blurred), and turns
+  solid where the browser has no `backdrop-filter` or the reader asked for
+  less transparency. Its shadow falls on every side, now that the bars float.
+- **Two words** in `UiLabels`: `moreActions` and `backTo(page)`.
+
+**To take it**: bump the tag and give `UiLabels` its two new words (an app
+that types its labels as `UiLabels` will not compile without them). Then, page
+by page on a phone:
+- a list page's round primary in `#mobile-actions` becomes
+  `<MobilePrimaryAction :label … @click>` at the end of the page, and its other
+  round buttons become `<MoreActions :items>` in `#mobile-actions`;
+- a record page's icon buttons in `#mobile-nav` go into its «⋯», keeping at
+  most one icon beside it.
+A page that changes nothing still works: its buttons keep their places, in
+the new round shape.
+
+![Lists on a phone: the floating «Legg til maskin», folded while scrolling down](changelog/0.11.0-lists.png)
+
+![Records on a phone: the round «‹», the title beside it, the floating action bar](changelog/0.11.0-records.png)
+
+![«⋯» on partner Kunder and Mine ordrer](changelog/0.11.0-more-actions.png)
+
 ## 0.10.0 — 2026-12-08
 
 A computer gets a desk tool's density: what TryggJobb and the portal agreed

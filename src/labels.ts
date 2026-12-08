@@ -50,6 +50,10 @@ export type UiLabels = {
     /** The notifications popover's "mark every one read" action. */
     markAllRead: string
     openMenu: string
+    /** MoreActions' button: the page's secondary actions on a phone. */
+    moreActions: string
+    /** The phone nav bar's round back button: "Back to Machines". */
+    backTo: (page: string) => string
     /** A pager's context line: "Page 2 of 7", plus "(134 total)" when known. */
     pageContext: (page: number, totalPages: number, total?: number) => string
     previousPage: string
@@ -98,6 +102,8 @@ export const DEFAULT_UI_LABELS: UiLabels = {
     notificationsEmpty: "You're all caught up",
     markAllRead: "Mark all read",
     openMenu: "Open menu",
+    moreActions: "More actions",
+    backTo: page => `Back to ${page}`,
     pageContext: (page, totalPages, total) =>
         total === undefined ? `Page ${page} of ${totalPages}` : `Page ${page} of ${totalPages} (${total} total)`,
     previousPage: "Previous page",

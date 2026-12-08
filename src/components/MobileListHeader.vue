@@ -56,11 +56,11 @@ const searchOpen = shallowRef(false);
       <button
         v-if="backLabel"
         :aria-label="backLabel"
-        class="tap-press tap-target relative -ml-1 flex size-9 shrink-0 items-center justify-center rounded-full text-accent"
+        class="tap-press tap-target relative flex size-10 shrink-0 items-center justify-center rounded-full border border-border bg-paper text-text-2 transition-colors hover:border-accent hover:text-accent"
         type="button"
         @click="$emit('back')"
       >
-        <i class="pi pi-chevron-left text-lg" />
+        <i class="pi pi-chevron-left text-base" />
       </button>
       <!-- Same treatment as PageLayout's default heading: a page title must not
            change typeface depending on which shell happens to render it. -->

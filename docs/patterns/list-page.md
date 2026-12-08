@@ -138,8 +138,8 @@ The stand-in for the app shell, which an app gets from `AppShellLayout`:
 The same page below 760px wide. Narrow your window to see the first demo
 turn into this.
 
-1. **One sticky bar.** The title, the action as a round button, the search
-   folded to an icon, and the status chips, pinned: a filter that has
+1. **One sticky bar, one row high.** The title, the search folded to an icon,
+   «⋯» for any other actions, and the status chips, pinned: a filter that has
    scrolled away makes a filtered list look short.
    → [List bar](../components/mobile.html#list-bar)
 2. **Active filters** stay, as one strip. The explaining line, the count and
@@ -147,8 +147,9 @@ turn into this.
 3. **The same cards.** Too narrow for their columns, they fold by
    themselves: the status under the text, then the cost.
    → [How a card folds](../components/lists.html#how-a-card-folds)
-4. **The tab dock** is the page's only footer. The page's action lives in the
-   bar at the top. → [Tab dock](../components/mobile.html#tab-dock)
+4. **The tab dock** is the page's only footer, and the page's "add one"
+   action floats above it with its label.
+   → [Primary action](../components/mobile.html#primary-action)
 
 ::: details For developers
 

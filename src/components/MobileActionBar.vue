@@ -24,8 +24,9 @@ import { useKeyboardOpen } from "../composables/useKeyboardOpen";
  *     padding for it.
  *   - Hides while the on-screen keyboard is open, so it never floats over it;
  *     the dock stays hidden meanwhile.
- *   - The shared bottom-chrome surface (`bottom-bar-surface`) and the
- *     safe-area inset.
+ *   - Floats like the tab dock (0.11.0): 12px in from the edges and above
+ *     the safe area, rounded, on the shared bottom-chrome surface
+ *     (`bottom-bar-surface`).
  *
  * Buttons (the default slot)
  *   One primary, last (on the right); the rest outlined/secondary before it.
@@ -71,7 +72,7 @@ useDetailChrome().claim(isMobile);
     <div
       v-if="!keyboardOpen"
       v-bind="$attrs"
-      class="bottom-bar-surface fixed inset-x-0 bottom-0 z-40 flex gap-2.5 border-t px-5 pt-3 pb-[calc(12px+env(safe-area-inset-bottom))] *:min-w-0 *:flex-[1_1_auto] [&>*:last-child:not(:first-child)]:flex-[1.4_1_auto] [&>*:has(.p-button-icon-only)]:flex-none [&>.p-button-icon-only]:flex-none [&_.p-button]:h-12 [&_.p-button]:justify-center [&_.p-button]:text-[15px] [&_.p-button:not(.p-button-icon-only)]:px-3 [&>:not(.p-button)_.p-button]:w-full [&_.p-button.p-button-icon-only]:w-12 [&_.p-button-label]:min-w-0 [&_.p-button-label]:truncate"
+      class="bottom-bar-surface fixed left-[max(12px,env(safe-area-inset-left))] right-[max(12px,env(safe-area-inset-right))] bottom-[calc(env(safe-area-inset-bottom)+12px)] z-40 flex gap-2.5 rounded-card border p-2.5 *:min-w-0 *:flex-[1_1_auto] [&>*:last-child:not(:first-child)]:flex-[1.4_1_auto] [&>*:has(.p-button-icon-only)]:flex-none [&>.p-button-icon-only]:flex-none [&_.p-button]:h-12 [&_.p-button]:justify-center [&_.p-button]:text-[15px] [&_.p-button:not(.p-button-icon-only)]:px-3 [&>:not(.p-button)_.p-button]:w-full [&_.p-button.p-button-icon-only]:w-12 [&_.p-button-label]:min-w-0 [&_.p-button-label]:truncate"
       data-mobile-action-bar
     >
       <slot />

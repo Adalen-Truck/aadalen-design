@@ -129,8 +129,9 @@ The stand-in for the app shell, the same as on the list page:
 
 The same page below 760px wide. Scroll inside the frame.
 
-1. **A nav bar instead of the trail.** «‹ Service» goes back; once the title
-   has scrolled under the bar, the bar shows it.
+1. **A nav bar instead of the trail.** A round «‹» goes back; once the title
+   has scrolled under the bar, the bar shows it beside the «‹». The page's
+   other actions are under «⋯».
    → [DetailNavBar](../components/detail.html#detailnavbar)
 2. **One column.** The main column, then the side column. The status line
    keeps to one line; the key figures become label and value rows.
