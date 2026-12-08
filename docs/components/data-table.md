@@ -65,13 +65,14 @@ import { DataTable, createDataTableColumnHelper, type DataTableColumnDef } from 
 | --- | --- |
 | `rows` (or `use-live-query`) | The rows, in reading order |
 | `columns` | TanStack column definitions, built with `createDataTableColumnHelper<Row>()` |
-| `on-row-click` | Opens a row |
+| `on-row-click` | Opens a row: a click anywhere on it, or its open button (the last cell) from the keyboard. The row stays a table row, so a screen reader reads its cells under their headings |
+| `row-label` | What a row is called, for its open button's name («Åpne Ola Nordmann»); the first column's text when omitted |
 | `search-keys`, `search-placeholder`, `hide-search` | The search: word by word over those fields (all fields when omitted) |
 | `count-label` | «7 maskiner», before the search box |
 | `filters`, `v-model:filter-values` | Declarative filters: a Select on a computer, a pill and a picker sheet on a phone |
 | `active-filters`, `@remove-filter`, `@reset-filters` | Chips for the filters the page draws itself |
 | `row-group-label` | A caption row wherever the label changes (desktop table only) |
-| `status-accessor` | A coloured status mark as the first column |
+| `status-accessor` | A coloured status mark as the first column. Return `{ tone, label }` so the mark has words for a screen reader and a tooltip; a bare tone is for the eye only, and the row must then say its status elsewhere |
 | `title` | The title in the phone's sticky header; on a computer it stays in `PageLayout` |
 
 Slots: `#filters` (one row of chip-like controls), `#more-filters` (behind

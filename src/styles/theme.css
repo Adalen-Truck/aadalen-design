@@ -994,7 +994,9 @@ body {
 .dt-row.cursor-pointer:active > td {
   background: color-mix(in oklab, var(--color-accent) 10%, var(--color-paper));
 }
-.dt-row.cursor-pointer:focus-visible {
+/* The row lights up while its open button (the last cell's) has keyboard
+   focus: the button is where focus is, the row is what it opens. */
+.dt-row:has([data-row-open]:focus-visible) {
   outline: 2px solid var(--color-accent);
   outline-offset: -2px;
 }
