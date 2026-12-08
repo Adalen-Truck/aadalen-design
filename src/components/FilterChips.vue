@@ -32,10 +32,16 @@
  * `color` puts a dot of that colour before the label (0.12.0): a category the user
  * gave its own colour («HMS», «Miljø»), as TryggJobb's avvik and årshjul show them.
  * The colour is data, not a token, so it is set inline; the label still says which
- * category it is. `ariaLabel` names the row as a group («Filtrer på kategori») where a
+ * category it is. `ariaLabel` names the row («Filtrer på kategori»); give it wherever a
  * page has more than one row of chips.
+ *
+ * The row is a radio group (0.14.0), because it is one: exactly one chip is on. A screen
+ * reader hears «Fullført, radio button, 2 of 4, checked», where `aria-pressed` made each chip
+ * an independent toggle and picking one silently released another. One Tab stop for the
+ * row, on the chip that is on; the arrow keys move along it and pick, Home and End jump to
+ * the ends, as every radio group does.
  */
-import { computed } from "vue";
+import { computed, nextTick, useTemplateRef } from "vue";
 
 import { visibleChips } from "./filter-chips-visibility";
 
@@ -61,24 +67,58 @@ const shownOptions = computed(() => visibleChips(props.options, props.modelValue
 const emit = defineEmits<{
     (event: "update:modelValue", value: T): void
 }>();
+
+const chips = useTemplateRef<HTMLButtonElement[]>("chips");
+
+/** The chip that takes the row's Tab stop: the one that is on, or the first if it is hidden. */
+const tabStop = computed(() =>
+    shownOptions.value.some(option => option.value === props.modelValue)
+        ? props.modelValue
+        : shownOptions.value[0]?.value);
+
+const STEPS: Record<string, (index: number, last: number) => number> = {
+    ArrowRight: (index, last) => (index === last ? 0 : index + 1),
+    ArrowDown: (index, last) => (index === last ? 0 : index + 1),
+    ArrowLeft: (index, last) => (index === 0 ? last : index - 1),
+    ArrowUp: (index, last) => (index === 0 ? last : index - 1),
+    Home: () => 0,
+    End: (_index, last) => last
+};
+
+/** Arrow keys move along the row and pick, as in any radio group. */
+async function onKeydown (event: KeyboardEvent, index: number): Promise<void> {
+    const step = STEPS[event.key];
+    if (!step) return;
+    event.preventDefault();
+    const next = step(index, shownOptions.value.length - 1);
+    const option = shownOptions.value[next];
+    if (!option) return;
+    emit("update:modelValue", option.value);
+    await nextTick();
+    chips.value?.[next]?.focus();
+}
 </script>
 
 <template>
   <div
     :aria-label="ariaLabel"
     class="hide-scrollbar flex flex-wrap gap-2 mobile:-mx-4 mobile:flex-nowrap mobile:overflow-x-auto mobile:px-4"
-    :role="ariaLabel ? 'group' : undefined"
+    role="radiogroup"
   >
     <button
-      v-for="option in shownOptions"
+      v-for="(option, index) in shownOptions"
       :key="option.value"
-      :aria-pressed="modelValue === option.value"
+      ref="chips"
+      :aria-checked="modelValue === option.value"
       class="tap-press tap-target relative flex h-[var(--filter-chip-height,34px)] shrink-0 items-center gap-1.5 rounded-control border px-[15px] text-meta font-semibold transition-colors"
       :class="modelValue === option.value
         ? 'border-graphite bg-graphite text-white'
         : 'border-border bg-paper text-text-2 hover:border-accent hover:text-accent'"
+      role="radio"
+      :tabindex="option.value === tabStop ? 0 : -1"
       type="button"
       @click="emit('update:modelValue', option.value)"
+      @keydown="onKeydown($event, index)"
     >
       <span
         v-if="option.color"
