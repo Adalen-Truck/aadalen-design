@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, onMounted, useTemplateRef } from "vue";
+import { computed, nextTick, onMounted, useId, useTemplateRef } from "vue";
 import CompactSearch from "./CompactSearch.vue";
 import ListToolbar from "./ListToolbar.vue";
 import MobileActionBar from "./MobileActionBar.vue";
@@ -7,7 +7,8 @@ import MobileListHeader from "./MobileListHeader.vue";
 import { hasSlotContent } from "./slot-content";
 import TopbarCrumbs from "./TopbarCrumbs.vue";
 import DetailNavBar from "./detail/DetailNavBar.vue";
-import { DETAIL_PHONE_SUBLINE_CLASS, DETAIL_TITLE_CLASS } from "./detail/detail-title";
+import { DETAIL_DRAWER_TITLE_CLASS, DETAIL_PHONE_SUBLINE_CLASS, DETAIL_TITLE_CLASS } from "./detail/detail-title";
+import { useRecordDrawer, useRecordDrawerTitle } from "./record-frame";
 import { useIsMobile } from "../composables/useIsMobile";
 import { useTitleUnderNav } from "../composables/useTitleUnderNav";
 import type { DetailCrumb } from "../types/detail";
@@ -41,6 +42,12 @@ import type { DetailCrumb } from "../types/detail";
  *   in `actions`, or inline under `mobile:hidden`). The content clears the bar
  *   by itself; add no bottom padding. Not to be confused with DataTable's
  *   `#mobile-actions`, which is the round action in the list bar.
+ *
+ * In a RecordDrawer (a record page opened over its list on a computer)
+ *   The title in the record pages' face (one step smaller), the subtitle, the
+ *   actions as a row under them, then the content. No breadcrumbs (the list's
+ *   stay in the topbar), no back chip (the drawer closes), no phone bars. The
+ *   title names the drawer's dialog.
  */
 const props = withDefaults(defineProps<{
     title: string
@@ -135,12 +142,17 @@ defineEmits<{
 
 const isMobile = useIsMobile();
 
+// ── In a RecordDrawer ───────────────────────────────────────────────────────
+const drawer = useRecordDrawer();
+const titleId = useId();
+useRecordDrawerTitle(drawer, () => ({ id: titleId, text: props.title, loading: false }), useTemplateRef<HTMLElement>("drawerTitle"));
+
 /**
  * A phone page with a parent: the detail pages' nav bar and in-page title
  * instead of the list bar. Not when the page hands its phone header to a
  * DataTable (`mobileHeader: false`).
  */
-const phoneNav = computed(() => isMobile.value && !!props.backLabel && props.mobileHeader);
+const phoneNav = computed(() => !drawer && isMobile.value && !!props.backLabel && props.mobileHeader);
 const titleInNav = useTitleUnderNav(useTemplateRef<HTMLElement>("navTitle"));
 
 /**
@@ -150,7 +162,7 @@ const titleInNav = useTitleUnderNav(useTemplateRef<HTMLElement>("navTitle"));
 const titleBlockStyle = computed(() => ({ marginTop: `calc(var(--spacing) * -${Number(props.gap) || 0})` }));
 
 /** The search row above the phone (see `search`). */
-const showDesktopSearch = computed(() => !isMobile.value && props.search !== undefined && props.desktopSearch);
+const showDesktopSearch = computed(() => (!!drawer || !isMobile.value) && props.search !== undefined && props.desktopSearch);
 
 const root = useTemplateRef<HTMLElement>("root");
 
@@ -202,11 +214,51 @@ defineExpose({ focusSearch });
        whatever `overflow-x-auto` wrapper the page put around the table. -->
   <div
     ref="root"
-    :class="`aadalen-page-stack grid min-w-0 grid-cols-[minmax(0,1fr)] gap-${gap}`"
+    :class="[`aadalen-page-stack grid min-w-0 grid-cols-[minmax(0,1fr)] gap-${gap}`, drawer ? 'px-6 pt-2 pb-10' : '']"
   >
+    <!-- In a RecordDrawer: the record's title block, the actions under it. -->
+    <div
+      v-if="drawer"
+      class="min-w-0"
+      data-record-frame="drawer"
+    >
+      <slot name="eyebrow">
+        <p
+          v-if="eyebrow"
+          class="mb-1 text-micro font-semibold uppercase tracking-[0.14em] text-text-3"
+        >
+          {{ eyebrow }}
+        </p>
+      </slot>
+      <h1
+        :id="titleId"
+        ref="drawerTitle"
+        :class="['text-balance text-text', DETAIL_DRAWER_TITLE_CLASS]"
+      >
+        <slot name="title">
+          {{ title }}
+        </slot>
+      </h1>
+      <slot name="subtitle">
+        <p
+          v-if="subtitle"
+          class="mt-1.5 text-sm text-text-2"
+        >
+          {{ subtitle }}
+        </p>
+      </slot>
+      <div
+        v-if="$slots.actions"
+        class="mt-4 flex flex-wrap gap-2"
+        data-page-actions
+      >
+        <slot name="actions" />
+      </div>
+    </div>
+
     <!-- Phone, a page with a parent: the record pages' header. The nav bar has
          to be a direct child of this grid to stay sticky down the whole page. -->
-    <template v-if="phoneNav">
+    <template v-else-if="phoneNav">
       <DetailNavBar
         :back-label="backLabel"
         :title="title"
@@ -283,7 +335,7 @@ defineExpose({ focusSearch });
     </MobileListHeader>
 
     <div
-      v-if="!phoneNav"
+      v-if="!phoneNav && !drawer"
       :class="[
         mobileHeader ? '' : 'mobile:hidden',
         stickyMobileTitle ? 'mobile:hidden' : ''
@@ -364,12 +416,13 @@ defineExpose({ focusSearch });
     <slot />
 
     <!-- A flow page's footer on a phone (see the header comment). -->
-    <MobileActionBar v-if="isMobile && backLabel && hasSlotContent($slots['mobile-actions'])">
+    <MobileActionBar v-if="!drawer && isMobile && backLabel && hasSlotContent($slots['mobile-actions'])">
       <slot name="mobile-actions" />
     </MobileActionBar>
 
     <!-- Teleports to the topbar; inside the root so `class` still falls through. -->
     <TopbarCrumbs
+      v-if="!drawer"
       :crumbs="crumbs"
       :crumbs-label="crumbsLabel"
     />

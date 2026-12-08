@@ -14,11 +14,13 @@ import DetailStatusBadgeDemo from "./demos/DetailStatusBadgeDemo.vue";
 import DetailCardDemo from "./demos/DetailCardDemo.vue";
 import DetailTrackerDemo from "./demos/DetailTrackerDemo.vue";
 import DetailNavBarDemo from "./demos/DetailNavBarDemo.vue";
+import RecordDrawerDemo from "./demos/RecordDrawerDemo.vue";
 </script>
 
 | The page has to show… | Use |
 | --- | --- |
 | A whole record: its title, its sections, its actions | [DetailPageLayout](#detailpagelayout) |
+| A record opened from a list without leaving it, on a computer | [RecordDrawer and ListRecordView](#recorddrawer-and-listrecordview) |
 | A block of the page, or that a block is empty | [DetailSection and DetailEmpty](#detailsection-and-detailempty) |
 | Two to four headline figures, or a page's key figures | [DetailGlance](#detailglance) |
 | Labelled facts: details, order information, a sum | [DetailFacts](#detailfacts) |
@@ -88,6 +90,114 @@ Slots: default (the main column), `#actions`, `#aside`, `#mobile-actions`
 - `title` is ignored while `loading`.
 
 <<< ./demos/DetailPageDemo.vue
+
+:::
+
+## RecordDrawer and ListRecordView
+
+<Demo title="Machines: open one, step to the next, close" surface="paper" flush>
+  <RecordDrawerDemo />
+</Demo>
+
+On a computer a record opens in a panel over its list, so the reader goes
+through the list one record at a time without losing their place. On a phone
+the same record is its own page.
+
+**When to use**
+- A list people work through: deviations to follow up, orders to check,
+  machines to look over.
+- Records that are read and acted on quickly, from the list.
+
+**Rules**
+- The panel is the record's own page, not a second version of it: the same
+  title, sections and actions, in one column.
+- The address follows the panel: a link to a record opens the list with the
+  record over it, and Back closes it.
+- The up and down arrows step to the previous and next record, in the order
+  the list shows; the panel says where you are («3 av 24»).
+- «Åpne som side» opens the full page, for a record that needs the room.
+- The list behind is dimmed and closed to the pointer and the keyboard. Esc,
+  the close button or a click on the list closes the panel; focus goes back
+  to the record's row.
+- A record with unsaved changes asks before it closes or steps.
+
+::: tip Do
+Mark the open record's row in the list, so stepping shows where you are.
+:::
+
+::: danger Don't
+Open a record in a panel on a phone. There the record is a page, with its
+round «‹» and its action bar.
+:::
+
+::: details For developers
+
+```ts
+import { ListRecordView, RecordDrawer, onBeforeRecordLeave, useInRecordDrawer } from "@aadalen/ui";
+```
+
+**The route pattern.** The record's route is a child of the list's, and the
+list page wraps its template in `ListRecordView`. Nothing else changes: the
+record page is the one you have, and rows keep linking to the record's route.
+
+```ts
+{ path: "/avvik", name: "avvik", component: AvvikPage, children: [
+    { path: ":id", name: "avvik-detalj", component: AvvikDetaljPage, props: true }
+] }
+```
+
+```vue
+<ListRecordView v-slot="{ recordId }" list-route="avvik" :order="rows.map(row => row.id)">
+  <PageLayout title="Avvik"> … <DataTable :row-to="…" :active-row-key="recordId" /> … </PageLayout>
+</ListRecordView>
+```
+
+| `/avvik/38` on… | Shows |
+| --- | --- |
+| a computer | the list, record 38 in the drawer over it |
+| a phone | record 38's page in place of the list |
+| either, with `?page=1` | record 38's page («Åpne som side») |
+
+| ListRecordView prop | What it does |
+| --- | --- |
+| `list-route` | The list route's name: where closing goes |
+| `param` | The record route's parameter, `id` by default |
+| `order` | The records' ids as the list shows them, for the previous and next arrows |
+| `page-query` | The query parameter for «Åpne som side», `page` by default |
+| `width` | The drawer's width, `42rem` capped to the window |
+
+- The list stays mounted under the drawer: its filters, data and scroll are
+  kept. On a phone the list unmounts while the record's page shows (its
+  page-level state in the route component stays) and comes back at its scroll.
+- Closing goes `back()` when the list is the entry before, else pushes the
+  list's address. The arrows replace the address, so Back leaves the drawer.
+- The record view is keyed by its id: stepping remounts it, so no edit form
+  carries over from one record to the next.
+- `DetailPageLayout` and `PageLayout` render compactly in the drawer by
+  themselves (title one step smaller, actions under it, side column below,
+  no breadcrumbs, no back button) and name its dialog by their title.
+  `useInRecordDrawer()` tells any other component where it is.
+- **Unsaved changes**: `onBeforeRecordLeave(() => boolean | Promise<boolean>)`
+  in the record view. Under `ListRecordView` the router asks it before every
+  way out of the record (closing, stepping, a row, Back, «Åpne som side»), on
+  the page as in the drawer. It returns true when it registered, so a shared
+  guard can skip its own `onBeforeRouteLeave` and not ask twice.
+- `DataTable`'s `active-row-key` marks the open record's row (`aria-current`).
+- The drawer alone (`RecordDrawer`, `v-model:open`, `title`, `has-previous`,
+  `has-next`, `position`, `page-to`, `record-key`, `return-focus`; emits
+  `previous`, `next`, `closed`) works without a router; it asks
+  `onBeforeRecordLeave` itself before it closes or steps.
+- **Modal, by design**: `role="dialog"`, `aria-modal="true"`, Tab wraps
+  inside, focus to the panel on open and back to the row on close. The list
+  is not made `inert`, so the app's toasts (live regions) still speak. A
+  control that handles Esc itself (`preventDefault`) keeps it.
+- With reduced motion the panel fades instead of sliding.
+
+<<< ./demos/RecordDrawerDemoList.vue
+
+<<< ./demos/RecordDrawerDemoMachine.vue
+
+<<< ./demos/RecordDrawerDemo.vue
 
 :::
 

@@ -11,11 +11,13 @@ import CatalogueDetailPage from "../demos/CatalogueDetailPage.vue";
 import CatalogueDetailSection from "../demos/CatalogueDetailSection.vue";
 import CatalogueDetailStatusBadge from "../demos/CatalogueDetailStatusBadge.vue";
 import CatalogueDetailTracker from "../demos/CatalogueDetailTracker.vue";
+import CatalogueRecordDrawer from "../demos/CatalogueRecordDrawer.vue";
 
 const page = "/components/detail.html";
 
 export default [
     { name: "DetailPageLayout", what: "The page about one record: its title, its sections and its actions beside them.", href: `${page}#detailpagelayout`, group: "Record pages", preview: CatalogueDetailPage, scale: 0.4 },
+    { name: "RecordDrawer", what: "A record opened over its list on a computer, with the way to the next one.", href: `${page}#recorddrawer-and-listrecordview`, group: "Record pages", preview: CatalogueRecordDrawer, scale: 0.55 },
     { name: "DetailSection", what: "One block of a record page: a title, its content, a hairline under it.", href: `${page}#detailsection-and-detailempty`, group: "Record pages", preview: CatalogueDetailSection, scale: 0.75 },
     { name: "DetailEmpty", what: "One quiet line for a section with nothing in it.", href: `${page}#detailsection-and-detailempty`, group: "Record pages", preview: CatalogueDetailEmpty, scale: 0.85 },
     { name: "DetailGlance", what: "Two to four headline figures under a page's title.", href: `${page}#detailglance`, group: "Record pages", preview: CatalogueDetailGlance, scale: 0.7 },
