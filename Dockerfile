@@ -12,7 +12,7 @@
 ARG FONTS_IMAGE=alpine:3.22
 FROM ${FONTS_IMAGE} AS fonts
 
-FROM node:24.22.3-alpine AS build
+FROM node:24.24.0-alpine AS build
 WORKDIR /app
 RUN corepack enable
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
