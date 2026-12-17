@@ -25,12 +25,36 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          # A pull request's merge commit and its base, to see whether it
+          # changes the lockfile.
+          fetch-depth: 2
+      # pnpm at the version package.json pins, from its release: under a
+      # second, where pnpm/action-setup installs another one first (4–11 s).
+      - name: pnpm
+        run: |
+          version=$(jq -r '.packageManager | sub("^pnpm@"; "") | sub("\\+.*"; "")' package.json)
+          mkdir -p "$RUNNER_TEMP/pnpm"
+          curl -fsSL "https://github.com/pnpm/pnpm/releases/download/v$version/pnpm-linux-x64.tar.gz" \
+            | tar -xz -C "$RUNNER_TEMP/pnpm"
+          echo "$RUNNER_TEMP/pnpm" >> "$GITHUB_PATH"
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
           cache: pnpm
-      - run: pnpm install --frozen-lockfile
+      # The lockfile is checked against minimumReleaseAge on main, and on a
+      # pull request only when it changes the lockfile or pnpm's settings:
+      # otherwise it passed on the base.
+      - name: Install
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" = pull_request ] \
+            && ! git diff --name-only HEAD^1 HEAD | grep -qE '^(pnpm-lock\.yaml|pnpm-workspace\.yaml|\.npmrc)$'; then
+            pnpm install --frozen-lockfile --trust-lockfile
+          else
+            pnpm install --frozen-lockfile
+          fi
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm test
