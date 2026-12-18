@@ -10,5 +10,6 @@ allowBuilds:
 # are caught and unpublished within hours. Our own packages are exempt: we
 # published them, and a config release should be usable the same day.
 minimumReleaseAge: 1440
+minimumReleaseAgeStrict: false
 minimumReleaseAgeExclude:
   - '@drwade/eslint-config'

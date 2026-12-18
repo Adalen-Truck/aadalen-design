@@ -105,14 +105,36 @@ async function filledPng (symbol, size, groundHex) {
         .toBuffer();
 }
 
-/** 1200 × 630, the symbol on the canvas: what a link pasted in Teams shows. */
+/**
+ * 1200 × 630, the symbol on the canvas: what a link pasted in Teams shows.
+ * The disc's soft edge is blended onto the backdrop here, in integers: libvips'
+ * own composite rounds differently from one CPU to the next, and the icons are
+ * checked byte for byte.
+ */
 async function shareCard (symbol) {
+    const width = 1200;
+    const height = 630;
     const disc = 360;
-    const inner = await raw(symbol).resize(disc, disc, { kernel: "lanczos3" }).png().toBuffer();
-    return sharp({ create: { width: 1200, height: 630, channels: 4, background: CARD_BACKDROP } })
-        .composite([{ input: inner, left: (1200 - disc) / 2, top: (630 - disc) / 2 }])
-        .png(PNG)
-        .toBuffer();
+    const inner = await raw(symbol).resize(disc, disc, { kernel: "lanczos3" }).raw().toBuffer();
+    const backdrop = hexRgb(CARD_BACKDROP);
+    const card = Buffer.alloc(width * height * 4);
+    for (let i = 0; i < card.length; i += 4) {
+        card.set(backdrop, i);
+        card[i + 3] = 255;
+    }
+    const left = (width - disc) / 2;
+    const top = (height - disc) / 2;
+    for (let y = 0; y < disc; y++) {
+        for (let x = 0; x < disc; x++) {
+            const from = (y * disc + x) * 4;
+            const to = ((top + y) * width + left + x) * 4;
+            const alpha = inner[from + 3];
+            for (let c = 0; c < 3; c++) {
+                card[to + c] = Math.round((inner[from + c] * alpha + backdrop[c] * (255 - alpha)) / 255);
+            }
+        }
+    }
+    return sharp(card, { raw: { width, height, channels: 4 } }).png(PNG).toBuffer();
 }
 
 /** An .ico holding PNG images (every browser since IE 11 reads them). */
