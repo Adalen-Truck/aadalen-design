@@ -3,6 +3,19 @@
 Each version says what changed and what an app must do to take it.
 See *Releasing* in the README for what a major, minor or patch means.
 
+## 0.17.3 — 2026-12-22
+
+**Fixes**: a long value widened a fact list past its column.
+- **`DetailFacts` in `rows` and `stack` names its one column**
+  (`grid-cols-[minmax(0,1fr)]`). Both were a bare `grid`, whose implicit
+  `auto` track grows to the widest fact's content, so a long e-mail address
+  in the portal's customer side column pushed every row 230 px past the
+  column's edge, and `truncate` never truncated. Nothing changes where the
+  values fit.
+- **`test/detail-facts.spec.ts`** keeps every layout's grid naming its columns.
+
+**To take it**: bump the tag.
+
 ## 0.17.2 — 2026-12-08
 
 **Fixes**: 0.17.0 failed two of the portal's gates, which scan the kit in

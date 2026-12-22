@@ -26,11 +26,14 @@ provide(DETAIL_FACTS_LAYOUT, toRef(props, "layout"));
 </script>
 
 <template>
+  <!-- Every layout names its columns. A bare `grid` has one implicit `auto`
+       track, which grows to its widest fact's content: a long e-mail address
+       widened the list past its side column, truncation and all (0.17.3). -->
   <dl
     class="min-w-0 text-sm"
     :class="{
-      'grid gap-3 mobile:gap-0': layout === 'stack',
-      'grid': layout === 'rows',
+      'grid grid-cols-[minmax(0,1fr)] gap-3 mobile:gap-0': layout === 'stack',
+      'grid grid-cols-[minmax(0,1fr)]': layout === 'rows',
       'grid grid-cols-[var(--fact-label)_minmax(0,1fr)] items-baseline gap-x-3 gap-y-[11px] mobile:gap-y-0': layout === 'grid'
     }"
     :style="layout === 'grid' ? { '--fact-label': `${labelWidth}px` } : undefined"
