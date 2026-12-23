@@ -74,7 +74,7 @@ const view = computed(() => calloutView(props.tone, props.icon));
         :class="view.icon"
       />
     </span>
-    <div class="flex min-w-0 flex-1 flex-wrap items-center gap-x-4 gap-y-2">
+    <div class="flex min-w-0 flex-1 flex-wrap items-center gap-x-4 gap-y-3.5">
       <div class="grid min-w-0 flex-[1_1_16rem] gap-0.5">
         <p
           v-if="title"
@@ -89,9 +89,13 @@ const view = computed(() => calloutView(props.tone, props.icon));
           <slot />
         </div>
       </div>
+      <!-- The negative margin lets a small button (32px) sit on the text's
+           20px line: without it the row grew to the button's height and the
+           centred text dropped below the icon, which stays on the first line.
+           Wrapped under the text, gap-y-3.5 less the margin is the 8px gap. -->
       <div
         v-if="slots.action"
-        class="flex max-w-full flex-wrap items-center gap-2"
+        class="-my-1.5 flex max-w-full flex-wrap items-center gap-2"
       >
         <slot name="action" />
       </div>

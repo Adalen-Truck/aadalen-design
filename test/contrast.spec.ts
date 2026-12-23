@@ -3,7 +3,7 @@ import { join } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-import { contrast } from "./support/oklch";
+import { contrast, mixOklab } from "./support/oklch";
 
 // Non-text contrast (WCAG 1.4.11): the edges and rings that are the only sign
 // of a control. Axe checks text contrast in each app's gates, not these.
@@ -24,4 +24,26 @@ describe("a control's edge and focus ring hold 3:1", () => {
             expect(contrast(token("accent"), token(ground))).toBeGreaterThanOrEqual(3);
         });
     }
+});
+
+// Text contrast the tokens owe wherever they are paired (0.18.0). Axe checks
+// AA in the apps; these hold the pairs above it, because AA alone read faint
+// in a callout's regular 14px text (portal QA, 2026-12-23).
+describe("each status text holds 7:1 on its own tint", () => {
+    for (const tone of ["ok", "warn", "info", "danger"]) {
+        it(`status-${tone}`, () => {
+            expect(contrast(token(`status-${tone}-fg`), token(`status-${tone}-bg`))).toBeGreaterThanOrEqual(6.9);
+        });
+    }
+});
+
+describe("a SelectButton's options are readable and its choice visible", () => {
+    // The track as the preset mixes it: the muted text grey 12% into the well.
+    const track = mixOklab(token("text-3"), 12, token("sunken"));
+    it("the options' text on the track holds 4.5:1", () => {
+        expect(contrast(token("text-2"), track)).toBeGreaterThanOrEqual(4.5);
+    });
+    it("the chosen option's word on its white chip holds 7:1", () => {
+        expect(contrast(token("text"), token("paper"))).toBeGreaterThanOrEqual(7);
+    });
 });

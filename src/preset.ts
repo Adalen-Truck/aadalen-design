@@ -336,6 +336,42 @@ const LisaPreset = definePreset(Aura, {
             },
         },
 
+        // ─── ToggleButton (and SelectButton, built of them) ─────────────
+        // Aura's chosen option is a white chip on a {surface.100} track, about
+        // 1.1:1, with the others in {surface.500}: «Ja | Nei» read as two
+        // greys (portal QA, 2026-12-23). The chip stays white — the accent read
+        // as a primary button — but the track is a step darker (the muted text
+        // grey 12% into the well), the chip gets a fine edge (the control edge at
+        // half strength) and a soft shadow, and its word is ink while the others are `text-2` (4.8:1 on
+        // the track). One weight for both, so moving the choice moves nothing.
+        togglebutton: {
+            content: {
+                checkedShadow: "0 1px 3px rgb(20 28 36 / 0.16), 0 0 0 1px color-mix(in oklab, var(--color-border-strong) 50%, transparent)",
+            },
+            colorScheme: {
+                light: {
+                    root: {
+                        background: "color-mix(in oklab, var(--color-text-3) 12%, var(--color-sunken))",
+                        hoverBackground: "color-mix(in oklab, var(--color-text-3) 12%, var(--color-sunken))",
+                        checkedBackground: "color-mix(in oklab, var(--color-text-3) 12%, var(--color-sunken))",
+                        borderColor: "color-mix(in oklab, var(--color-text-3) 12%, var(--color-sunken))",
+                        checkedBorderColor: "color-mix(in oklab, var(--color-text-3) 12%, var(--color-sunken))",
+                        color: "var(--color-text-2)",
+                        hoverColor: "var(--color-text)",
+                        checkedColor: "var(--color-text)",
+                    },
+                    content: {
+                        checkedBackground: "var(--color-paper)",
+                    },
+                    icon: {
+                        color: "var(--color-text-2)",
+                        hoverColor: "var(--color-text)",
+                        checkedColor: "var(--color-text)",
+                    },
+                },
+            },
+        },
+
         // ─── Card ──────────────────────────────────────────────────────
         // Bridged to the ÅDALEN tokens (theme.css) so cards re-theme from there:
         // background = the raised-content surface, radius = the card radius, text =

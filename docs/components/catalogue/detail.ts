@@ -19,7 +19,7 @@ export default [
     { name: "DetailPageLayout", what: "The page about one record: its title, its sections and its actions beside them.", href: `${page}#detailpagelayout`, group: "Record pages", preview: CatalogueDetailPage, scale: 0.4 },
     { name: "RecordDrawer", what: "A record opened over its list on a computer, with the way to the next one.", href: `${page}#recorddrawer-and-listrecordview`, group: "Record pages", preview: CatalogueRecordDrawer, scale: 0.55 },
     { name: "DetailSection", what: "One block of a record page: a title, its content, a hairline under it.", href: `${page}#detailsection-and-detailempty`, group: "Record pages", preview: CatalogueDetailSection, scale: 0.75 },
-    { name: "DetailEmpty", what: "One quiet line for a section with nothing in it.", href: `${page}#detailsection-and-detailempty`, group: "Record pages", preview: CatalogueDetailEmpty, scale: 0.85 },
+    { name: "DetailEmpty", what: "A light dashed row for a section with nothing in it yet, and the way to add it.", href: `${page}#detailsection-and-detailempty`, group: "Record pages", preview: CatalogueDetailEmpty, scale: 0.85 },
     { name: "DetailGlance", what: "Two to four headline figures under a page's title.", href: `${page}#detailglance`, group: "Record pages", preview: CatalogueDetailGlance, scale: 0.7 },
     { name: "DetailFacts", what: "Labelled facts about a record, stacked, in rows or in a grid.", href: `${page}#detailfacts`, group: "Record pages", preview: CatalogueDetailFacts, scale: 0.7 },
     { name: "DetailContact", what: "A person on a record, with the ways to reach them under it.", href: `${page}#detailcontact-and-detailactionrow`, group: "Record pages", preview: CatalogueDetailContact, scale: 0.8 },

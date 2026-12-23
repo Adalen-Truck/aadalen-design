@@ -29,3 +29,21 @@ export function contrast (a: string, b: string): number {
     const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x) as [number, number];
     return (hi + 0.05) / (lo + 0.05);
 }
+
+/** `color-mix(in oklab, a p%, b)` of two oklch colours, as an oklch colour. */
+export function mixOklab (a: string, percent: number, b: string): string {
+    const lab = (value: string): [number, number, number] => {
+        const match = RE.exec(value);
+        if (!match) throw new Error(`not an oklch() colour: ${value}`);
+        const [L, C, h] = match.slice(1).map(Number) as [number, number, number];
+        return [L, C * Math.cos(h * Math.PI / 180), C * Math.sin(h * Math.PI / 180)];
+    };
+    const p = percent / 100;
+    const [la, aa, ba] = lab(a);
+    const [lb, ab, bb] = lab(b);
+    const L = la * p + lb * (1 - p);
+    const A = aa * p + ab * (1 - p);
+    const B = ba * p + bb * (1 - p);
+    const hue = (Math.atan2(B, A) * 180 / Math.PI + 360) % 360;
+    return `oklch(${L} ${Math.hypot(A, B)} ${hue})`;
+}

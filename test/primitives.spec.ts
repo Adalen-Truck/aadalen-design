@@ -113,7 +113,9 @@ describe("every primitive's look comes from where the list says", () => {
     it("every preset block belongs to a primitive or a part the kit draws itself", () => {
         // `card` is replaced, but keeps its look until no app draws one: the portal's
         // tests already refuse it, so its block and theme.css rules can go in a later version.
-        const documented = new Set([...OPENVUE_PRIMITIVES.map(entry => entry.module), "card"]);
+        // `togglebutton` is SelectButton's look: it draws its options as
+        // ToggleButtons, whose tokens hold the colours (0.18.0).
+        const documented = new Set([...OPENVUE_PRIMITIVES.map(entry => entry.module), "card", "togglebutton"]);
         expect(presetBlocks.filter(key => !documented.has(key))).toEqual([]);
     });
 });

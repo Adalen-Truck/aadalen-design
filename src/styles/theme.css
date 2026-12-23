@@ -150,10 +150,12 @@
      All four -fg values are the handoff's "ink" column (text on the pale tint),
      not its mid "base" tone — danger used to be the odd one out at #b3261e and
      is now #93291f like the rest. Danger is a DULLED red, deliberately distinct
-     from `--color-brand-red`, which stays logo-only. */
-  --color-status-ok-fg: oklch(0.4749 0.1078 152.48);     /* #1e6d3d */
+     from `--color-brand-red`, which stays logo-only. Every -fg holds 7:1 on
+     its own -bg (0.18.0): ok and warn were 5.6:1, which passed AA yet read
+     faint in a callout's regular 14px text (portal QA, 2026-12-23). */
+  --color-status-ok-fg: oklch(0.4149 0.0952 152.48);     /* #165a31 */
   --color-status-ok-bg: oklch(0.9567 0.0157 154.47);     /* #e9f4ec */
-  --color-status-warn-fg: oklch(0.498 0.0997 72.28);     /* #855811 */
+  --color-status-warn-fg: oklch(0.4323 0.0883 71.68);    /* #6e4709 */
   --color-status-warn-bg: oklch(0.9634 0.0256 84.59);    /* #fbf2e0 */
   --color-status-info-fg: oklch(0.3939 0.0563 220.19);   /* #1d4d5b */
   --color-status-info-bg: oklch(0.9485 0.0114 217.54);   /* #e6f0f3 */

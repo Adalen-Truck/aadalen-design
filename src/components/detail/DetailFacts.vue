@@ -33,7 +33,7 @@ provide(DETAIL_FACTS_LAYOUT, toRef(props, "layout"));
     class="min-w-0 text-sm"
     :class="{
       'grid grid-cols-[minmax(0,1fr)] gap-3 mobile:gap-0': layout === 'stack',
-      'grid grid-cols-[minmax(0,1fr)]': layout === 'rows',
+      'grid grid-cols-[minmax(0,1fr)] @container/facts': layout === 'rows',
       'grid grid-cols-[var(--fact-label)_minmax(0,1fr)] items-baseline gap-x-3 gap-y-[11px] mobile:gap-y-0': layout === 'grid'
     }"
     :style="layout === 'grid' ? { '--fact-label': `${labelWidth}px` } : undefined"
