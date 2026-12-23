@@ -35,6 +35,9 @@ read faint, and detail pages with too much air between their sections.
   the side column or on a phone, rows stay label left, value right, between
   hairlines, as before.
 - **`EmptyState` takes a third less room**: less padding, a 44px icon tile.
+- **`ListRowDate` takes an optional `year`**, a third line under the month:
+  a list that spans the turn of a year (a workshop's jobs) read «17 DES» for
+  two different Decembers. Without it the block is as before.
 
 - **Tests**: `test/contrast.spec.ts` holds each status pair at 7:1 and the
   SelectButton's text and choice; `test/components/detail-empty.spec.ts` the

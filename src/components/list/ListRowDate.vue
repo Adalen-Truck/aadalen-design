@@ -12,15 +12,25 @@ defineProps<{
     day: string | number
     /** Short month name, e.g. "sep". Rendered in small caps. */
     month: string
+    /**
+     * The year, under the month (0.18.0): a list that spans the turn of a year
+     * — a workshop's jobs — read «17 DES» for two different Decembers.
+     */
+    year?: string | number
 }>();
 </script>
 
 <template>
   <span
-    class="flex size-12 shrink-0 flex-col items-center justify-center rounded-control bg-sunken leading-none"
+    class="flex w-12 shrink-0 flex-col items-center justify-center rounded-control bg-sunken leading-none"
+    :class="year ? 'h-14' : 'h-12'"
     data-list-row-date
   >
     <span class="text-lead font-semibold text-text tabular-nums">{{ day }}</span>
     <span class="mt-0.5 text-micro font-semibold tracking-wide text-text-3 uppercase">{{ month }}</span>
+    <span
+      v-if="year"
+      class="mt-0.5 text-micro text-text-3 tabular-nums"
+    >{{ year }}</span>
   </span>
 </template>
