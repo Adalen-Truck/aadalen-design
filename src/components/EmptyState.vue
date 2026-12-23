@@ -82,8 +82,10 @@ const isQuiet = computed(() => props.variant === "quiet");
 const hasAction = computed(() => Boolean(slots.action) || Boolean(props.actionLabel));
 
 const boxClass = computed(() => {
-    if (props.framed) return ["surface-quiet px-6", props.compact ? "py-8" : "py-12 md:py-14"];
-    return ["px-6", props.compact ? "py-10" : "py-16"];
+    // 0.18.0: a third less air. An empty list's box was the loudest thing on
+    // its page, louder than the page's own controls (portal QA, 2026-12-23).
+    if (props.framed) return ["surface-quiet px-6", props.compact ? "py-6" : "py-8 md:py-10"];
+    return ["px-6", props.compact ? "py-8" : "py-12"];
 });
 </script>
 
@@ -91,7 +93,7 @@ const boxClass = computed(() => {
   <!-- Quiet: one line and the way out. -->
   <div
     v-if="isQuiet"
-    class="grid justify-items-center gap-1 px-4 py-7 text-center md:rounded-card md:border md:border-dashed md:border-border md:bg-paper md:px-5 md:py-11"
+    class="grid justify-items-center gap-1 px-4 py-5 text-center md:rounded-card md:border md:border-dashed md:border-border md:bg-paper md:px-5 md:py-7"
     data-empty-state="quiet"
     role="status"
   >
@@ -113,20 +115,20 @@ const boxClass = computed(() => {
 
   <div
     v-else
-    class="flex flex-col items-center justify-center gap-4 text-center"
+    class="flex flex-col items-center justify-center gap-3 text-center"
     :class="boxClass"
     :data-empty-framed="framed || undefined"
     data-empty-state="default"
   >
     <div
-      class="flex size-14 items-center justify-center rounded-card"
+      class="flex size-11 items-center justify-center rounded-card"
       :class="isError ? 'bg-status-danger-bg text-status-danger-fg' : 'bg-accent-soft text-accent'"
       data-arrive-mark
       data-empty-icon
     >
       <span
         aria-hidden="true"
-        class="text-2xl"
+        class="text-xl"
         :class="resolvedIcon"
       />
     </div>

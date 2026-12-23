@@ -8,6 +8,14 @@ import { useDetailAside } from "./detail-aside";
  * `value`); `mono` sets it in the identifier face, `empty` marks it as an
  * absence ("Not specified") in the muted colour. In the desktop side column the
  * `rows` layout drops its hairlines and is spaced instead.
+ *
+ * In a wide list (0.18.0: DetailFacts at least 36rem, a main column) a `rows`
+ * fact is a label column and the value beside it, left-aligned, with no
+ * hairline: the value used to sit flush right across the whole column, 50px a
+ * row, so three short facts read as a table and the eye crossed 700px to pair
+ * them. Narrower — a dialog, a receipt, a phone — it keeps label left, value
+ * right, between hairlines. A container query, not the viewport: the width
+ * that matters is the list's.
  */
 withDefaults(defineProps<{
     label: string
@@ -27,7 +35,7 @@ const rowClass = computed(() => {
     if (layout.value !== "rows") return "grid gap-0.5 mobile:border-b mobile:border-border-2 mobile:py-2.5 mobile:last:border-b-0";
     return inAside
         ? "flex items-baseline justify-between gap-4 py-1.5"
-        : "flex items-baseline justify-between gap-4 border-b border-border-2 py-2.5 last:border-b-0 mobile:min-h-11 mobile:items-center";
+        : "flex items-baseline justify-between gap-4 border-b border-border-2 py-2.5 last:border-b-0 mobile:min-h-11 mobile:items-center @xl/facts:grid @xl/facts:grid-cols-[11rem_minmax(0,1fr)] @xl/facts:border-b-0 @xl/facts:py-1.5";
 });
 </script>
 
@@ -51,13 +59,13 @@ const rowClass = computed(() => {
     v-else
     :class="rowClass"
   >
-    <dt :class="layout === 'rows' ? 'max-w-[55%] text-text-2' : 'text-meta font-normal text-text-2'">
+    <dt :class="layout === 'rows' ? (inAside ? 'max-w-[55%] text-text-2' : 'max-w-[55%] text-text-2 @xl/facts:max-w-none') : 'text-meta font-normal text-text-2'">
       {{ label }}
     </dt>
     <dd
       class="min-w-0 wrap-break-word"
       :class="[
-        layout === 'rows' ? 'text-right font-normal' : 'text-sm',
+        layout === 'rows' ? (inAside ? 'text-right font-normal' : 'text-right font-normal @xl/facts:text-left') : 'text-sm',
         empty ? 'text-text-3' : 'text-text',
         mono ? 'font-mono text-meta' : 'tabular-nums'
       ]"

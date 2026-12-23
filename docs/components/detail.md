@@ -208,15 +208,20 @@ record page is the one you have, and rows keep linking to the record's route.
 </Demo>
 
 A section is a title, its content and a hairline under it. A section with
-nothing in it says so in one quiet line.
+nothing in it keeps its title and says so in a light dashed row: what is
+missing, what goes there, and the one way to add it.
 
 **Rules**
-- A count beside the title when the section is a list.
+- A count beside the title when the section is a list. No «0»: the empty row
+  says it.
 - The section's own small text buttons sit on the right of its title.
 - Fold away content a reader opens on purpose: a long list of specifications,
   a permission matrix.
-- Empty is one quiet line, no box. When a first-time reader needs to know
-  what to do, write a title and a sentence instead.
+- Empty is the dashed row, never a big box: an icon for what the section
+  holds, the text, a `hint` on what goes there, and the add action in
+  `#action` (not also in the title's actions).
+- In the main column, `rows` facts are a label column with the value beside
+  it, left-aligned. In the side column they stay label left, value right.
 
 ::: details For developers
 
@@ -233,7 +238,8 @@ import { DetailSection, DetailEmpty } from "@aadalen/ui";
 | `heading-id` | The heading's id, for a control group labelled by it |
 
 `#actions` holds the section's controls. No hairline under the last section
-of a column. `DetailEmpty` takes `text` and an optional `icon`.
+of a column. `DetailEmpty` takes `text`, an optional `icon` and `hint`, and
+the add action in `#action`.
 
 <<< ./demos/DetailSectionDemo.vue
 

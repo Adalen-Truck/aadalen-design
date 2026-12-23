@@ -55,7 +55,7 @@ function onToggle (event: Event): void {
   <component
     :is="collapsible ? 'details' : 'section'"
     class="group/section"
-    :class="inAside ? 'pt-8' : 'border-b border-border-2 py-7 last:border-b-0 mobile:py-6'"
+    :class="inAside ? 'pt-6' : 'border-b border-border-2 py-5 last:border-b-0'"
     :data-detail-collapsible="collapsible || undefined"
     :open="collapsible ? open : undefined"
     @toggle="onToggle"
@@ -63,7 +63,7 @@ function onToggle (event: Event): void {
     <component
       :is="collapsible ? 'summary' : 'div'"
       v-if="title || $slots.actions"
-      class="mb-3.5 flex min-h-7 list-none items-center justify-between gap-3 mobile:mb-2 [&::-webkit-details-marker]:hidden"
+      class="mb-2.5 flex min-h-7 list-none items-center justify-between gap-3 mobile:mb-2 [&::-webkit-details-marker]:hidden"
       :class="collapsible ? 'cursor-pointer' : ''"
     >
       <h2
@@ -85,8 +85,9 @@ function onToggle (event: Event): void {
           v-if="note"
           class="font-sans text-meta font-normal text-text-3"
         >{{ note }}</span>
+        <!-- No «0»: an empty section says so in its body (DetailEmpty). -->
         <span
-          v-if="count !== undefined && count !== ''"
+          v-if="count !== undefined && count !== '' && Number(count) !== 0"
           class="font-sans text-meta font-normal text-text-3"
         >{{ count }}</span>
       </h2>

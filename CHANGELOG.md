@@ -5,25 +5,45 @@ See *Releasing* in the README for what a major, minor or patch means.
 
 ## 0.18.0 — 2026-12-23
 
-**Visible**: three things the portal's Partner app QA found hard to read.
+**Visible**: from QA and a critique of the portal's Partner app: contrast that
+read faint, and detail pages with too much air between their sections.
+
+*Contrast*
 - **`status-ok-fg` and `status-warn-fg` are darker**: `#1e6d3d` → `#165a31`,
   `#855811` → `#6e4709`. They held 5.6:1 on their tints, AA, yet a warn
   callout («Tripletex er ikke koblet til») read faint in its regular 14px
   text. Every status pair now holds 7:1, like info and danger already did.
-  Badges, callouts, glance tones and the toast's warn edge follow.
 - **SelectButton's chosen option is the accent with white text**, the others
-  `text-2` on the sunken well with a hairline edge. Aura's white chip on a
-  grey track was about 1.1:1, so «Ja | Nei» read as two greys. A
-  `togglebutton` block in the preset, since SelectButton draws its options as
-  ToggleButtons.
-- **A Callout with an `#action` keeps its text on the icon's line.** The
-  small button (32px) made the row taller than the 20px line and the text,
-  centred in it, dropped below the icon. The action now overlaps the row's
-  padding instead (`-my-1.5`); wrapped under the text, the gap stays 8px.
-- **`test/contrast.spec.ts`** holds each status pair at 7:1 and the
-  SelectButton's text and choice above AA and 3:1.
+  `text-2` on the sunken well. Aura's white chip on a grey track was about
+  1.1:1, so «Ja | Nei» read as two greys. A `togglebutton` block in the preset.
+- **A Callout with an `#action` keeps its text on the icon's line**: the
+  small button no longer makes the row taller than the text.
 
-**To take it**: bump the tag. Nothing to change in an app.
+*Density*
+- **`DetailSection` is tighter**: 20px above and below instead of 28px, 10px
+  under the title instead of 14px, 24px between side-column sections instead
+  of 32px. A main column of one-line sections was more air than content.
+- **No «0» beside a section title.** The empty section says it.
+- **`DetailEmpty` is a light dashed row**, no longer one grey line: an icon for
+  what the section holds (a neutral mark without one), the text, an optional
+  `hint`, and the way to fill it in a new `#action` slot. Every section keeps
+  its heading; an empty one reads as a slot to fill, not as a gap.
+- **`rows` facts in a wide list set the value beside its label**, left-aligned,
+  without hairlines (an 11rem label column). The value used to sit flush right
+  across the main column, 50px a row. A container query on the list
+  (`@container/facts`, `@xl` = 36rem), not the viewport: in a dialog, a receipt,
+  the side column or on a phone, rows stay label left, value right, between
+  hairlines, as before.
+- **`EmptyState` takes a third less room**: less padding, a 44px icon tile.
+
+- **Tests**: `test/contrast.spec.ts` holds each status pair at 7:1 and the
+  SelectButton's text and choice; `test/components/detail-empty.spec.ts` the
+  empty row, the hidden «0» and the rows' container.
+
+**To take it**: bump the tag. An app that puts its own control in a `rows`
+fact (an inline editor) can follow the value's side with the same container
+variant, `@xl/facts:`. A section that showed an add button under its
+`DetailEmpty` can move it into `#action`.
 
 ## 0.17.3 — 2026-12-22
 
