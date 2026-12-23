@@ -341,12 +341,12 @@ const LisaPreset = definePreset(Aura, {
         // 1.1:1, with the others in {surface.500}: «Ja | Nei» read as two
         // greys (portal QA, 2026-12-23). The chip stays white — the accent read
         // as a primary button — but the track is a step darker (the muted text
-        // grey 12% into the well), the chip gets the control edge and a soft
-        // shadow, and its word is ink while the others are `text-2` (4.8:1 on
+        // grey 12% into the well), the chip gets a fine edge (the control edge at
+        // half strength) and a soft shadow, and its word is ink while the others are `text-2` (4.8:1 on
         // the track). One weight for both, so moving the choice moves nothing.
         togglebutton: {
             content: {
-                checkedShadow: "0 1px 2px rgb(20 28 36 / 0.14), 0 0 0 1px var(--color-border-strong)",
+                checkedShadow: "0 1px 3px rgb(20 28 36 / 0.16), 0 0 0 1px color-mix(in oklab, var(--color-border-strong) 50%, transparent)",
             },
             colorScheme: {
                 light: {

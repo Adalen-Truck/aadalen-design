@@ -14,7 +14,7 @@ read faint, and detail pages with too much air between their sections.
   callout («Tripletex er ikke koblet til») read faint in its regular 14px
   text. Every status pair now holds 7:1, like info and danger already did.
 - **SelectButton's choice is visible**: the chosen option stays a white chip,
-  now with the control edge and a soft shadow, on a track a step darker (the
+  now with a fine edge and a soft shadow, on a track a step darker (the
   muted text grey 12% into the well), its word in ink and the others
   `text-2` (4.8:1 on the track). Aura's white chip on a pale track was about
   1.1:1, so «Ja | Nei» read as two greys. One weight for both, so moving the
