@@ -401,6 +401,8 @@ that the reader sees whole.
 - To filter a list, use [Filter chips](../components/filters.html#filter-chips).
 - Two to four short options. More go in a Select.
 - One is always chosen: the form starts with the usual one.
+- The chosen option is the accent with white text, the others grey on the
+  well: the choice must read at a glance.
 
 ::: details For developers
 

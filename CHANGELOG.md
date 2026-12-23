@@ -3,6 +3,28 @@
 Each version says what changed and what an app must do to take it.
 See *Releasing* in the README for what a major, minor or patch means.
 
+## 0.18.0 — 2026-12-23
+
+**Visible**: three things the portal's Partner app QA found hard to read.
+- **`status-ok-fg` and `status-warn-fg` are darker**: `#1e6d3d` → `#165a31`,
+  `#855811` → `#6e4709`. They held 5.6:1 on their tints, AA, yet a warn
+  callout («Tripletex er ikke koblet til») read faint in its regular 14px
+  text. Every status pair now holds 7:1, like info and danger already did.
+  Badges, callouts, glance tones and the toast's warn edge follow.
+- **SelectButton's chosen option is the accent with white text**, the others
+  `text-2` on the sunken well with a hairline edge. Aura's white chip on a
+  grey track was about 1.1:1, so «Ja | Nei» read as two greys. A
+  `togglebutton` block in the preset, since SelectButton draws its options as
+  ToggleButtons.
+- **A Callout with an `#action` keeps its text on the icon's line.** The
+  small button (32px) made the row taller than the 20px line and the text,
+  centred in it, dropped below the icon. The action now overlaps the row's
+  padding instead (`-my-1.5`); wrapped under the text, the gap stays 8px.
+- **`test/contrast.spec.ts`** holds each status pair at 7:1 and the
+  SelectButton's text and choice above AA and 3:1.
+
+**To take it**: bump the tag. Nothing to change in an app.
+
 ## 0.17.3 — 2026-12-22
 
 **Fixes**: a long value widened a fact list past its column.

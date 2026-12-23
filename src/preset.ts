@@ -336,6 +336,40 @@ const LisaPreset = definePreset(Aura, {
             },
         },
 
+        // ─── ToggleButton (and SelectButton, built of them) ─────────────
+        // Aura's chosen option is a white chip on a {surface.100} track, about
+        // 1.1:1, with the others in {surface.500}: «Ja | Nei» read as two
+        // greys, the choice hard to see (portal QA, 2026-12-23). The chosen
+        // option is now the accent with white text, the others the secondary
+        // text grey on the sunken well; the well keeps a hairline edge.
+        togglebutton: {
+            content: {
+                checkedShadow: "none",
+            },
+            colorScheme: {
+                light: {
+                    root: {
+                        background: "var(--color-sunken)",
+                        hoverBackground: "var(--color-sunken)",
+                        checkedBackground: "var(--color-sunken)",
+                        borderColor: "var(--color-border)",
+                        checkedBorderColor: "var(--color-border)",
+                        color: "var(--color-text-2)",
+                        hoverColor: "var(--color-text)",
+                        checkedColor: "var(--color-paper)",
+                    },
+                    content: {
+                        checkedBackground: "var(--color-accent)",
+                    },
+                    icon: {
+                        color: "var(--color-text-2)",
+                        hoverColor: "var(--color-text)",
+                        checkedColor: "var(--color-paper)",
+                    },
+                },
+            },
+        },
+
         // ─── Card ──────────────────────────────────────────────────────
         // Bridged to the ÅDALEN tokens (theme.css) so cards re-theme from there:
         // background = the raised-content surface, radius = the card radius, text =
