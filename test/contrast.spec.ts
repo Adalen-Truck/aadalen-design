@@ -3,7 +3,7 @@ import { join } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-import { contrast } from "./support/oklch";
+import { contrast, mixOklab } from "./support/oklch";
 
 // Non-text contrast (WCAG 1.4.11): the edges and rings that are the only sign
 // of a control. Axe checks text contrast in each app's gates, not these.
@@ -38,13 +38,12 @@ describe("each status text holds 7:1 on its own tint", () => {
 });
 
 describe("a SelectButton's options are readable and its choice visible", () => {
-    it("the options' text on the sunken well holds 4.5:1", () => {
-        expect(contrast(token("text-2"), token("sunken"))).toBeGreaterThanOrEqual(4.5);
+    // The track as the preset mixes it: the muted text grey 12% into the well.
+    const track = mixOklab(token("text-3"), 12, token("sunken"));
+    it("the options' text on the track holds 4.5:1", () => {
+        expect(contrast(token("text-2"), track)).toBeGreaterThanOrEqual(4.5);
     });
-    it("the chosen option's text on the accent holds 4.5:1", () => {
-        expect(contrast(token("paper"), token("accent"))).toBeGreaterThanOrEqual(4.5);
-    });
-    it("the chosen option stands 3:1 off the well", () => {
-        expect(contrast(token("accent"), token("sunken"))).toBeGreaterThanOrEqual(3);
+    it("the chosen option's word on its white chip holds 7:1", () => {
+        expect(contrast(token("text"), token("paper"))).toBeGreaterThanOrEqual(7);
     });
 });

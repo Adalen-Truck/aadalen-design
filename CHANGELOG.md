@@ -13,9 +13,13 @@ read faint, and detail pages with too much air between their sections.
   `#855811` → `#6e4709`. They held 5.6:1 on their tints, AA, yet a warn
   callout («Tripletex er ikke koblet til») read faint in its regular 14px
   text. Every status pair now holds 7:1, like info and danger already did.
-- **SelectButton's chosen option is the accent with white text**, the others
-  `text-2` on the sunken well. Aura's white chip on a grey track was about
-  1.1:1, so «Ja | Nei» read as two greys. A `togglebutton` block in the preset.
+- **SelectButton's choice is visible**: the chosen option stays a white chip,
+  now with the control edge and a soft shadow, on a track a step darker (the
+  muted text grey 12% into the well), its word in ink and the others
+  `text-2` (4.8:1 on the track). Aura's white chip on a pale track was about
+  1.1:1, so «Ja | Nei» read as two greys. One weight for both, so moving the
+  choice moves nothing. A `togglebutton` block in the preset, since
+  SelectButton draws its options as ToggleButtons.
 - **A Callout with an `#action` keeps its text on the icon's line**: the
   small button no longer makes the row taller than the text.
 
@@ -35,6 +39,15 @@ read faint, and detail pages with too much air between their sections.
   the side column or on a phone, rows stay label left, value right, between
   hairlines, as before.
 - **`EmptyState` takes a third less room**: less padding, a 44px icon tile.
+- **`MobilePrimaryAction` folds after a run, not a twitch**, as @memento/ui's
+  FloatingAction does: it folds after 24px of scrolling down and opens after
+  as much up, measured over the run (`scrollRun`, which also reads iOS's
+  rubber band as no movement), where it used to flip on any 6px step; and its
+  word eases open in a grid column instead of a max-width racing a ceiling.
+- **`MobilePrimaryAction` leaves with its page**: a list page kept alive by an
+  app's `<KeepAlive>` is deactivated, not unmounted, when a detail page opens
+  over it, and the teleported button stayed on the detail page («Nytt
+  oppdrag» on a job). `test/components/mobile-primary-action.spec.ts`.
 - **`ListRowDate` takes an optional `year`**, a third line under the month:
   a list that spans the turn of a year (a workshop's jobs) read «17 DES» for
   two different Decembers. Without it the block is as before.

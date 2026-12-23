@@ -339,32 +339,34 @@ const LisaPreset = definePreset(Aura, {
         // ─── ToggleButton (and SelectButton, built of them) ─────────────
         // Aura's chosen option is a white chip on a {surface.100} track, about
         // 1.1:1, with the others in {surface.500}: «Ja | Nei» read as two
-        // greys, the choice hard to see (portal QA, 2026-12-23). The chosen
-        // option is now the accent with white text, the others the secondary
-        // text grey on the sunken well; the well keeps a hairline edge.
+        // greys (portal QA, 2026-12-23). The chip stays white — the accent read
+        // as a primary button — but the track is a step darker (the muted text
+        // grey 12% into the well), the chip gets the control edge and a soft
+        // shadow, and its word is ink while the others are `text-2` (4.8:1 on
+        // the track). One weight for both, so moving the choice moves nothing.
         togglebutton: {
             content: {
-                checkedShadow: "none",
+                checkedShadow: "0 1px 2px rgb(20 28 36 / 0.14), 0 0 0 1px var(--color-border-strong)",
             },
             colorScheme: {
                 light: {
                     root: {
-                        background: "var(--color-sunken)",
-                        hoverBackground: "var(--color-sunken)",
-                        checkedBackground: "var(--color-sunken)",
-                        borderColor: "var(--color-border)",
-                        checkedBorderColor: "var(--color-border)",
+                        background: "color-mix(in oklab, var(--color-text-3) 12%, var(--color-sunken))",
+                        hoverBackground: "color-mix(in oklab, var(--color-text-3) 12%, var(--color-sunken))",
+                        checkedBackground: "color-mix(in oklab, var(--color-text-3) 12%, var(--color-sunken))",
+                        borderColor: "color-mix(in oklab, var(--color-text-3) 12%, var(--color-sunken))",
+                        checkedBorderColor: "color-mix(in oklab, var(--color-text-3) 12%, var(--color-sunken))",
                         color: "var(--color-text-2)",
                         hoverColor: "var(--color-text)",
-                        checkedColor: "var(--color-paper)",
+                        checkedColor: "var(--color-text)",
                     },
                     content: {
-                        checkedBackground: "var(--color-accent)",
+                        checkedBackground: "var(--color-paper)",
                     },
                     icon: {
                         color: "var(--color-text-2)",
                         hoverColor: "var(--color-text)",
-                        checkedColor: "var(--color-paper)",
+                        checkedColor: "var(--color-text)",
                     },
                 },
             },
