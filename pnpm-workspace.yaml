@@ -13,3 +13,9 @@ minimumReleaseAge: 1440
 minimumReleaseAgeStrict: false
 minimumReleaseAgeExclude:
   - '@drwade/eslint-config'
+
+# GHSA-p4f5-76q4-ffq7: VitePress 1.x asks for vite ^5, which has no patched
+# release, so its copy moves to vite 6. The kit's own vite 8 is a devDependency
+# so that pnpm does not hand vite 6 to vitest and vue-router as well.
+overrides:
+  'vitepress>vite': ^6.4.6
