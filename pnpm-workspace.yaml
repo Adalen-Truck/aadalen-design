@@ -19,3 +19,6 @@ minimumReleaseAgeExclude:
 # so that pnpm does not hand vite 6 to vitest and vue-router as well.
 overrides:
   'vitepress>vite': ^6.4.6
+  # GHSA-25qv-j4h4-x525, GHSA-8862-65x6-997w: ws DoS; happy-dom's copy
+  # moves to the 8.x fix.
+  ws: ^8.23.4
